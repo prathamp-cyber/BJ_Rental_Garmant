@@ -1,0 +1,478 @@
+import React, { useEffect, useState, useCallback, useRef } from 'react'
+import { Link, useNavigate } from 'react-router-dom'
+import {
+  AlertCircle,
+  AlertTriangle,
+  ArrowRight,
+  CalendarClock,
+  CheckCircle2,
+  Clock,
+  IndianRupee,
+  MessageSquare,
+  Phone,
+  Plus,
+  RefreshCw,
+  ShieldCheck,
+  Shirt,
+  ShoppingBag,
+  Star,
+} from 'lucide-react'
+import { api } from '../lib/api'
+import { formatErrorMessage, isAbortError } from '../lib/httpClient'
+import { SHOP_CONFIG } from '../config/shop'
+
+function formatRupees(value) {
+  const num = Number(value || 0)
+  return `₹${num.toLocaleString('en-IN', { maximumFractionDigits: 0 })}`
+}
+
+function formatShortDate(value) {
+  if (!value) return '—'
+  const dateStr = typeof value === 'string' && value.length === 10 ? `${value}T00:00:00` : value
+  const d = new Date(dateStr)
+  if (Number.isNaN(d.getTime())) return String(value)
+  return d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })
+}
+
+export default function DashboardPage() {
+  const [stats, setStats] = useState({
+    totalPieces: 0,
+    availablePieces: 0,
+    activeRentals: 0,
+    overdueRentals: 0,
+    upcomingPickups: 0,
+    returnsDueToday: 0,
+    depositsHeld: 0,
+    salesThisMonth: 0,
+    salesAmountThisMonth: 0,
+    newEnquiries: 0,
+    pendingReviews: 0,
+  })
+  const [overdueBookings, setOverdueBookings] = useState([])
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState(null)
+  const activeControllerRef = useRef(null)
+  const navigate = useNavigate()
+
+  const fetchDashboardData = useCallback(async () => {
+    if (activeControllerRef.current) {
+      activeControllerRef.current.abort()
+    }
+    const controller = new AbortController()
+    activeControllerRef.current = controller
+
+    setLoading(true)
+    setError(null)
+    try {
+      const [statsData, overdueData] = await Promise.all([
+        api.getDashboardStats({ signal: controller.signal }),
+        api.getOverdueBookings({ signal: controller.signal }),
+      ])
+      if (activeControllerRef.current !== controller) return
+      setStats(statsData || {})
+      setOverdueBookings(Array.isArray(overdueData) ? overdueData : [])
+    } catch (err) {
+      if (isAbortError(err) || activeControllerRef.current !== controller) return
+      console.error('Error loading dashboard data:', err)
+      setError(formatErrorMessage(err, 'Failed to load dashboard statistics.'))
+    } finally {
+      if (activeControllerRef.current === controller) {
+        activeControllerRef.current = null
+        setLoading(false)
+      }
+    }
+  }, [])
+
+  useEffect(() => {
+    fetchDashboardData()
+    return () => {
+      if (activeControllerRef.current) {
+        activeControllerRef.current.abort()
+      }
+    }
+  }, [fetchDashboardData])
+
+  const overdueCount = Number(stats.overdueRentals ?? stats.overdueBookings ?? overdueBookings.length ?? 0)
+  const upcomingPickups = Number(stats.upcomingPickups ?? stats.upcomingPickups7d ?? 0)
+
+  return (
+    <div className="space-y-8">
+      {/* Greeting Header */}
+      <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <div>
+          <p className="text-xs font-medium text-gold-dark mb-1">
+            {[SHOP_CONFIG.city, SHOP_CONFIG.instagram].filter(Boolean).join(' · ')}
+          </p>
+          <h1 className="font-sans text-2xl sm:text-3xl font-semibold text-ink tracking-tight">
+            Welcome to {SHOP_CONFIG.name}
+          </h1>
+          <p className="text-sm text-ink-muted mt-1">
+            Live overview of your boutique inventory, sales, rentals, deposits, and customer enquiries.
+          </p>
+        </div>
+        <div className="flex flex-wrap items-center gap-2.5 self-start lg:self-auto">
+          <Link
+            to="/admin/bookings/new?kind=sale"
+            className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 min-h-[44px] bg-maroon hover:bg-maroon-hover text-white font-semibold text-sm rounded-xl shadow-xs transition-colors"
+          >
+            <Plus className="w-4 h-4" />
+            New Sale
+          </Link>
+          <Link
+            to="/admin/bookings/new?kind=rent"
+            className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 min-h-[44px] bg-gold-light hover:bg-gold/25 border border-gold/50 text-ink font-semibold text-sm rounded-xl shadow-xs transition-colors"
+          >
+            <Plus className="w-4 h-4 text-gold-dark" />
+            New Rental
+          </Link>
+          <button
+            onClick={fetchDashboardData}
+            disabled={loading}
+            className="inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[44px] bg-surface hover:bg-ivory-soft border border-sand text-ink font-semibold text-sm rounded-xl shadow-sm transition-colors disabled:opacity-50 cursor-pointer"
+          >
+            <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin text-maroon' : 'text-ink-muted'}`} />
+            Refresh
+          </button>
+        </div>
+      </div>
+
+      {/* Top-level Error Banner */}
+      {error && (
+        <div className="bg-rose-50 border border-rose-200 text-rose-800 p-4 rounded-xl flex items-center gap-3">
+          <AlertCircle className="w-5 h-5 flex-shrink-0" />
+          <div className="flex-1 text-sm font-medium">{error}</div>
+          <button
+            onClick={fetchDashboardData}
+            className="px-4 py-2 min-h-[44px] bg-rose-100 hover:bg-rose-200 text-rose-900 font-semibold text-xs rounded-lg transition-colors cursor-pointer"
+          >
+            Retry
+          </button>
+        </div>
+      )}
+
+      {/* KPI Grid (8 clickable operational metrics across inventory, sales, rentals, deposits, enquiries, reviews) */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+        {/* 1. Pieces */}
+        <Link
+          to="/admin/inventory"
+          aria-label="View all pieces"
+          className="bg-surface p-5 rounded-xl border border-sand shadow-sm flex items-center justify-between gap-3 cursor-pointer hover:border-maroon/40 hover:shadow-md hover:-translate-y-0.5 transition-all group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-maroon focus-visible:ring-offset-2"
+        >
+          <div className="min-w-0">
+            <span className="text-xs font-semibold text-ink-muted uppercase tracking-wider block">Pieces</span>
+            <div className="text-2xl font-extrabold text-ink mt-1">
+              {loading ? <span className="text-sand">...</span> : error ? <span className="text-ink-muted">—</span> : stats.totalPieces ?? 0}
+            </div>
+            <span className="text-[11px] text-ink-muted mt-0.5 block">Total collection pieces</span>
+          </div>
+          <div className="p-3 rounded-xl bg-maroon-light text-maroon border border-maroon-border flex-shrink-0 transition-colors group-hover:bg-maroon group-hover:text-white">
+            <Shirt className="w-6 h-6" />
+          </div>
+        </Link>
+
+        {/* 2. Available now */}
+        <Link
+          to="/admin/inventory?status=available"
+          aria-label="View available pieces"
+          className="bg-surface p-5 rounded-xl border border-sand shadow-sm flex items-center justify-between gap-3 cursor-pointer hover:border-emerald-400 hover:shadow-md hover:-translate-y-0.5 transition-all group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-maroon focus-visible:ring-offset-2"
+        >
+          <div className="min-w-0">
+            <span className="text-xs font-semibold text-ink-muted uppercase tracking-wider block">Available now</span>
+            <div className="text-2xl font-extrabold text-emerald-800 mt-1">
+              {loading ? <span className="text-sand">...</span> : error ? <span className="text-ink-muted">—</span> : stats.availablePieces ?? 0}
+            </div>
+            <span className="text-[11px] text-emerald-800/80 mt-0.5 block font-medium">Ready for sale or rent</span>
+          </div>
+          <div className="p-3 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-200 flex-shrink-0 transition-colors group-hover:bg-emerald-700 group-hover:text-white">
+            <CheckCircle2 className="w-6 h-6" />
+          </div>
+        </Link>
+
+        {/* 3. Active rentals */}
+        <Link
+          to="/admin/bookings?kind=rent&status=ACTIVE"
+          aria-label="View active rentals"
+          className="bg-surface p-5 rounded-xl border border-sand shadow-sm flex items-center justify-between gap-3 cursor-pointer hover:border-gold hover:shadow-md hover:-translate-y-0.5 transition-all group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-maroon focus-visible:ring-offset-2"
+        >
+          <div className="min-w-0">
+            <span className="text-xs font-semibold text-ink-muted uppercase tracking-wider block">Active rentals</span>
+            <div className="text-2xl font-extrabold text-ink mt-1">
+              {loading ? <span className="text-sand">...</span> : error ? <span className="text-ink-muted">—</span> : stats.activeRentals ?? 0}
+            </div>
+            <span className="text-[11px] text-ink-muted mt-0.5 block font-medium">
+              {upcomingPickups > 0 ? `${upcomingPickups} pickup${upcomingPickups === 1 ? '' : 's'} in 7d` : 'Reserved or out with client'}
+            </span>
+          </div>
+          <div className="p-3 rounded-xl bg-gold-light text-ink border border-gold/50 flex-shrink-0 transition-colors group-hover:bg-gold group-hover:text-ink">
+            <CalendarClock className="w-6 h-6" />
+          </div>
+        </Link>
+
+        {/* 4. Overdue rentals */}
+        <Link
+          to="/admin/bookings?kind=rent&status=OVERDUE"
+          aria-label="View overdue rentals"
+          className={`bg-surface p-5 rounded-xl border shadow-sm flex items-center justify-between gap-3 cursor-pointer hover:shadow-md hover:-translate-y-0.5 transition-all group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-maroon focus-visible:ring-offset-2 ${!loading && !error && overdueCount > 0 ? 'border-rose-300 bg-rose-50/40 hover:border-rose-400' : 'border-sand hover:border-maroon/40'}`}
+        >
+          <div className="min-w-0">
+            <span className="text-xs font-semibold text-ink-muted uppercase tracking-wider block">Overdue rentals</span>
+            <div className={`text-2xl font-extrabold mt-1 ${!error && overdueCount > 0 ? 'text-rose-700' : 'text-emerald-800'}`}>
+              {loading ? <span className="text-sand">...</span> : error ? <span className="text-ink-muted">—</span> : overdueCount}
+            </div>
+            <span className={`text-[11px] mt-0.5 block font-medium ${!error && overdueCount > 0 ? 'text-rose-700' : 'text-emerald-800/80'}`}>
+              {error ? 'Unable to check' : overdueCount > 0 ? 'Follow up on return' : 'All rentals on time'}
+            </span>
+          </div>
+          <div className={`p-3 rounded-xl border flex-shrink-0 transition-colors ${!error && overdueCount > 0 ? 'bg-rose-100 text-rose-700 border-rose-200 group-hover:bg-rose-600 group-hover:text-white' : 'bg-emerald-50 text-emerald-800 border-emerald-200 group-hover:bg-emerald-700 group-hover:text-white'}`}>
+            <AlertTriangle className="w-6 h-6" />
+          </div>
+        </Link>
+
+        {/* 5. Sales this month */}
+        <Link
+          to="/admin/bookings?kind=sale&period=this_month"
+          aria-label="View sales this month"
+          className="bg-surface p-5 rounded-xl border border-sand shadow-sm flex items-center justify-between gap-3 cursor-pointer hover:border-maroon/40 hover:shadow-md hover:-translate-y-0.5 transition-all group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-maroon focus-visible:ring-offset-2"
+        >
+          <div className="min-w-0">
+            <span className="text-xs font-semibold text-ink-muted uppercase tracking-wider block">Sales this month</span>
+            <div className="text-2xl font-extrabold text-ink mt-1">
+              {loading ? <span className="text-sand">...</span> : error ? <span className="text-ink-muted">—</span> : stats.salesThisMonth ?? 0}
+            </div>
+            <span className="text-[11px] text-gold-dark mt-0.5 block font-semibold">
+              {loading ? '...' : error ? '—' : `${formatRupees(stats.salesAmountThisMonth)} billed`}
+            </span>
+          </div>
+          <div className="p-3 rounded-xl bg-ivory-soft text-maroon border border-sand flex-shrink-0 transition-colors group-hover:bg-maroon group-hover:text-white">
+            <ShoppingBag className="w-6 h-6" />
+          </div>
+        </Link>
+
+        {/* 6. Deposits held */}
+        <Link
+          to="/admin/bookings?kind=rent&deposit=held"
+          aria-label="View rentals with deposits held"
+          className="bg-surface p-5 rounded-xl border border-sand shadow-sm flex items-center justify-between gap-3 cursor-pointer hover:border-gold hover:shadow-md hover:-translate-y-0.5 transition-all group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-maroon focus-visible:ring-offset-2"
+        >
+          <div className="min-w-0">
+            <span className="text-xs font-semibold text-ink-muted uppercase tracking-wider block">Deposits held</span>
+            <div className="text-2xl font-extrabold text-ink mt-1">
+              {loading ? <span className="text-sand">...</span> : error ? <span className="text-ink-muted">—</span> : formatRupees(stats.depositsHeld)}
+            </div>
+            <span className="text-[11px] text-ink-muted mt-0.5 block font-medium">
+              Refundable security held
+            </span>
+          </div>
+          <div className="p-3 rounded-xl bg-gold-light text-ink border border-gold/50 flex-shrink-0 transition-colors group-hover:bg-gold group-hover:text-ink">
+            <ShieldCheck className="w-6 h-6" />
+          </div>
+        </Link>
+
+        {/* 7. New enquiries */}
+        <Link
+          to="/admin/website/enquiries?status=new"
+          aria-label="View new enquiries"
+          className="bg-surface p-5 rounded-xl border border-sand shadow-sm flex items-center justify-between gap-3 cursor-pointer hover:border-maroon/40 hover:shadow-md hover:-translate-y-0.5 transition-all group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-maroon focus-visible:ring-offset-2"
+        >
+          <div className="min-w-0">
+            <span className="text-xs font-semibold text-ink-muted uppercase tracking-wider block">
+              New enquiries
+            </span>
+            <div className={`text-2xl font-extrabold mt-1 ${!error && stats.newEnquiries > 0 ? 'text-maroon' : 'text-ink'}`}>
+              {loading ? <span className="text-sand">...</span> : error ? <span className="text-ink-muted">—</span> : stats.newEnquiries ?? 0}
+            </div>
+            <span className={`text-[11px] mt-0.5 block font-medium ${!error && stats.newEnquiries > 0 ? 'text-maroon' : 'text-ink-muted'}`}>
+              {error ? 'Unable to load count' : stats.newEnquiries > 0 ? 'Open inbox to reply to leads' : 'Inbox caught up'}
+            </span>
+          </div>
+          <div className={`p-3 rounded-xl flex-shrink-0 transition-colors ${!error && stats.newEnquiries > 0 ? 'bg-maroon-light text-maroon border border-maroon-border group-hover:bg-maroon group-hover:text-white' : 'bg-ivory-soft text-ink-muted border border-sand group-hover:text-maroon'}`}>
+            <MessageSquare className="w-6 h-6" />
+          </div>
+        </Link>
+
+        {/* 8. Pending reviews */}
+        <Link
+          to="/admin/website/reviews?status=pending"
+          aria-label="View pending reviews"
+          className="bg-surface p-5 rounded-xl border border-sand shadow-sm flex items-center justify-between gap-3 cursor-pointer hover:border-maroon/40 hover:shadow-md hover:-translate-y-0.5 transition-all group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-maroon focus-visible:ring-offset-2"
+        >
+          <div className="min-w-0">
+            <span className="text-xs font-semibold text-ink-muted uppercase tracking-wider block">
+              Pending reviews
+            </span>
+            <div className={`text-2xl font-extrabold mt-1 ${!error && stats.pendingReviews > 0 ? 'text-maroon' : 'text-ink'}`}>
+              {loading ? <span className="text-sand">...</span> : error ? <span className="text-ink-muted">—</span> : stats.pendingReviews ?? 0}
+            </div>
+            <span className={`text-[11px] mt-0.5 block font-medium ${!error && stats.pendingReviews > 0 ? 'text-maroon' : 'text-ink-muted'}`}>
+              {error ? 'Unable to load count' : stats.pendingReviews > 0 ? 'Approve or reject submissions' : 'All reviews moderated'}
+            </span>
+          </div>
+          <div className={`p-3 rounded-xl flex-shrink-0 transition-colors ${!error && stats.pendingReviews > 0 ? 'bg-gold-light text-ink border border-gold/50 group-hover:bg-maroon group-hover:text-white group-hover:border-maroon' : 'bg-ivory-soft text-ink-muted border border-sand group-hover:text-maroon'}`}>
+            <Star className="w-6 h-6" />
+          </div>
+        </Link>
+      </div>
+
+      {/* Overdue Rentals Alert Table */}
+      <section className="bg-surface rounded-xl border border-sand shadow-sm overflow-hidden">
+        <div className="px-5 py-4 border-b border-sand flex flex-wrap items-center justify-between gap-3 bg-ivory-soft/60">
+          <div className="flex items-center gap-2.5">
+            <Clock className={`w-5 h-5 ${overdueBookings.length > 0 ? 'text-rose-600' : 'text-emerald-700'}`} />
+            <div>
+              <h2 className="font-display text-lg font-bold text-ink">Overdue Rentals</h2>
+              <p className="text-xs text-ink-muted">Rentals past their scheduled return date</p>
+            </div>
+          </div>
+          <div className="flex items-center gap-2">
+            <span className={`inline-flex items-center px-2.5 py-1 rounded-full text-xs font-bold border ${
+              overdueBookings.length > 0
+                ? 'bg-rose-50 text-rose-700 border-rose-200'
+                : 'bg-emerald-50 text-emerald-800 border-emerald-200'
+            }`}>
+              {loading ? 'Checking...' : `${overdueBookings.length} Overdue`}
+            </span>
+            <Link
+              to="/admin/bookings?kind=rent"
+              className="text-xs font-semibold text-maroon hover:underline inline-flex items-center gap-1 px-2 py-1"
+            >
+              All rentals <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
+          </div>
+        </div>
+
+        {loading ? (
+          <div className="p-6 text-sm text-ink-muted">Loading overdue rentals...</div>
+        ) : error ? (
+          <div className="p-6 text-sm text-rose-700">Unable to load overdue rentals right now.</div>
+        ) : overdueBookings.length === 0 ? (
+          <div className="p-6 flex items-center gap-3 text-sm text-emerald-800 bg-emerald-50/40">
+            <CheckCircle2 className="w-5 h-5 text-emerald-700 flex-shrink-0" />
+            <div>
+              <span className="font-semibold">All rentals are on schedule.</span>{' '}
+              <span className="text-ink-muted">No unreturned pieces are past their due date.</span>
+            </div>
+          </div>
+        ) : (
+          <>
+            {/* Mobile card layout (< sm) */}
+            <div className="divide-y divide-sand sm:hidden">
+              {overdueBookings.map((b) => {
+                const pieceLabel = b.piece?.name || b.items?.[0]?.piece_name || 'Garment Piece'
+                const daysLate = Number(b.financials?.overdue_days || 0)
+                return (
+                  <div key={b.id} className="p-4 space-y-2.5">
+                    <div className="flex items-start justify-between gap-2">
+                      <div className="min-w-0">
+                        <div className="font-semibold text-ink truncate">{b.customer_name}</div>
+                        {b.customer_phone && (
+                          <div className="text-xs text-ink-muted flex items-center gap-1 mt-0.5">
+                            <Phone className="w-3 h-3" /> {b.customer_phone}
+                          </div>
+                        )}
+                      </div>
+                      <span className="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-bold bg-rose-100 text-rose-800 border border-rose-200 flex-shrink-0">
+                        {daysLate > 0 ? `${daysLate}d overdue` : 'Overdue'}
+                      </span>
+                    </div>
+                    <div className="text-xs text-ink-muted flex items-center justify-between gap-2">
+                      <span className="truncate font-medium text-ink">{pieceLabel}</span>
+                      <span>Due {formatShortDate(b.due_date)}</span>
+                    </div>
+                    <Link
+                      to={`/admin/bookings/${b.id}`}
+                      className="inline-flex items-center justify-center gap-1.5 w-full min-h-[40px] px-3 py-2 rounded-lg bg-maroon-light hover:bg-maroon text-maroon hover:text-white text-xs font-semibold transition-colors"
+                    >
+                      Record Return / View <ArrowRight className="w-3.5 h-3.5" />
+                    </Link>
+                  </div>
+                )
+              })}
+            </div>
+
+            {/* Desktop table (>= sm) */}
+            <div className="hidden sm:block overflow-x-auto">
+              <table className="w-full text-left border-collapse text-sm">
+                <thead>
+                  <tr className="border-b border-sand text-[11px] uppercase tracking-wider text-ink-muted bg-ivory-soft/40">
+                    <th className="py-3 px-5 font-semibold">Customer</th>
+                    <th className="py-3 px-4 font-semibold">Piece / Booking</th>
+                    <th className="py-3 px-4 font-semibold">Due Date</th>
+                    <th className="py-3 px-4 font-semibold">Overdue</th>
+                    <th className="py-3 px-5 font-semibold text-right">Action</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-sand">
+                  {overdueBookings.map((b) => {
+                    const pieceLabel = b.piece?.name || b.items?.[0]?.piece_name || 'Garment Piece'
+                    const daysLate = Number(b.financials?.overdue_days || 0)
+                    return (
+                      <tr
+                        key={b.id}
+                        tabIndex={0}
+                        onClick={() => navigate(`/admin/bookings/${b.id}`)}
+                        onKeyDown={(e) => {
+                          if (e.key === 'Enter' || e.key === ' ') {
+                            e.preventDefault()
+                            navigate(`/admin/bookings/${b.id}`)
+                          }
+                        }}
+                        className="hover:bg-ivory-soft/50 transition-colors cursor-pointer focus-visible:outline-none focus-visible:bg-ivory-soft"
+                      >
+                        <td className="py-3.5 px-5">
+                          <div className="font-semibold text-ink">{b.customer_name}</div>
+                          {b.customer_phone && (
+                            <div className="text-xs text-ink-muted">{b.customer_phone}</div>
+                          )}
+                        </td>
+                        <td className="py-3.5 px-4">
+                          <div className="font-medium text-ink">{pieceLabel}</div>
+                          <div className="text-xs text-ink-muted">#{b.booking_no}</div>
+                        </td>
+                        <td className="py-3.5 px-4 text-ink">
+                          {formatShortDate(b.due_date)}
+                        </td>
+                        <td className="py-3.5 px-4">
+                          <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-100 text-rose-800 border border-rose-200">
+                            {daysLate > 0 ? `${daysLate} day${daysLate === 1 ? '' : 's'}` : 'Overdue'}
+                          </span>
+                        </td>
+                        <td className="py-3.5 px-5 text-right">
+                          <Link
+                            to={`/admin/bookings/${b.id}`}
+                            onClick={(e) => e.stopPropagation()}
+                            className="inline-flex items-center gap-1 px-3 py-1.5 min-h-[36px] rounded-lg bg-maroon-light hover:bg-maroon text-maroon hover:text-white text-xs font-semibold transition-colors"
+                          >
+                            Manage <ArrowRight className="w-3.5 h-3.5" />
+                          </Link>
+                        </td>
+                      </tr>
+                    )
+                  })}
+                </tbody>
+              </table>
+            </div>
+          </>
+        )}
+      </section>
+
+      {!loading && !error && stats.totalPieces === 0 && (
+        <div className="bg-surface border border-sand rounded-xl p-6 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="space-y-1">
+            <h2 className="font-display text-xl font-bold text-ink">
+              Prepare your storefront catalogue
+            </h2>
+            <p className="text-sm text-ink-muted">
+              Next steps: add your Bridal outfits, Cholis, Gowns, and Indo-Western Sarees in Inventory, upload photos, set sale or rental prices, and publish them when ready.
+            </p>
+          </div>
+          <Link
+            to="/admin/inventory/new"
+            className="inline-flex items-center justify-center px-5 py-2.5 min-h-[44px] rounded-xl bg-maroon hover:bg-maroon-hover text-white text-sm font-semibold shadow-xs flex-shrink-0"
+          >
+            Add First Piece
+          </Link>
+        </div>
+      )}
+    </div>
+  )
+}

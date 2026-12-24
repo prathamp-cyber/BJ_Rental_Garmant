@@ -1,0 +1,53 @@
+{
+  "name": "garments-rental-system",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "dev:server": "node server/dev.js",
+    "hash-password": "node scripts/hash-password.js",
+    "db:setup": "node scripts/setup-db.js",
+    "db:migrate": "node scripts/migrate.js",
+    "catalogue:purge-mock": "node scripts/purge-mock-catalogue.js",
+    "catalogue:install": "node scripts/install-real-catalogue.js",
+    "catalogue:remove-lehenga": "node scripts/remove-lehenga.js",
+    "catalogue:add": "node scripts/add-products.js",
+    "demo:site:remove": "node scripts/demo-site.js --remove",
+    "build": "vite build && node scripts/prerender-seo.mjs",
+    "mobile:audit": "node scripts/mobile-audit.js",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@imagekit/nodejs": "7.15.0",
+    "@neon/config": "^1.14.7",
+    "@neon/env": "^2.1.10",
+    "@neondatabase/serverless": "^1.2.1",
+    "bcryptjs": "^3.0.3",
+    "cookie-parser": "^1.4.7",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.5",
+    "helmet": "^8.3.0",
+    "jsonwebtoken": "^9.0.3",
+    "jspdf": "^4.2.1",
+    "lucide-react": "^0.439.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-helmet-async": "^3.2.0",
+    "react-router-dom": "^6.26.1",
+    "ws": "^8.23.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.3",
+    "@types/react-dom": "^18.3.0",
+    "@vitejs/plugin-react": "^4.3.1",
+    "autoprefixer": "^10.4.20",
+    "playwright": "^1.65.1",
+    "postcss": "^8.4.41",
+    "sharp": "^0.35.5",
+    "tailwindcss": "^3.4.10",
+    "vite": "^5.4.1"
+  }
+}

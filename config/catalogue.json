@@ -1,0 +1,38 @@
+[
+  {
+    "name": "Bridal Lehengas",
+    "category": "Bridal Lehengas",
+    "slug": "bridal-lehengas",
+    "sort_order": 1
+  },
+  {
+    "name": "Designer Cholis",
+    "category": "Designer Cholis",
+    "slug": "designer-cholis",
+    "sort_order": 2
+  },
+  {
+    "name": "Reception Gowns",
+    "category": "Reception Gowns",
+    "slug": "reception-gowns",
+    "sort_order": 3
+  },
+  {
+    "name": "Indo-Western Sarees",
+    "category": "Indo-Western Sarees",
+    "slug": "indo-western-sarees",
+    "sort_order": 4
+  },
+  {
+    "name": "Engagement Outfits",
+    "category": "Engagement Outfits",
+    "slug": "engagement-outfits",
+    "sort_order": 5
+  },
+  {
+    "name": "Festive Ensembles",
+    "category": "Festive Ensembles",
+    "slug": "festive-ensembles",
+    "sort_order": 6
+  }
+]

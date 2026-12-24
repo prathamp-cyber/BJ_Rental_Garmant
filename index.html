@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title data-rh="true">BJ Rental | Wear Your Dream</title>
+    <link
+      rel="preload"
+      as="image"
+      href="/brand/logo-circle.svg"
+    />
+    <script>
+      ;(function () {
+        try {
+          var path = (window.location.pathname || '/').toLowerCase()
+          var adminPrefixes = ['/admin']
+          var isAdmin = adminPrefixes.some(function (p) {
+            return path === p || path.indexOf(p + '/') === 0
+          })
+          var q = new URLSearchParams(window.location.search).get('intro')
+          var seen = false
+          try {
+            seen = window.sessionStorage.getItem('bj_intro_seen') === '1'
+          } catch (e) {}
+          var mode = !isAdmin && q !== '0' && (q === '1' || !seen) ? 'intro' : 'loader'
+          window.__BJ_SPLASH_INIT__ = {
+            mode: mode,
+            isAdmin: isAdmin,
+            pathname: window.location.pathname || '/',
+            startTs: performance.now(),
+          }
+          var root = document.documentElement
+          root.classList.add(mode === 'intro' ? 'bj-splash-intro' : 'bj-splash-loader')
+          if (mode === 'loader') {
+            root.classList.add('intro-done')
+          }
+        } catch (e) {
+          document.documentElement.classList.add('bj-splash-loader', 'intro-done')
+        }
+      })()
+    </script>
+    <style id="bj-critical-splash-css">
+      .bj-splash-overlay {
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        min-height: 100vh;
+        min-height: 100dvh;
+        padding: max(1rem, env(safe-area-inset-top)) max(1rem, env(safe-area-inset-right))
+          max(1rem, env(safe-area-inset-bottom)) max(1rem, env(safe-area-inset-left));
+        background-color: #FBF3E7;
+        background-image: radial-gradient(
+          circle at 50% 44%,
+          #FFFFFF 0%,
+          #FBF3E7 54%,
+          #EFE0C8 100%
+        );
+        user-select: none;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      .bj-splash-vignette {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        background: radial-gradient(
+          ellipse at center,
+          rgba(255, 255, 255, 0) 45%,
+          rgba(122, 16, 35, 0.06) 100%
+        );
+      }
+
+      .bj-splash-center {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        max-width: 100%;
+      }
+
+      .bj-splash-logo-wrap {
+        position: relative;
+        width: clamp(128px, 34vw, 196px);
+        height: clamp(128px, 34vw, 196px);
+        border-radius: 9999px;
+        flex-shrink: 0;
+        transition: transform 600ms cubic-bezier(.22, .61, .36, 1);
+      }
+
+      @media (orientation: landscape) and (max-height: 540px) {
+        .bj-splash-logo-wrap {
+          width: min(clamp(128px, 34vw, 196px), 36vh);
+          height: min(clamp(128px, 34vw, 196px), 36vh);
+        }
+      }
+
+      .bj-splash-ring {
+        position: absolute;
+        inset: -2px;
+        border-radius: 9999px;
+        border: 1px solid rgba(184, 134, 47, 0.35);
+        box-shadow: 0 18px 46px rgba(42, 28, 20, 0.14);
+        pointer-events: none;
+      }
+
+      .bj-splash-logo {
+        display: block;
+        width: 100%;
+        height: 100%;
+        border-radius: 9999px;
+        object-fit: contain;
+      }
+
+      .bj-splash-hairline {
+        display: block;
+        width: min(56vw, 220px);
+        height: 1.5px;
+        margin-top: 18px;
+        border-radius: 9999px;
+        background: linear-gradient(
+          90deg,
+          rgba(184, 134, 47, 0.15) 0%,
+          #B8862F 20%,
+          #7A1023 50%,
+          #B8862F 80%,
+          rgba(184, 134, 47, 0.15) 100%
+        );
+        transform-origin: center center;
+      }
+
+      @keyframes bjLogoRise {
+        0% {
+          opacity: 0;
+          transform: scale(0.92);
+        }
+        100% {
+          opacity: 1;
+          transform: scale(1);
+        }
+      }
+
+      @keyframes bjHairlineDraw {
+        0% {
+          opacity: 0;
+          transform: scaleX(0);
+        }
+        100% {
+          opacity: 1;
+          transform: scaleX(1);
+        }
+      }
+
+      @keyframes bjLoaderBreathe {
+        0% {
+          opacity: 0.88;
+          transform: scale(1);
+        }
+        100% {
+          opacity: 1;
+          transform: scale(1.04);
+        }
+      }
+
+      @keyframes bjFadeInOnly {
+        0% {
+          opacity: 0;
+        }
+        100% {
+          opacity: 1;
+        }
+      }
+
+      @keyframes bjSplashFailsafe {
+        to {
+          opacity: 0;
+          visibility: hidden;
+          pointer-events: none;
+        }
+      }
+
+      @keyframes bjFailsafeReloadShow {
+        to {
+          opacity: 1;
+          visibility: visible;
+          pointer-events: auto;
+        }
+      }
+
+      #bj-boot-watchdog {
+        position: fixed;
+        inset: 0;
+        z-index: 10000;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 100vh;
+        min-height: 100dvh;
+        padding: max(1rem, env(safe-area-inset-top)) max(1rem, env(safe-area-inset-right))
+          max(1rem, env(safe-area-inset-bottom)) max(1rem, env(safe-area-inset-left));
+        background-color: #FBF3E7;
+        background-image: radial-gradient(circle at 50% 44%, #FFFFFF 0%, #FBF3E7 54%, #EFE0C8 100%);
+        color: #2A1C14;
+        font-family: Inter, system-ui, sans-serif;
+      }
+
+      .bj-watchdog-card {
+        width: 100%;
+        max-width: 24rem;
+        background: #FFFFFF;
+        color: #2A1C14;
+        border: 1px solid #E4D4BB;
+        border-radius: 1rem;
+        padding: 1.75rem 1.5rem;
+        text-align: center;
+        box-shadow: 0 20px 50px rgba(42, 28, 20, 0.16);
+      }
+
+      .bj-watchdog-logo {
+        width: 72px;
+        height: 72px;
+        border-radius: 9999px;
+        object-fit: contain;
+        margin: 0 auto 1rem;
+        display: block;
+      }
+
+      .bj-watchdog-title {
+        margin: 0 0 0.5rem;
+        font-family: 'Playfair Display', Georgia, serif;
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: #2A1C14;
+      }
+
+      .bj-watchdog-text {
+        margin: 0 0 1.25rem;
+        font-size: 0.875rem;
+        line-height: 1.5;
+        color: #665448;
+      }
+
+      .bj-watchdog-reload {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 44px;
+        padding: 0.625rem 1.5rem;
+        border-radius: 0.75rem;
+        background: #7A1023;
+        color: #FFFFFF;
+        font-size: 0.875rem;
+        font-weight: 600;
+        text-decoration: none;
+        border: 1px solid rgba(184, 134, 47, 0.5);
+        cursor: pointer;
+      }
+
+      .bj-watchdog-reload:hover {
+        background: #610C1B;
+      }
+
+      /* Intro timings */
+      .bj-splash-overlay.is-intro .bj-splash-logo {
+        opacity: 0;
+        animation: bjLogoRise 900ms cubic-bezier(.22, .61, .36, 1) var(--bj-logo-delay, 150ms) both;
+      }
+
+      .bj-splash-overlay.is-intro .bj-splash-hairline {
+        opacity: 0;
+        animation: bjHairlineDraw 500ms cubic-bezier(.22, .61, .36, 1) var(--bj-line-delay, 850ms) both;
+      }
+
+      /* Loader breathing */
+      .bj-splash-overlay.is-loader .bj-splash-logo {
+        animation: bjLoaderBreathe 2s ease-in-out infinite alternate;
+      }
+
+      /* Overlay exit fades */
+      .bj-splash-overlay.is-exiting {
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 600ms cubic-bezier(.22, .61, .36, 1);
+      }
+
+      .bj-splash-overlay.is-exiting .bj-splash-logo-wrap {
+        transform: scale(1.03);
+      }
+
+      .bj-splash-overlay.is-exiting-loader {
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 500ms cubic-bezier(.22, .61, .36, 1);
+      }
+
+      .bj-splash-overlay.is-exiting-fast {
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 250ms cubic-bezier(.22, .61, .36, 1);
+      }
+
+      .bj-splash-overlay.is-reduced .bj-splash-logo,
+      .bj-splash-overlay.is-reduced .bj-splash-hairline {
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+      }
+
+      .bj-splash-overlay.is-reduced {
+        animation: bjFadeInOnly 300ms ease-out both;
+      }
+
+      .bj-splash-overlay.is-reduced.is-exiting,
+      .bj-splash-overlay.is-reduced.is-exiting-loader,
+      .bj-splash-overlay.is-reduced.is-exiting-fast {
+        animation: none;
+        opacity: 0;
+        transition: opacity 300ms ease-out;
+      }
+
+      .bj-splash-overlay.is-reduced.is-exiting .bj-splash-logo-wrap {
+        transform: none;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        #bj-static-splash .bj-splash-logo {
+          animation: none !important;
+          opacity: 1 !important;
+          transform: none !important;
+        }
+        #bj-static-splash {
+          animation: bjFadeInOnly 300ms ease-out both, bjSplashFailsafe 0.4s ease 7s forwards;
+        }
+      }
+
+      html.bj-splash-intro #bj-static-splash {
+        opacity: 1;
+        animation: bjSplashFailsafe 0.4s ease 7s forwards;
+      }
+
+      html.bj-splash-loader #bj-static-splash {
+        opacity: 1;
+        animation: bjSplashFailsafe 0.4s ease 7s forwards;
+      }
+
+      html.bj-splash-loader #bj-static-splash .bj-splash-logo {
+        opacity: 1;
+        animation: bjLoaderBreathe 2s ease-in-out infinite alternate;
+      }
+
+      #bj-static-reload {
+        position: fixed;
+        right: max(1rem, env(safe-area-inset-right));
+        bottom: max(1rem, env(safe-area-inset-bottom));
+        z-index: 9998;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 44px;
+        padding: 0.5rem 1.125rem;
+        border-radius: 9999px;
+        background: #7A1023;
+        color: #FFFFFF;
+        border: 1px solid rgba(184, 134, 47, 0.45);
+        font-family: Inter, system-ui, sans-serif;
+        font-size: 0.875rem;
+        font-weight: 600;
+        text-decoration: none;
+        box-shadow: 0 8px 24px rgba(42, 28, 20, 0.18);
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        animation: bjFailsafeReloadShow 0.3s ease 7s forwards;
+      }
+    </style>
+    <noscript>
+      <style>
+        #bj-static-splash,
+        #bj-static-reload {
+          display: none !important;
+        }
+      </style>
+    </noscript>
+    <link rel="icon" href="/favicon.ico" sizes="48x48">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="manifest" href="/site.webmanifest">
+    <meta name="theme-color" content="#7A1023">
+    <meta data-rh="true" name="robots" content="index,follow" />
+    <link data-rh="true" rel="canonical" href="%SITE_ORIGIN%/" />
+    <meta
+      data-rh="true"
+      name="description"
+      content="BJ Rental — Wear Your Dream. Explore Bridal Lehengas, Designer Cholis, Reception Gowns, and Indo-Western Sarees — available to rent or buy."
+    />
+    <meta data-rh="true" property="og:site_name" content="BJ Rental" />
+    <meta data-rh="true" property="og:locale" content="en_IN" />
+    <meta data-rh="true" property="og:title" content="BJ Rental | Wear Your Dream" />
+    <meta
+      data-rh="true"
+      property="og:description"
+      content="BJ Rental — Wear Your Dream. Explore Bridal Lehengas, Designer Cholis, Reception Gowns, and Indo-Western Sarees — available to rent or buy."
+    />
+    <meta data-rh="true" property="og:url" content="%SITE_ORIGIN%/" />
+    <meta data-rh="true" property="og:type" content="website" />
+    <meta data-rh="true" property="og:image" content="%SITE_ORIGIN%/og-share-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta data-rh="true" name="twitter:card" content="summary_large_image" />
+    <meta data-rh="true" name="twitter:title" content="BJ Rental | Wear Your Dream" />
+    <meta
+      data-rh="true"
+      name="twitter:description"
+      content="BJ Rental — Wear Your Dream. Explore Bridal Lehengas, Designer Cholis, Reception Gowns, and Indo-Western Sarees — available to rent or buy."
+    />
+    <meta data-rh="true" name="twitter:image" content="%SITE_ORIGIN%/og-share-image.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Great+Vibes&family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap"
+      rel="stylesheet"
+      media="print"
+      onload="this.media='all'"
+    />
+    <noscript>
+      <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Great+Vibes&family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap"
+        rel="stylesheet"
+      />
+    </noscript>
+  </head>
+  <body class="bg-ivory font-sans antialiased text-ink min-h-screen">
+    <div
+      id="bj-static-splash"
+      class="bj-splash-overlay is-intro"
+      aria-hidden="true"
+    >
+      <div class="bj-splash-vignette"></div>
+      <div class="bj-splash-center">
+        <div class="bj-splash-logo-wrap">
+          <div class="bj-splash-ring"></div>
+          <img
+            src="/brand/logo-circle.svg"
+            width="168"
+            height="168"
+            alt=""
+            decoding="sync"
+            fetchpriority="high"
+            class="bj-splash-logo"
+          />
+        </div>
+        <span class="bj-splash-hairline"></span>
+      </div>
+    </div>
+    <a id="bj-static-reload" href=".">Reload</a>
+    <div id="root"></div>
+    <script>
+      ;(function () {
+        var shown = false
+        var timer = null
+
+        function hasMountedApp() {
+          if (window.__BJ_ROUTE_READY__) return true
+          var rootEl = document.getElementById('root')
+          return Boolean(rootEl && rootEl.childNodes && rootEl.childNodes.length > 0)
+        }
+
+        function showBootFallback() {
+          if (shown || hasMountedApp()) return
+          shown = true
+          if (timer) {
+            clearTimeout(timer)
+            timer = null
+          }
+
+          var splash = document.getElementById('bj-static-splash')
+          if (splash && splash.parentNode) {
+            splash.parentNode.removeChild(splash)
+          }
+          var reloadPill = document.getElementById('bj-static-reload')
+          if (reloadPill && reloadPill.parentNode) {
+            reloadPill.parentNode.removeChild(reloadPill)
+          }
+
+          if (document.getElementById('bj-boot-watchdog')) return
+
+          var wrap = document.createElement('div')
+          wrap.id = 'bj-boot-watchdog'
+          wrap.setAttribute('role', 'alert')
+
+          var card = document.createElement('div')
+          card.className = 'bj-watchdog-card'
+
+          var logo = document.createElement('img')
+          logo.src = '/brand/logo-circle.svg'
+          logo.width = 72
+          logo.height = 72
+          logo.alt = ''
+          logo.className = 'bj-watchdog-logo'
+
+          var title = document.createElement('h1')
+          title.className = 'bj-watchdog-title'
+          title.textContent = 'Trouble loading this page'
+
+          var msg = document.createElement('p')
+          msg.className = 'bj-watchdog-text'
+          msg.textContent =
+            'The site took too long to start or a script could not be loaded. Please reload to continue.'
+
+          var action = document.createElement('a')
+          action.href = window.location.href || '.'
+          action.className = 'bj-watchdog-reload'
+          action.textContent = 'Reload page'
+          action.onclick = function (e) {
+            if (e && e.preventDefault) e.preventDefault()
+            window.location.reload()
+          }
+
+          card.appendChild(logo)
+          card.appendChild(title)
+          card.appendChild(msg)
+          card.appendChild(action)
+          wrap.appendChild(card)
+          document.body.appendChild(wrap)
+        }
+
+        function disarmWatchdog() {
+          if (timer) {
+            clearTimeout(timer)
+            timer = null
+          }
+          window.removeEventListener('bj-splash:route-ready', disarmWatchdog)
+          window.removeEventListener('error', onBootError, true)
+          window.removeEventListener('unhandledrejection', onBootError)
+        }
+
+        function onBootError(event) {
+          if (hasMountedApp()) return
+          var target = event && event.target
+          if (target && target.tagName === 'SCRIPT') {
+            showBootFallback()
+            return
+          }
+          if (event && event.message && !target) {
+            showBootFallback()
+          }
+        }
+
+        window.addEventListener('bj-splash:route-ready', disarmWatchdog, { once: true })
+        window.addEventListener('error', onBootError, true)
+        window.addEventListener('unhandledrejection', onBootError)
+        timer = setTimeout(showBootFallback, 8000)
+      })()
+    </script>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
