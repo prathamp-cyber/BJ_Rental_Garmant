@@ -112,18 +112,17 @@ export default function DashboardPage() {
         </div>
         <div className="flex flex-wrap items-center gap-2.5 self-start lg:self-auto">
           <Link
-            to="/admin/bookings/new?kind=sale"
-            className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 min-h-[44px] bg-maroon hover:bg-maroon-hover text-white font-semibold text-sm rounded-xl shadow-xs transition-colors"
+            to="/admin/new-entry"
+            className="inline-flex items-center justify-center gap-2 px-5 py-2.5 min-h-[44px] bg-maroon hover:bg-maroon-hover text-white font-semibold text-sm rounded-xl shadow-sm transition-colors"
           >
             <Plus className="w-4 h-4" />
-            New Sale
+            New Entry
           </Link>
           <Link
-            to="/admin/bookings/new?kind=rent"
+            to="/admin/bookings"
             className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 min-h-[44px] bg-gold-light hover:bg-gold/25 border border-gold/50 text-ink font-semibold text-sm rounded-xl shadow-xs transition-colors"
           >
-            <Plus className="w-4 h-4 text-gold-dark" />
-            New Rental
+            All Bills
           </Link>
           <button
             onClick={fetchDashboardData}

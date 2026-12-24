@@ -37,13 +37,13 @@ router.get(
           COUNT(*) FILTER (WHERE ${BOOKING_ACTIVE_RENTAL_SQL})::int AS active_rentals,
           COUNT(*) FILTER (WHERE ${BOOKING_OVERDUE_RENTAL_SQL})::int AS overdue_bookings,
           COUNT(*) FILTER (
-            WHERE b.kind = 'rent'
+            WHERE b.kind IN ('rent', 'mixed')
               AND b.status = 'reserved'
               AND b.rent_date >= ist.today
               AND b.rent_date <= (ist.today + 7)
           )::int AS upcoming_pickups_7d,
           COUNT(*) FILTER (
-            WHERE b.kind = 'rent' AND b.status = 'active' AND b.due_date = ist.today
+            WHERE b.kind IN ('rent', 'mixed') AND b.status = 'active' AND b.due_date = ist.today
           )::int AS returns_due_today
         FROM bookings b
         CROSS JOIN ist

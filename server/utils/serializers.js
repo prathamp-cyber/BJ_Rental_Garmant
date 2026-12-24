@@ -241,6 +241,7 @@ export function formatPiece(row) {
     transaction_count: Number(row.transaction_count ?? 0),
     active_booking_count: Number(row.active_booking_count ?? openRentalCount),
     active_booking_refs: Array.isArray(row.active_booking_refs) ? row.active_booking_refs : [],
+    overlapping_bookings: Array.isArray(row.overlapping_bookings) ? row.overlapping_bookings : [],
     display_order: Number(row.display_order ?? 0),
     rent_price: rentPrice,
     sale_price: salePrice,
@@ -519,6 +520,9 @@ export function formatBooking(row) {
       id: item.id,
       booking_id: item.booking_id,
       piece_id: item.piece_id,
+      item_kind:
+        item.item_kind ||
+        (row.kind === 'sale' || item.status === 'sold' ? 'sale' : 'rent'),
       rent_price: Number(item.rent_price),
       status: item.status,
       rent_date: item.rent_date,
@@ -558,6 +562,7 @@ export function formatBooking(row) {
   const formatted = {
     id: row.id,
     booking_no: row.booking_no,
+    idempotency_key: row.idempotency_key ?? null,
     kind: row.kind ?? 'rent',
     customer_id: row.customer_id,
     // Legacy compatibility fields

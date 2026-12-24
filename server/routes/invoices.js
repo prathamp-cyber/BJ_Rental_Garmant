@@ -71,6 +71,7 @@ router.post(
 
       const itemsRes = await client.query(
         `SELECT
+           bi.item_kind,
            bi.rent_price,
            bi.damage_charge,
            bi.damage_note,
@@ -87,7 +88,10 @@ router.post(
         [booking_id]
       )
 
-      const isRent = booking.kind === 'rent'
+      const hasRentals =
+        booking.kind === 'rent' ||
+        booking.kind === 'mixed' ||
+        itemsRes.rows.some((it) => it.item_kind === 'rent')
       let subtotal = 0
       let rawDamageCharge = 0
       const lines = []
@@ -96,7 +100,8 @@ router.post(
         // For a sale, booking_items.rent_price holds the sale price at that moment
         const itemAmount = Number(item.rent_price || 0)
         subtotal += itemAmount
-        if (isRent) {
+        const lineKind = item.item_kind || (booking.kind === 'sale' || item.status === 'sold' ? 'sale' : 'rent')
+        if (lineKind === 'rent') {
           rawDamageCharge += Number(item.damage_charge || 0)
         }
         lines.push({
@@ -104,16 +109,17 @@ router.post(
           sku: item.piece_sku,
           category: item.category_name,
           size: item.piece_size,
+          item_kind: lineKind,
           amount: Number(itemAmount.toFixed(2)),
         })
       }
 
       const discount = Number(booking.discount || 0)
-      const lateFee = isRent ? Number(Number(booking.late_fee_charged || 0).toFixed(2)) : 0
-      const damageCharge = isRent ? Number(rawDamageCharge.toFixed(2)) : 0
-      const depositAmount = isRent ? Number(Number(booking.deposit_amount || 0).toFixed(2)) : 0
+      const lateFee = hasRentals ? Number(Number(booking.late_fee_charged || 0).toFixed(2)) : 0
+      const damageCharge = hasRentals ? Number(rawDamageCharge.toFixed(2)) : 0
+      const depositAmount = hasRentals ? Number(Number(booking.deposit_amount || 0).toFixed(2)) : 0
 
-      if (isRent && depositAmount > 0) {
+      if (hasRentals && depositAmount > 0) {
         lines.push({
           type: 'deposit',
           description: 'Refundable security deposit',
@@ -124,7 +130,7 @@ router.post(
 
       subtotal = Number(subtotal.toFixed(2))
       const totalAmount = Number(
-        Math.max(0, subtotal - discount + lateFee + damageCharge + depositAmount).toFixed(2)
+        Math.max(0, subtotal - discount + lateFee + damageCharge).toFixed(2)
       )
 
       const seqRes = await client.query(`SELECT nextval('invoice_number_seq') AS seq`)

@@ -29,6 +29,7 @@ const BOOKING_FULL_SELECT = `
   SELECT
     b.id,
     b.booking_no,
+    b.idempotency_key,
     b.kind,
     b.customer_id,
     c.full_name AS customer_name,
@@ -57,6 +58,7 @@ const BOOKING_FULL_SELECT = `
           'id', bi.id,
           'booking_id', bi.booking_id,
           'piece_id', bi.piece_id,
+          'item_kind', bi.item_kind,
           'rent_price', bi.rent_price,
           'status', bi.status,
           'rent_date', TO_CHAR(bi.rent_date, 'YYYY-MM-DD'),
@@ -92,7 +94,7 @@ const listBookingsQuerySchema = z.object({
   page: z.coerce.number().int().min(1).max(1000).default(1),
   pageSize: z.coerce.number().int().min(1).max(100).default(24),
   search: z.string().trim().max(80).optional().default(''),
-  kind: z.enum(['ALL', 'rent', 'sale']).optional().default('ALL'),
+  kind: z.enum(['ALL', 'rent', 'sale', 'mixed']).optional().default('ALL'),
   status: z
     .enum(['ALL', 'RESERVED', 'ACTIVE', 'OVERDUE', 'RETURNED', 'COMPLETED', 'CANCELLED'])
     .optional()
@@ -117,7 +119,8 @@ const paymentInputSchema = z.object({
 
 const createBookingSchema = z
   .object({
-    kind: z.enum(['rent', 'sale']).optional().default('sale'),
+    kind: z.enum(['rent', 'sale', 'mixed']).optional().default('sale'),
+    idempotency_key: z.string().trim().min(8).max(120).optional(),
 
     // Legacy single-piece fields
     piece_id: z.string().uuid().optional(),
@@ -149,6 +152,7 @@ const createBookingSchema = z
       .array(
         z.object({
           piece_id: z.string().uuid('Valid piece_id is required'),
+          kind: z.enum(['rent', 'sale']).optional(),
           rent_price: z.coerce.number().finite().min(0).optional(),
           price: z.coerce.number().finite().min(0).optional(),
         })
@@ -166,19 +170,24 @@ const createBookingSchema = z
     payments: z.array(paymentInputSchema).max(20).optional().default([]),
   })
   .superRefine((data, ctx) => {
-    if (data.kind === 'rent') {
+    const hasRentItem =
+      Array.isArray(data.items) && data.items.length > 0
+        ? data.items.some((it) => (it.kind || data.kind) === 'rent')
+        : data.kind === 'rent' || data.kind === 'mixed'
+
+    if (hasRentItem) {
       if (!data.rent_date) {
         ctx.addIssue({
           code: z.ZodIssueCode.custom,
           path: ['rent_date'],
-          message: 'rent_date is required for rental bookings',
+          message: 'Pickup date (rent_date) is required when bill includes rental items',
         })
       }
       if (!data.due_date) {
         ctx.addIssue({
           code: z.ZodIssueCode.custom,
           path: ['due_date'],
-          message: 'due_date is required for rental bookings',
+          message: 'Return date (due_date) is required when bill includes rental items',
         })
       }
     }
@@ -186,7 +195,7 @@ const createBookingSchema = z
       ctx.addIssue({
         code: z.ZodIssueCode.custom,
         path: ['due_date'],
-        message: 'due_date cannot be before rent_date',
+        message: 'Return date cannot be before pickup date',
       })
     }
     if (!data.piece_id && (!data.items || data.items.length === 0)) {
@@ -200,11 +209,11 @@ const createBookingSchema = z
       ctx.addIssue({
         code: z.ZodIssueCode.custom,
         path: ['customer_name'],
-        message: 'customer_id, customer object, or customer_name + customer_phone is required',
+        message: 'Customer name and mobile number are required',
       })
     }
     if (
-      data.kind === 'rent' &&
+      hasRentItem &&
       data.deposit_enabled === true &&
       data.deposit_amount !== undefined &&
       data.deposit_amount !== null &&
@@ -213,7 +222,7 @@ const createBookingSchema = z
       ctx.addIssue({
         code: z.ZodIssueCode.custom,
         path: ['deposit_amount'],
-        message: 'deposit_amount must be greater than 0 when deposit_enabled is true',
+        message: 'Security deposit must be greater than 0 when deposit is enabled',
       })
     }
   })
@@ -498,23 +507,49 @@ router.post(
   '/',
   asyncHandler(async (req, res) => {
     const payload = createBookingSchema.parse(req.body)
-    const bookingKind = payload.kind
+    const fallbackKind = payload.kind === 'rent' ? 'rent' : 'sale'
 
-    const requestedItems = payload.items
+    const rawItems = payload.items
       ? payload.items
-      : [{ piece_id: payload.piece_id }]
+      : [{ piece_id: payload.piece_id, kind: fallbackKind }]
+
+    const requestedItems = rawItems.map((item) => ({
+      ...item,
+      itemKind: item.kind || fallbackKind,
+    }))
+
+    const rentItems = requestedItems.filter((item) => item.itemKind === 'rent')
+    const saleItems = requestedItems.filter((item) => item.itemKind === 'sale')
+    const hasRent = rentItems.length > 0
+    const hasSale = saleItems.length > 0
+    const bookingKind = hasRent && hasSale ? 'mixed' : hasRent ? 'rent' : 'sale'
 
     const pieceIds = requestedItems.map((i) => i.piece_id)
     if (new Set(pieceIds).size !== pieceIds.length) {
-      throw new AppError(400, 'Duplicate piece_id in booking items')
+      throw new AppError(400, 'Duplicate piece_id in bill items')
     }
+
+    const rentPieceIds = rentItems.map((i) => i.piece_id).sort()
+    const salePieceIds = saleItems.map((i) => i.piece_id).sort()
 
     let effectiveRentDate = payload.rent_date || null
     let effectiveDueDate = payload.due_date || null
 
-    let createdBooking
+    let result
     try {
-      createdBooking = await withTransaction(async (client) => {
+      result = await withTransaction(async (client) => {
+        // 0. Idempotency guard against duplicate submissions / double clicks
+        if (payload.idempotency_key) {
+          const existingIdempRes = await client.query(
+            `SELECT id FROM bookings WHERE idempotency_key = $1`,
+            [payload.idempotency_key]
+          )
+          if (existingIdempRes.rows.length > 0) {
+            const existingFull = await fetchFullBooking(client, existingIdempRes.rows[0].id)
+            return { booking: formatBooking(existingFull), idempotentReplay: true }
+          }
+        }
+
         // 1. Resolve customer (existing customer_id or find-or-create by normalized phone)
         let customerId = payload.customer_id || null
         if (customerId) {
@@ -572,13 +607,13 @@ router.post(
             throw new AppError(404, 'Garment piece not found')
           }
           if (p.archived_at !== null) {
-            throw new AppError(409, `Piece "${p.name}" is archived and cannot be booked.`)
+            throw new AppError(409, `Piece "${p.name}" is archived and cannot be billed.`)
           }
           const stockQty = Number(p.stock_quantity ?? (p.is_sold_out ? 0 : 1))
           if (p.is_sold_out || stockQty <= 0) {
             throw new AppError(
               409,
-              bookingKind === 'sale'
+              reqItem.itemKind === 'sale'
                 ? `Piece "${p.name}" is already sold out.`
                 : `Piece "${p.name}" is sold out and cannot be rented.`
             )
@@ -586,7 +621,7 @@ router.post(
           if (p.operational_status !== 'active') {
             throw new AppError(
               409,
-              `Piece "${p.name}" is currently ${p.operational_status.replace('_', ' ')} and cannot be booked.`
+              `Piece "${p.name}" is currently ${p.operational_status.replace('_', ' ')} and cannot be billed.`
             )
           }
 
@@ -599,20 +634,25 @@ router.post(
               ? Boolean(p.available_for_rent)
               : p.listing_type === 'rent' || p.listing_type === 'both'
 
-          if (bookingKind === 'sale') {
+          if (reqItem.itemKind === 'sale') {
             if (!canSell) {
               throw new AppError(422, `Piece "${p.name}" is not listed for sale.`)
             }
+            const defaultNetSale =
+              Number(p.sale_price ?? 0) > 0
+                ? Math.max(0, Number(p.sale_price ?? 0) - Number(p.sale_discount ?? 0)) ||
+                  Number(p.sale_price ?? 0)
+                : 0
             const salePrice =
               reqItem.price !== undefined
                 ? Number(reqItem.price)
                 : reqItem.rent_price !== undefined
                   ? Number(reqItem.rent_price)
-                  : Number(p.sale_price ?? 0)
+                  : defaultNetSale
             if (!(salePrice > 0)) {
-              throw new AppError(422, 'Set the sale price first')
+              throw new AppError(422, `Set the sale price for "${p.name}" first`)
             }
-            resolvedItemPrices.set(reqItem.piece_id, salePrice)
+            resolvedItemPrices.set(reqItem.piece_id, Number(salePrice.toFixed(2)))
           } else {
             if (!canRent) {
               throw new AppError(422, `Piece "${p.name}" is not listed for rent.`)
@@ -624,32 +664,81 @@ router.post(
                   ? Number(reqItem.price)
                   : Number(p.rent_price ?? 0)
             if (!(rentPrice > 0)) {
-              throw new AppError(422, 'Set the rent price first')
+              throw new AppError(422, `Set the rent price for "${p.name}" first`)
             }
-            resolvedItemPrices.set(reqItem.piece_id, rentPrice)
+            resolvedItemPrices.set(reqItem.piece_id, Number(rentPrice.toFixed(2)))
           }
         }
 
-        if (bookingKind === 'sale') {
+        // Verify server-side totals & payments before locking inventory state
+        const subtotal = Number(
+          requestedItems
+            .reduce((sum, item) => sum + (resolvedItemPrices.get(item.piece_id) || 0), 0)
+            .toFixed(2)
+        )
+        const discount = Number(Number(payload.discount ?? 0).toFixed(2))
+        if (discount > subtotal) {
+          throw new AppError(422, 'Discount cannot exceed item subtotal.')
+        }
+        const chargesTotal = Number((subtotal - discount).toFixed(2))
+
+        let chargePaidIn = 0
+        let depositPaidIn = 0
+        for (const pmt of payload.payments || []) {
+          const signedAmt = pmt.direction === 'out' ? -Number(pmt.amount) : Number(pmt.amount)
+          if (pmt.purpose === 'deposit') {
+            depositPaidIn += signedAmt
+          } else {
+            chargePaidIn += signedAmt
+          }
+        }
+        chargePaidIn = Number(chargePaidIn.toFixed(2))
+        depositPaidIn = Number(depositPaidIn.toFixed(2))
+
+        if (chargePaidIn > chargesTotal) {
+          throw new AppError(
+            422,
+            'Advance payment cannot exceed bill total after discount.'
+          )
+        }
+        if (!hasRent && depositPaidIn > 0) {
+          throw new AppError(
+            422,
+            'Security deposit payment is only allowed when the bill includes rental items.'
+          )
+        }
+
+        // Ensure sale items have capacity free from existing active/reserved rentals
+        if (salePieceIds.length > 0) {
           const openRentalRes = await client.query(
-            `SELECT bi.piece_id, COUNT(*)::int AS open_count
+            `SELECT
+               bi.piece_id,
+               b.booking_no,
+               TO_CHAR(bi.rent_date, 'YYYY-MM-DD') AS rent_date,
+               TO_CHAR(bi.due_date, 'YYYY-MM-DD') AS due_date
              FROM booking_items bi
+             JOIN bookings b ON b.id = bi.booking_id
              WHERE bi.piece_id = ANY($1::uuid[])
                AND bi.status IN ('reserved', 'picked_up')
-             GROUP BY bi.piece_id`,
-            [sortedPieceIds]
+             ORDER BY bi.rent_date ASC`,
+            [salePieceIds]
           )
-          const openByPiece = new Map(
-            openRentalRes.rows.map((r) => [r.piece_id, Number(r.open_count ?? 0)])
-          )
-          for (const pid of sortedPieceIds) {
+          const openByPiece = new Map()
+          for (const r of openRentalRes.rows) {
+            if (!openByPiece.has(r.piece_id)) {
+              openByPiece.set(r.piece_id, [])
+            }
+            openByPiece.get(r.piece_id).push(r)
+          }
+          for (const pid of salePieceIds) {
             const p = pieceMap.get(pid)
-            const openCount = openByPiece.get(pid) ?? 0
+            const conflicts = openByPiece.get(pid) || []
             const stockQty = Number(p.stock_quantity ?? 1)
-            if (openCount >= stockQty) {
+            if (conflicts.length >= stockQty) {
+              const c = conflicts[0]
               throw new AppError(
                 409,
-                `Piece "${p.name}" has an active or reserved rental and cannot be sold.`
+                `Piece "${p.name}" has an open rental booking (${c.booking_no}: ${c.rent_date} to ${c.due_date}) and cannot be sold.`
               )
             }
           }
@@ -667,18 +756,18 @@ router.post(
         const todayStr = dateStateRow.today_str
 
         let bookingStatus
-        let itemStatus
+        let rentItemStatus
         let depositAmount = 0
         let lateFeePerDaySnapshot = 0
 
-        if (bookingKind === 'sale') {
+        if (!hasRent) {
           effectiveRentDate = payload.rent_date || todayStr
           effectiveDueDate = payload.due_date || effectiveRentDate
           if (effectiveDueDate < effectiveRentDate) {
             throw new AppError(400, 'due_date cannot be before rent_date')
           }
           bookingStatus = 'completed'
-          itemStatus = 'sold'
+          rentItemStatus = 'sold'
           depositAmount = 0
           lateFeePerDaySnapshot = 0
         } else {
@@ -698,25 +787,33 @@ router.post(
 
           const startsImmediately = effectiveRentDate <= todayStr
           bookingStatus = startsImmediately ? 'active' : 'reserved'
-          itemStatus = startsImmediately ? 'picked_up' : 'reserved'
+          rentItemStatus = startsImmediately ? 'picked_up' : 'reserved'
 
           if (payload.deposit_enabled === false) {
             depositAmount = 0
           } else if (payload.deposit_amount !== undefined && payload.deposit_amount !== null) {
             depositAmount = Number(payload.deposit_amount)
           } else {
-            depositAmount = requestedItems.reduce(
+            depositAmount = rentItems.reduce(
               (sum, reqItem) => sum + Number(pieceMap.get(reqItem.piece_id)?.default_deposit ?? 0),
               0
             )
           }
         }
 
+        depositAmount = Number(depositAmount.toFixed(2))
+        if (depositPaidIn > 0 && depositAmount <= 0) {
+          throw new AppError(422, 'Security deposit amount must be set to record a deposit payment.')
+        }
+        if (depositPaidIn > depositAmount) {
+          throw new AppError(422, 'Collected deposit cannot exceed security deposit amount.')
+        }
+
         // Enforce stock-aware rental date capacity while pieces are locked FOR UPDATE
-        if (bookingKind === 'rent') {
+        if (rentPieceIds.length > 0) {
           await assertRentalCapacity(
             client,
-            sortedPieceIds.map((id) => pieceMap.get(id)),
+            rentPieceIds.map((id) => pieceMap.get(id)),
             effectiveRentDate,
             effectiveDueDate
           )
@@ -725,23 +822,24 @@ router.post(
         // 4. Insert booking
         const insertBookingRes = await client.query(
           `INSERT INTO bookings (
-             customer_id, kind, status, rent_date, due_date, event_date,
+             customer_id, idempotency_key, kind, status, rent_date, due_date, event_date,
              picked_up_at, discount, deposit_amount, late_fee_per_day, notes
            )
            VALUES (
-             $1, $2, $3, $4, $5, $6,
-             CASE WHEN $3 = 'active' THEN now() ELSE NULL END,
-             $7, $8, $9, $10
+             $1, $2, $3, $4, $5, $6, $7,
+             CASE WHEN $4 = 'active' THEN now() ELSE NULL END,
+             $8, $9, $10, $11
            )
            RETURNING id, booking_no`,
           [
             customerId,
+            payload.idempotency_key ?? null,
             bookingKind,
             bookingStatus,
             effectiveRentDate,
             effectiveDueDate,
             payload.event_date ?? null,
-            payload.discount ?? 0,
+            discount,
             depositAmount,
             lateFeePerDaySnapshot,
             payload.notes ?? null,
@@ -750,34 +848,38 @@ router.post(
 
         const bookingId = insertBookingRes.rows[0].id
 
-        // 5. Insert booking_items
-        // For a sale, booking_items.rent_price holds the sale price at that moment
+        // 5. Insert booking_items (supporting mixed rent & sale items in the same bill)
         for (const item of requestedItems) {
           const itemPrice = resolvedItemPrices.get(item.piece_id)
+          const isItemSale = item.itemKind === 'sale'
+          const itemStatus = isItemSale ? 'sold' : rentItemStatus
+          const itemRentDate = isItemSale ? todayStr : effectiveRentDate
+          const itemDueDate = isItemSale ? todayStr : effectiveDueDate
 
           await client.query(
             `INSERT INTO booking_items (
-               booking_id, piece_id, rent_price, status, rent_date, due_date
+               booking_id, piece_id, item_kind, rent_price, status, rent_date, due_date
              )
-             VALUES ($1, $2, $3, $4, $5, $6)`,
+             VALUES ($1, $2, $3, $4, $5, $6, $7)`,
             [
               bookingId,
               item.piece_id,
+              item.itemKind,
               itemPrice,
               itemStatus,
-              effectiveRentDate,
-              effectiveDueDate,
+              itemRentDate,
+              itemDueDate,
             ]
           )
         }
 
-        if (bookingKind === 'sale') {
+        if (salePieceIds.length > 0) {
           await client.query(
             `UPDATE pieces
              SET stock_quantity = GREATEST(0, stock_quantity - 1),
                  is_sold_out = (GREATEST(0, stock_quantity - 1) <= 0)
              WHERE id = ANY($1::uuid[])`,
-            [sortedPieceIds]
+            [salePieceIds]
           )
         }
 
@@ -811,24 +913,46 @@ router.post(
             kind: bookingKind,
             status: bookingStatus,
             piece_ids: pieceIds,
+            sale_piece_ids: salePieceIds,
+            rent_piece_ids: rentPieceIds,
             rent_date: effectiveRentDate,
             due_date: effectiveDueDate,
+            subtotal,
+            discount,
+            deposit_amount: depositAmount,
           },
         })
 
         const full = await fetchFullBooking(client, bookingId)
-        return formatBooking(full)
+        return { booking: formatBooking(full), idempotentReplay: false }
       })
     } catch (err) {
+      if (
+        err?.code === '23505' &&
+        payload.idempotency_key &&
+        String(err?.constraint || '').includes('idempotency')
+      ) {
+        const replayRes = await query(
+          `SELECT id FROM bookings WHERE idempotency_key = $1`,
+          [payload.idempotency_key]
+        )
+        if (replayRes.rows.length > 0) {
+          const fullReplay = await fetchFullBooking(query, replayRes.rows[0].id)
+          return res.status(200).json({ data: formatBooking(fullReplay), idempotent_replay: true })
+        }
+      }
       await throwConflictFromExclusionError(
         err,
-        pieceIds,
+        rentPieceIds.length > 0 ? rentPieceIds : pieceIds,
         effectiveRentDate || payload.rent_date,
         effectiveDueDate || payload.due_date
       )
     }
 
-    return res.status(201).json({ data: createdBooking })
+    return res.status(result.idempotentReplay ? 200 : 201).json({
+      data: result.booking,
+      ...(result.idempotentReplay ? { idempotent_replay: true } : {}),
+    })
   })
 )
 
@@ -859,7 +983,7 @@ router.post(
         `SELECT bi.id, bi.piece_id, p.name, p.operational_status, p.archived_at
          FROM booking_items bi
          JOIN pieces p ON p.id = bi.piece_id
-         WHERE bi.booking_id = $1 AND bi.status = 'reserved'
+         WHERE bi.booking_id = $1 AND bi.item_kind = 'rent' AND bi.status = 'reserved'
          ORDER BY bi.piece_id ASC
          FOR UPDATE OF bi, p`,
         [bookingId]
@@ -879,7 +1003,7 @@ router.post(
         [bookingId]
       )
       await client.query(
-        `UPDATE booking_items SET status = 'picked_up' WHERE booking_id = $1 AND status = 'reserved'`,
+        `UPDATE booking_items SET status = 'picked_up' WHERE booking_id = $1 AND item_kind = 'rent' AND status = 'reserved'`,
         [bookingId]
       )
 
@@ -943,7 +1067,7 @@ router.post(
         `SELECT bi.id, bi.piece_id
          FROM booking_items bi
          JOIN pieces p ON p.id = bi.piece_id
-         WHERE bi.booking_id = $1 AND bi.status <> 'cancelled'
+         WHERE bi.booking_id = $1 AND bi.item_kind = 'rent' AND bi.status <> 'cancelled'
          ORDER BY bi.piece_id ASC
          FOR UPDATE OF bi, p`,
         [bookingId]
@@ -1116,6 +1240,17 @@ router.post(
         )
       }
 
+      const soldItemsInMixedRes = await client.query(
+        `SELECT bi.piece_id
+         FROM booking_items bi
+         JOIN pieces p ON p.id = bi.piece_id
+         WHERE bi.booking_id = $1 AND bi.item_kind = 'sale' AND bi.status = 'sold'
+         ORDER BY bi.piece_id ASC
+         FOR UPDATE OF bi, p`,
+        [bookingId]
+      )
+      const soldMixedPieceIds = soldItemsInMixedRes.rows.map((r) => r.piece_id)
+
       await client.query(
         `UPDATE bookings
          SET status = 'cancelled',
@@ -1128,6 +1263,15 @@ router.post(
         `UPDATE booking_items SET status = 'cancelled' WHERE booking_id = $1`,
         [bookingId]
       )
+      if (soldMixedPieceIds.length > 0) {
+        await client.query(
+          `UPDATE pieces
+           SET stock_quantity = stock_quantity + 1,
+               is_sold_out = false
+           WHERE id = ANY($1::uuid[])`,
+          [soldMixedPieceIds]
+        )
+      }
 
       await writeAuditLog(client, {
         actor: req.user?.email || 'owner',
@@ -1136,7 +1280,8 @@ router.post(
         entityId: bookingId,
         details: {
           booking_no: current.booking_no,
-          kind: 'rent',
+          kind: current.kind,
+          restored_sale_piece_ids: soldMixedPieceIds,
           cancel_reason: payload.cancel_reason ?? null,
         },
       })
@@ -1194,7 +1339,7 @@ router.patch(
           `SELECT bi.piece_id, p.id, p.name, p.stock_quantity, p.is_sold_out
            FROM booking_items bi
            JOIN pieces p ON p.id = bi.piece_id
-           WHERE bi.booking_id = $1
+           WHERE bi.booking_id = $1 AND bi.item_kind = 'rent'
            ORDER BY bi.piece_id ASC
            FOR UPDATE OF p`,
           [bookingId]

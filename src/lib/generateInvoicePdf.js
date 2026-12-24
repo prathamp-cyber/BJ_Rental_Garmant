@@ -73,12 +73,14 @@ export function buildInvoicePdfDoc(
 
   const {
     isRental,
+    isMixed,
     lineItems,
     subtotal,
     discount,
     lateFee,
     damageCharge,
     depositAmount,
+    netCharges,
     totalAmount,
   } = computeInvoiceTotals(booking, invoiceObj)
 
@@ -151,7 +153,12 @@ export function buildInvoicePdfDoc(
   doc.setFont('helvetica', 'bold')
   doc.setFontSize(14)
   doc.setTextColor(...maroonColor)
-  doc.text(isRental ? 'RENTAL INVOICE' : 'SALE INVOICE', RIGHT, rightY, { align: 'right' })
+  doc.text(
+    isMixed ? 'SALE & RENTAL INVOICE' : isRental ? 'RENTAL INVOICE' : 'SALE INVOICE',
+    RIGHT,
+    rightY,
+    { align: 'right' }
+  )
   rightY += 6
 
   doc.setFont('helvetica', 'bold')
@@ -289,9 +296,10 @@ export function buildInvoicePdfDoc(
   y += 8.5
 
   lineItems.forEach((item, idx) => {
+    const kindPrefix = item.itemKind === 'sale' ? '[BUY] ' : '[RENT] '
     doc.setFont('helvetica', 'bold')
     doc.setFontSize(9.2)
-    const nameLines = doc.splitTextToSize(String(item.name || 'Garment'), COL_ITEM_W)
+    const nameLines = doc.splitTextToSize(`${kindPrefix}${String(item.name || 'Garment')}`, COL_ITEM_W)
 
     doc.setFont('helvetica', 'normal')
     doc.setFontSize(8.8)
@@ -340,23 +348,21 @@ export function buildInvoicePdfDoc(
   })
 
   // -------------------------------------------------------------------------
-  // 4. FINANCIAL SUMMARY (Keep entire summary block together)
+  // 4. FINANCIAL SUMMARY (Keep refundable deposit strictly separate from Sale/Rent charges)
   // -------------------------------------------------------------------------
-  const summaryRows = [
-    { label: 'Subtotal', value: formatInr(subtotal) },
+  const chargeRows = [
+    { label: 'Subtotal (Charges)', value: formatInr(subtotal) },
     ...(discount > 0 ? [{ label: 'Discount', value: `- ${formatInr(discount)}` }] : []),
     ...(isRental && lateFee > 0 ? [{ label: 'Late Fee', value: formatInr(lateFee) }] : []),
     ...(isRental && damageCharge > 0
       ? [{ label: 'Damage Charge', value: formatInr(damageCharge) }]
       : []),
-    ...(isRental && depositAmount > 0
-      ? [{ label: 'Security Deposit (Refundable)', value: formatInr(depositAmount) }]
-      : []),
   ]
 
-  const boxW = 86
+  const boxW = 92
   const boxX = RIGHT - boxW
-  const summaryBoxH = summaryRows.length * 6.2 + 13
+  const depositBoxH = isRental && depositAmount > 0 ? 15 : 0
+  const summaryBoxH = chargeRows.length * 6.2 + 14 + depositBoxH
 
   if (y + summaryBoxH + 10 > PAGE_BOTTOM_SAFE) {
     doc.addPage()
@@ -372,7 +378,7 @@ export function buildInvoicePdfDoc(
   doc.rect(boxX, y, boxW, summaryBoxH, 'S')
 
   let sy = y + 5.8
-  summaryRows.forEach((row) => {
+  chargeRows.forEach((row) => {
     doc.setFont('helvetica', 'normal')
     doc.setFontSize(9)
     doc.setTextColor(...mutedColor)
@@ -389,13 +395,35 @@ export function buildInvoicePdfDoc(
   doc.line(boxX + 3, sy - 1.5, RIGHT - 3, sy - 1.5)
 
   doc.setFont('helvetica', 'bold')
-  doc.setFontSize(10.5)
+  doc.setFontSize(10.2)
   doc.setTextColor(...inkColor)
-  doc.text('TOTAL PAYABLE', boxX + 4, sy + 4.2)
+  doc.text('BILL TOTAL (CHARGES)', boxX + 4, sy + 4.2)
 
-  doc.setFontSize(11.5)
+  doc.setFontSize(11.2)
   doc.setTextColor(...maroonColor)
-  doc.text(formatInr(totalAmount), RIGHT - 4, sy + 4.2, { align: 'right' })
+  doc.text(formatInr(netCharges ?? totalAmount), RIGHT - 4, sy + 4.2, { align: 'right' })
+
+  if (isRental && depositAmount > 0) {
+    sy += 8.8
+    doc.setDrawColor(...borderColor)
+    doc.setLineWidth(0.3)
+    doc.line(boxX + 3, sy, RIGHT - 3, sy)
+
+    doc.setFont('helvetica', 'bold')
+    doc.setFontSize(8.5)
+    doc.setTextColor(...mutedColor)
+    doc.text('Security Deposit (Refundable)', boxX + 4, sy + 4.8)
+
+    doc.setFont('helvetica', 'bold')
+    doc.setFontSize(9.2)
+    doc.setTextColor(...inkColor)
+    doc.text(formatInr(depositAmount), RIGHT - 4, sy + 4.8, { align: 'right' })
+
+    doc.setFont('helvetica', 'normal')
+    doc.setFontSize(7.2)
+    doc.setTextColor(...mutedColor)
+    doc.text('Held separately; refunded on safe return.', boxX + 4, sy + 8.5)
+  }
 
   // -------------------------------------------------------------------------
   // 5. FOOTER (Consistent bottom placement on every page, never overlapping)

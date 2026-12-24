@@ -187,6 +187,8 @@ export const api = {
     published = 'ALL',
     listingType = 'ALL',
     mode = 'ALL',
+    from,
+    to,
     signal,
   } = {}) {
     const params = new URLSearchParams({
@@ -199,6 +201,10 @@ export const api = {
       listingType: listingType || 'ALL',
       mode: mode || 'ALL',
     })
+    if (from && to) {
+      params.set('from', from)
+      params.set('to', to)
+    }
 
     const payload = await request(`/pieces?${params.toString()}`, { signal })
     const totalCount = payload.count ?? 0
@@ -446,6 +452,21 @@ export const api = {
     return payload.data || []
   },
 
+  async lookupCustomerByPhone(phone, { signal } = {}) {
+    try {
+      const payload = await request(
+        `/customers/lookup?phone=${encodeURIComponent(phone)}`,
+        { signal }
+      )
+      return payload.data || null
+    } catch (err) {
+      if (err instanceof ApiError && err.status === 404) {
+        return null
+      }
+      throw err
+    }
+  },
+
   // Shop Settings
   async getShopSettings({ signal } = {}) {
     return fetchAdminCached('/settings', async () => {
@@ -497,10 +518,18 @@ export const api = {
   },
 
   async createBooking(booking) {
+    const hasRentItems =
+      booking.kind === 'rent' ||
+      booking.kind === 'mixed' ||
+      (Array.isArray(booking.items) && booking.items.some((i) => i.kind === 'rent'))
+
     const body = {
-      kind: booking.kind || 'sale',
+      kind: booking.kind || (hasRentItems ? 'rent' : 'sale'),
       discount: booking.discount ? parseFloat(booking.discount) : 0,
       notes: booking.notes || null,
+    }
+    if (booking.idempotency_key) {
+      body.idempotency_key = booking.idempotency_key
     }
     if (Array.isArray(booking.items) && booking.items.length > 0) {
       body.items = booking.items
@@ -516,7 +545,7 @@ export const api = {
     }
     if (booking.rent_date) body.rent_date = booking.rent_date
     if (booking.due_date) body.due_date = booking.due_date
-    if (booking.kind === 'rent') {
+    if (hasRentItems) {
       body.deposit_enabled = Boolean(booking.deposit_enabled)
       body.deposit_amount =
         booking.deposit_enabled && booking.deposit_amount !== '' && booking.deposit_amount !== null

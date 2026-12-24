@@ -54,7 +54,8 @@ BEGIN
     UPDATE booking_items
     SET rent_date = NEW.rent_date,
         due_date = NEW.due_date
-    WHERE booking_id = NEW.id;
+    WHERE booking_id = NEW.id
+      AND item_kind = 'rent';
   END IF;
   RETURN NEW;
 END;
@@ -265,8 +266,9 @@ CREATE INDEX IF NOT EXISTS idx_customers_not_archived ON customers (created_at D
 CREATE TABLE IF NOT EXISTS bookings (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   booking_no TEXT NOT NULL UNIQUE DEFAULT ('BK-' || lpad(nextval('booking_no_seq')::text, 4, '0')),
+  idempotency_key TEXT NULL,
   customer_id UUID NOT NULL REFERENCES customers(id) ON DELETE RESTRICT,
-  kind TEXT NOT NULL DEFAULT 'rent' CHECK (kind IN ('rent', 'sale')),
+  kind TEXT NOT NULL DEFAULT 'rent' CHECK (kind IN ('rent', 'sale', 'mixed')),
   status TEXT NOT NULL DEFAULT 'reserved' CHECK (status IN ('reserved', 'active', 'returned', 'completed', 'cancelled')),
   rent_date DATE NOT NULL,
   due_date DATE NOT NULL,
@@ -292,19 +294,21 @@ CREATE TABLE IF NOT EXISTS bookings (
   ),
   CONSTRAINT chk_bookings_kind_status CHECK (
     (kind = 'sale' AND status IN ('completed', 'cancelled')) OR
-    (kind = 'rent' AND status IN ('reserved', 'active', 'returned', 'cancelled'))
+    (kind IN ('rent', 'mixed') AND status IN ('reserved', 'active', 'returned', 'cancelled'))
   )
 );
 
 CREATE INDEX IF NOT EXISTS idx_bookings_customer_id ON bookings (customer_id);
 CREATE INDEX IF NOT EXISTS idx_bookings_status_due_date ON bookings (status, due_date);
 CREATE INDEX IF NOT EXISTS idx_bookings_kind_created_at ON bookings (kind, created_at DESC);
+CREATE UNIQUE INDEX IF NOT EXISTS idx_bookings_idempotency_key ON bookings (idempotency_key) WHERE idempotency_key IS NOT NULL;
 
 -- 9. booking_items
 CREATE TABLE IF NOT EXISTS booking_items (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   booking_id UUID NOT NULL REFERENCES bookings(id) ON DELETE RESTRICT,
   piece_id UUID NOT NULL REFERENCES pieces(id) ON DELETE RESTRICT,
+  item_kind TEXT NOT NULL DEFAULT 'rent' CHECK (item_kind IN ('rent', 'sale')),
   rent_price NUMERIC(10, 2) NOT NULL CHECK (rent_price >= 0),
   status TEXT NOT NULL DEFAULT 'reserved' CHECK (status IN ('reserved', 'picked_up', 'returned', 'sold', 'cancelled')),
   rent_date DATE NOT NULL,
@@ -596,5 +600,6 @@ VALUES
   ('011_inventory_delete_and_dual_availability'),
   ('012_qr_checkout_and_size_availability'),
   ('013_hero_slide_placement'),
-  ('014_global_page_hero_banners')
+  ('014_global_page_hero_banners'),
+  ('015_mixed_bills_and_idempotency')
 ON CONFLICT (version) DO NOTHING;

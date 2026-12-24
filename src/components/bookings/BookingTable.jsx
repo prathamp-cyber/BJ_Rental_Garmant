@@ -22,10 +22,10 @@ export default function BookingTable({ bookings = [] }) {
           There are no garment sales or rentals matching your filters.
         </p>
         <Link
-          to="/admin/bookings/new"
+          to="/admin/new-entry"
           className="inline-flex items-center justify-center gap-2 px-5 py-2.5 min-h-[44px] bg-maroon text-white rounded-xl text-sm font-semibold hover:bg-maroon-hover transition-colors shadow-sm"
         >
-          New Sale / Rental
+          New Entry
         </Link>
       </div>
     )
@@ -37,7 +37,8 @@ export default function BookingTable({ bookings = [] }) {
       <div className="block sm:hidden space-y-3">
         {bookings.map((booking) => {
           const piece = booking.piece || {}
-          const isRental = booking.kind === 'rent'
+          const itemCount = Array.isArray(booking.items) ? booking.items.length : 1
+          const isRental = booking.kind === 'rent' || booking.kind === 'mixed'
           const overdueDays = Number(booking.financials?.overdue_days || 0)
           return (
             <div
@@ -95,6 +96,7 @@ export default function BookingTable({ bookings = [] }) {
                     className="font-bold text-ink hover:text-maroon transition-colors text-sm truncate block"
                   >
                     {piece.name || 'Unknown Piece'}
+                    {itemCount > 1 ? ` (+${itemCount - 1} more)` : ''}
                   </Link>
                   <div className="text-xs text-ink-muted flex items-center gap-2">
                     <span className="truncate">{piece.category}</span>
@@ -160,7 +162,8 @@ export default function BookingTable({ bookings = [] }) {
             <tbody className="divide-y divide-sand">
               {bookings.map((booking) => {
                 const piece = booking.piece || {}
-                const isRental = booking.kind === 'rent'
+                const itemCount = Array.isArray(booking.items) ? booking.items.length : 1
+                const isRental = booking.kind === 'rent' || booking.kind === 'mixed'
                 const overdueDays = Number(booking.financials?.overdue_days || 0)
                 return (
                   <tr
@@ -223,6 +226,7 @@ export default function BookingTable({ bookings = [] }) {
                             className="font-semibold text-ink hover:text-maroon transition-colors line-clamp-1"
                           >
                             {piece.name || 'Unknown Piece'}
+                            {itemCount > 1 ? ` (+${itemCount - 1} more)` : ''}
                           </Link>
                           <div className="text-xs text-ink-muted flex items-center gap-2">
                             <span>{piece.category}</span>

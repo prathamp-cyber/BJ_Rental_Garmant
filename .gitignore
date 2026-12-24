@@ -21,6 +21,7 @@ dist-ssr
 .env.local
 .env.production
 .env.development
+!.env.example
 
 # Editor & OS files
 .vscode/*

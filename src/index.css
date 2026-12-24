@@ -629,3 +629,34 @@ html:not(.intro-done) .hero-ken-burns {
     animation: none;
   }
 }
+
+@media print {
+  @page {
+    size: auto;
+    margin: 12mm;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #2A1C14 !important;
+  }
+
+  aside,
+  header,
+  nav,
+  .no-print {
+    display: none !important;
+  }
+
+  main {
+    padding: 0 !important;
+    margin: 0 !important;
+    max-width: 100% !important;
+  }
+
+  .print-bill-sheet {
+    border: 1px solid #d9c7a8 !important;
+    box-shadow: none !important;
+    break-inside: avoid;
+  }
+}

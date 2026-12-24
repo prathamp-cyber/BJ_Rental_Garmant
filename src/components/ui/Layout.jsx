@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react'
 import { NavLink, Outlet, useNavigate, useLocation } from 'react-router-dom'
 import {
   LayoutDashboard,
+  PlusCircle,
   Shirt,
   CalendarCheck,
   Globe,
@@ -24,6 +25,7 @@ import BrandLogo from './BrandLogo'
 
 const SIDEBAR_ROUTE_PREFETCH = {
   '/admin/dashboard': () => import('../../pages/DashboardPage'),
+  '/admin/new-entry': () => import('../../pages/NewEntryPage'),
   '/admin/inventory': () => import('../../pages/InventoryListPage'),
   '/admin/bookings': () => import('../../pages/BookingsListPage'),
   '/admin/website/hero': () => import('../../pages/WebsiteHeroPage'),
@@ -53,6 +55,7 @@ export default function Layout() {
 
   const navItems = [
     { label: 'Dashboard', path: '/admin/dashboard', icon: LayoutDashboard },
+    { label: 'New Entry', path: '/admin/new-entry', icon: PlusCircle },
     { label: 'Inventory', path: '/admin/inventory', icon: Shirt },
     { label: 'Sales', path: '/admin/bookings', icon: CalendarCheck },
   ]

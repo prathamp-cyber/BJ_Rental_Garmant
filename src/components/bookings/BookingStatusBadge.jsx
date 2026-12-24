@@ -2,15 +2,18 @@ import React from 'react'
 
 export function TransactionKindBadge({ kind }) {
   const isSale = kind === 'sale'
+  const isMixed = kind === 'mixed'
   return (
     <span
       className={`inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold border ${
         isSale
           ? 'bg-maroon-light text-maroon border-maroon-border'
-          : 'bg-gold-light text-ink border-gold/50'
+          : isMixed
+            ? 'bg-amber-50 text-gold-dark border-gold/60'
+            : 'bg-gold-light text-ink border-gold/50'
       }`}
     >
-      {isSale ? 'Sale' : 'Rental'}
+      {isSale ? 'Sale' : isMixed ? 'Rent + Buy' : 'Rental'}
     </span>
   )
 }

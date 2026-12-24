@@ -93,17 +93,35 @@ const PIECE_SELECT_SQL = `
   ${DERIVED_STATUS_SQL} AS derived_status
 `
 
-const listPiecesQuerySchema = z.object({
-  page: z.coerce.number().int().min(1).max(1000).default(1),
-  pageSize: z.coerce.number().int().min(1).max(100).default(24),
-  search: z.string().trim().max(80).optional().default(''),
-  category: z.string().trim().max(80).optional().default('ALL'),
-  status: z.enum(['ALL', ...LEGACY_AND_V2_STATUSES]).optional().default('ALL'),
-  includeArchived: z.enum(['true', 'false']).optional().default('false'),
-  published: z.enum(['ALL', 'true', 'false']).optional().default('ALL'),
-  listingType: z.enum(['ALL', ...LISTING_TYPES]).optional().default('ALL'),
-  mode: z.enum(['ALL', 'rent', 'sale']).optional().default('ALL'),
-})
+const listPiecesQuerySchema = z
+  .object({
+    page: z.coerce.number().int().min(1).max(1000).default(1),
+    pageSize: z.coerce.number().int().min(1).max(100).default(24),
+    search: z.string().trim().max(80).optional().default(''),
+    category: z.string().trim().max(80).optional().default('ALL'),
+    status: z.enum(['ALL', ...LEGACY_AND_V2_STATUSES]).optional().default('ALL'),
+    includeArchived: z.enum(['true', 'false']).optional().default('false'),
+    published: z.enum(['ALL', 'true', 'false']).optional().default('ALL'),
+    listingType: z.enum(['ALL', ...LISTING_TYPES]).optional().default('ALL'),
+    mode: z.enum(['ALL', 'rent', 'sale']).optional().default('ALL'),
+    from: z.string().refine(isValidIsoDate, 'Invalid from date').optional(),
+    to: z.string().refine(isValidIsoDate, 'Invalid to date').optional(),
+  })
+  .superRefine((data, ctx) => {
+    if ((data.from && !data.to) || (!data.from && data.to)) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: 'Both from and to dates must be provided together',
+      })
+    }
+    if (data.from && data.to && data.to < data.from) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: ['to'],
+        message: 'to date cannot be before from date',
+      })
+    }
+  })
 
 const availablePiecesQuerySchema = z
   .object({
@@ -444,8 +462,19 @@ async function fetchPieceByIdWithJoin(clientOrQuery, id) {
 router.get(
   '/',
   asyncHandler(async (req, res) => {
-    const { page, pageSize, search, category, status, includeArchived, published, listingType, mode } =
-      listPiecesQuerySchema.parse(req.query)
+    const {
+      page,
+      pageSize,
+      search,
+      category,
+      status,
+      includeArchived,
+      published,
+      listingType,
+      mode,
+      from,
+      to,
+    } = listPiecesQuerySchema.parse(req.query)
 
     const conditions = []
     const params = []
@@ -512,9 +541,34 @@ router.get(
       params
     )
 
-    const listParams = [...params, pageSize, offset]
+    const listParams = [...params]
+    let overlapSelectSql = `'[]'::json AS overlapping_bookings`
+    if (from && to) {
+      listParams.push(from, to)
+      const fromIdx = listParams.length - 1
+      const toIdx = listParams.length
+      overlapSelectSql = `COALESCE((
+        SELECT json_agg(
+          json_build_object(
+            'booking_id', b.id,
+            'booking_no', b.booking_no,
+            'rent_date', TO_CHAR(bi.rent_date, 'YYYY-MM-DD'),
+            'due_date', TO_CHAR(bi.due_date, 'YYYY-MM-DD'),
+            'status', bi.status
+          )
+          ORDER BY bi.rent_date ASC
+        )
+        FROM booking_items bi
+        JOIN bookings b ON b.id = bi.booking_id
+        WHERE bi.piece_id = p.id
+          AND bi.status IN ('reserved', 'picked_up')
+          AND bi.period && daterange($${fromIdx}::date, $${toIdx}::date, '[]')
+      ), '[]'::json) AS overlapping_bookings`
+    }
+
+    listParams.push(pageSize, offset)
     const dataResult = await query(
-      `SELECT ${PIECE_SELECT_SQL}
+      `SELECT ${PIECE_SELECT_SQL}, ${overlapSelectSql}
        FROM pieces p
        JOIN categories c ON c.id = p.category_id
        ${whereClause}

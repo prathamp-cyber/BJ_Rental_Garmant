@@ -72,8 +72,10 @@ export default function BookingsDetailPage() {
   }, [])
 
   const syncReturnDefaults = useCallback((b, settings) => {
-    if (!b || b.kind !== 'rent') return
-    const items = Array.isArray(b.items) ? b.items : []
+    if (!b || (b.kind !== 'rent' && b.kind !== 'mixed')) return
+    const items = (Array.isArray(b.items) ? b.items : []).filter(
+      (it) => (it.item_kind || 'rent') !== 'sale'
+    )
     setReturnItems(
       items.map((it) => ({
         piece_id: it.piece_id,
@@ -109,7 +111,7 @@ export default function BookingsDetailPage() {
       setBooking(data)
       setInvoice(inv)
       setShopSettings(settings)
-      setPaymentPurpose(data?.kind === 'rent' ? 'rent' : 'other')
+      setPaymentPurpose(data?.kind === 'rent' || data?.kind === 'mixed' ? 'rent' : 'other')
       syncReturnDefaults(data, settings)
     } catch (err) {
       if (isAbortError(err)) return
@@ -263,8 +265,9 @@ export default function BookingsDetailPage() {
     setActionBusy(true)
     try {
       await api.addBookingPayment(booking.id, {
-        direction: booking.kind === 'rent' ? paymentDirection : 'in',
-        purpose: booking.kind === 'rent' ? paymentPurpose : 'other',
+        direction:
+          booking.kind === 'rent' || booking.kind === 'mixed' ? paymentDirection : 'in',
+        purpose: booking.kind === 'rent' || booking.kind === 'mixed' ? paymentPurpose : 'other',
         amount: amt,
         method: paymentMethod,
         note: paymentNote.trim() || null,
@@ -308,7 +311,8 @@ export default function BookingsDetailPage() {
     )
   }
 
-  const isRental = booking.kind === 'rent'
+  const isRental = booking.kind === 'rent' || booking.kind === 'mixed'
+  const isMixed = booking.kind === 'mixed'
   const financials = booking.financials || {}
   const overdueDays = Number(financials.overdue_days || 0)
   const items = Array.isArray(booking.items) && booking.items.length > 0
@@ -323,7 +327,7 @@ export default function BookingsDetailPage() {
     lateFee,
     damageCharge,
     depositAmount,
-    totalAmount,
+    netCharges,
   } = computeInvoiceTotals(booking, invoice)
 
   return (
@@ -645,7 +649,7 @@ export default function BookingsDetailPage() {
         <div className="border-b border-sand pb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div>
             <h1 className="font-display text-2xl font-bold text-ink">
-              {isRental ? 'Rental Summary' : 'Sale Summary'} ({booking.booking_no})
+              {isMixed ? 'Sale & Rental Bill' : isRental ? 'Rental Summary' : 'Sale Summary'} ({booking.booking_no})
             </h1>
             <p className="text-xs text-ink-muted mt-0.5 break-all">ID: {booking.id}</p>
           </div>
@@ -684,11 +688,12 @@ export default function BookingsDetailPage() {
         {/* Garment Items Section */}
         <div className="space-y-3">
           <h3 className="text-xs font-bold uppercase tracking-wider text-ink-muted">
-            {isRental ? 'Rented Garment Pieces' : 'Sold Garment Pieces'}
+            {isMixed ? 'Garment Pieces (Rent & Buy)' : isRental ? 'Rented Garment Pieces' : 'Sold Garment Pieces'}
           </h3>
           <div className="space-y-2.5">
             {items.map((item) => {
               const p = item.piece || booking.piece || {}
+              const itemKind = item.item_kind || (booking.kind === 'sale' || item.status === 'sold' ? 'sale' : 'rent')
               return (
                 <div
                   key={item.id || item.piece_id}
@@ -707,16 +712,27 @@ export default function BookingsDetailPage() {
                       )}
                     </div>
                     <div className="min-w-0">
-                      <Link
-                        to={`/admin/inventory/${p.id}`}
-                        className="font-bold text-ink hover:text-maroon transition-colors block truncate"
-                      >
-                        {p.name || 'Unknown Piece'}
-                      </Link>
-                      <div className="text-xs text-ink-muted">
-                        {p.category} • Size: {p.size}
+                      <div className="flex flex-wrap items-center gap-2">
+                        <Link
+                          to={`/admin/inventory/${p.id}`}
+                          className="font-bold text-ink hover:text-maroon transition-colors truncate"
+                        >
+                          {p.name || 'Unknown Piece'}
+                        </Link>
+                        <span
+                          className={`px-2 py-0.5 rounded-full text-[10px] font-bold uppercase border ${
+                            itemKind === 'sale'
+                              ? 'bg-maroon-light text-maroon border-maroon-border'
+                              : 'bg-gold-light text-ink border-gold/50'
+                          }`}
+                        >
+                          {itemKind === 'sale' ? 'Buy' : 'Rent'}
+                        </span>
                       </div>
-                      {isRental && (item.condition_on_return || item.damage_note) && (
+                      <div className="text-xs text-ink-muted">
+                        {p.sku ? `${p.sku} • ` : ''}{p.category} • Size: {p.size}
+                      </div>
+                      {itemKind === 'rent' && (item.condition_on_return || item.damage_note) && (
                         <div className="text-[11px] text-ink-muted mt-1">
                           Return: {item.condition_on_return || 'Recorded'}{' '}
                           {item.damage_note ? `· ${item.damage_note}` : ''}
@@ -726,7 +742,7 @@ export default function BookingsDetailPage() {
                   </div>
                   <div className="text-right flex-shrink-0">
                     <span className="text-xs text-ink-muted block">
-                      {isRental ? 'Rent' : 'Sale Price'}
+                      {itemKind === 'sale' ? 'Sale Price' : 'Rent'}
                     </span>
                     <span className="font-extrabold text-maroon text-base">
                       ₹{Number(item.rent_price || p.rent_price || 0).toLocaleString('en-IN')}
@@ -800,15 +816,9 @@ export default function BookingsDetailPage() {
                 <span className="font-semibold text-ink">₹{damageCharge.toLocaleString('en-IN')}</span>
               </div>
             )}
-            {isRental && depositAmount > 0 && (
-              <div className="flex items-center justify-between text-xs text-ink-muted">
-                <span>Security Deposit (Refundable)</span>
-                <span className="font-semibold text-ink">₹{depositAmount.toLocaleString('en-IN')}</span>
-              </div>
-            )}
             <div className="flex items-center justify-between pt-1.5 border-t border-sand font-bold text-ink">
-              <span>Total</span>
-              <span className="text-maroon">₹{totalAmount.toLocaleString('en-IN')}</span>
+              <span>Bill Total (Charges)</span>
+              <span className="text-maroon">₹{netCharges.toLocaleString('en-IN')}</span>
             </div>
             <div className="flex items-center justify-between text-xs text-ink-muted pt-1">
               <span>Paid Towards Charges</span>
@@ -822,12 +832,18 @@ export default function BookingsDetailPage() {
                 ₹{Number(financials.balance_due || 0).toLocaleString('en-IN')}
               </span>
             </div>
-            {isRental && (
-              <div className="flex items-center justify-between text-xs text-ink-muted">
-                <span>Deposit Currently Held</span>
-                <span className="font-semibold text-ink">
-                  ₹{Number(financials.deposit_held || 0).toLocaleString('en-IN')}
-                </span>
+            {isRental && (depositAmount > 0 || Number(financials.deposit_held || 0) > 0) && (
+              <div className="mt-2 pt-2 border-t border-dashed border-gold/50 space-y-1">
+                <div className="flex items-center justify-between text-xs text-ink-muted">
+                  <span>Security Deposit (Refundable · Separate)</span>
+                  <span className="font-semibold text-ink">₹{depositAmount.toLocaleString('en-IN')}</span>
+                </div>
+                <div className="flex items-center justify-between text-xs text-ink-muted">
+                  <span>Deposit Currently Held</span>
+                  <span className="font-semibold text-gold-dark">
+                    ₹{Number(financials.deposit_held || 0).toLocaleString('en-IN')}
+                  </span>
+                </div>
               </div>
             )}
           </div>

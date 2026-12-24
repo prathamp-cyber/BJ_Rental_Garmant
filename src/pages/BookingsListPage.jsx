@@ -147,7 +147,13 @@ export default function BookingsListPage() {
   }
 
   const activeFilterParts = [
-    kindFilter === 'rent' ? 'Rentals' : kindFilter === 'sale' ? 'Sales' : '',
+    kindFilter === 'rent'
+      ? 'Rentals'
+      : kindFilter === 'sale'
+        ? 'Sales'
+        : kindFilter === 'mixed'
+          ? 'Rent + Buy'
+          : '',
     statusFilter !== 'ALL' ? statusFilter : '',
     periodFilter === 'this_month' ? 'This Month' : '',
     depositFilter === 'held' ? 'Deposits Held' : '',
@@ -172,10 +178,10 @@ export default function BookingsListPage() {
           </p>
         </div>
         <Link
-          to="/admin/bookings/new"
+          to="/admin/new-entry"
           className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 min-h-[44px] bg-maroon hover:bg-maroon-hover text-white font-semibold text-sm rounded-xl shadow-sm transition-colors cursor-pointer"
         >
-          <Plus className="w-4 h-4" /> New Transaction
+          <Plus className="w-4 h-4" /> New Entry
         </Link>
       </div>
 
@@ -259,6 +265,7 @@ export default function BookingsListPage() {
             { value: 'ALL', label: 'All' },
             { value: 'rent', label: 'Rentals' },
             { value: 'sale', label: 'Sales' },
+            { value: 'mixed', label: 'Mixed' },
           ].map((chip) => {
             const active = kindFilter === chip.value
             return (
