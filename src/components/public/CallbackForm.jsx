@@ -110,9 +110,9 @@ export default function CallbackForm({
       {error && (
         <div
           role="alert"
-          className="bg-rose-50 border border-rose-200 text-rose-800 p-3 rounded-xl flex items-center gap-2 text-xs sm:text-sm"
+          className="bg-ivory-soft border border-maroon/40 text-ink p-3 rounded-xl flex items-center gap-2 text-xs sm:text-sm font-medium"
         >
-          <AlertCircle className="w-4 h-4 flex-shrink-0" />
+          <AlertCircle className="w-4 h-4 text-maroon flex-shrink-0" />
           <span>{error}</span>
         </div>
       )}
@@ -138,7 +138,7 @@ export default function CallbackForm({
           htmlFor={`enq-name-${pieceSlug || 'general'}`}
           className="block text-xs font-bold uppercase tracking-wider text-ink-muted mb-1"
         >
-          Your Name <span className="text-rose-700">*</span>
+          Your Name <span className="text-maroon">*</span>
         </label>
         <input
           id={`enq-name-${pieceSlug || 'general'}`}
@@ -163,7 +163,7 @@ export default function CallbackForm({
           htmlFor={`enq-phone-${pieceSlug || 'general'}`}
           className="block text-xs font-bold uppercase tracking-wider text-ink-muted mb-1"
         >
-          Mobile Number <span className="text-rose-700">*</span>
+          Mobile Number <span className="text-maroon">*</span>
         </label>
         <input
           id={`enq-phone-${pieceSlug || 'general'}`}

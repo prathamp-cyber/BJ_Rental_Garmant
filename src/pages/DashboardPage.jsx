@@ -119,6 +119,12 @@ export default function DashboardPage() {
             New Entry
           </Link>
           <Link
+            to="/admin/find-entry"
+            className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 min-h-[44px] bg-ivory-soft hover:bg-sand/60 border border-maroon/40 text-ink font-semibold text-sm rounded-xl shadow-xs transition-colors"
+          >
+            Find Entry
+          </Link>
+          <Link
             to="/admin/bookings"
             className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 min-h-[44px] bg-gold-light hover:bg-gold/25 border border-gold/50 text-ink font-semibold text-sm rounded-xl shadow-xs transition-colors"
           >
@@ -137,12 +143,12 @@ export default function DashboardPage() {
 
       {/* Top-level Error Banner */}
       {error && (
-        <div className="bg-rose-50 border border-rose-200 text-rose-800 p-4 rounded-xl flex items-center gap-3">
-          <AlertCircle className="w-5 h-5 flex-shrink-0" />
+        <div className="bg-ivory-soft border border-maroon/40 text-ink p-4 rounded-xl flex items-center gap-3">
+          <AlertCircle className="w-5 h-5 text-maroon flex-shrink-0" />
           <div className="flex-1 text-sm font-medium">{error}</div>
           <button
             onClick={fetchDashboardData}
-            className="px-4 py-2 min-h-[44px] bg-rose-100 hover:bg-rose-200 text-rose-900 font-semibold text-xs rounded-lg transition-colors cursor-pointer"
+            className="px-4 py-2 min-h-[44px] bg-surface border border-sand hover:bg-ivory text-ink font-semibold text-xs rounded-lg transition-colors cursor-pointer"
           >
             Retry
           </button>
@@ -211,18 +217,18 @@ export default function DashboardPage() {
         <Link
           to="/admin/bookings?kind=rent&status=OVERDUE"
           aria-label="View overdue rentals"
-          className={`bg-surface p-5 rounded-xl border shadow-sm flex items-center justify-between gap-3 cursor-pointer hover:shadow-md hover:-translate-y-0.5 transition-all group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-maroon focus-visible:ring-offset-2 ${!loading && !error && overdueCount > 0 ? 'border-rose-300 bg-rose-50/40 hover:border-rose-400' : 'border-sand hover:border-maroon/40'}`}
+          className={`bg-surface p-5 rounded-xl border shadow-sm flex items-center justify-between gap-3 cursor-pointer hover:shadow-md hover:-translate-y-0.5 transition-all group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-maroon focus-visible:ring-offset-2 ${!loading && !error && overdueCount > 0 ? 'border-maroon bg-ivory-soft hover:border-maroon-hover' : 'border-sand hover:border-maroon/40'}`}
         >
           <div className="min-w-0">
             <span className="text-xs font-semibold text-ink-muted uppercase tracking-wider block">Overdue rentals</span>
-            <div className={`text-2xl font-extrabold mt-1 ${!error && overdueCount > 0 ? 'text-rose-700' : 'text-emerald-800'}`}>
+            <div className={`text-2xl font-extrabold mt-1 ${!error && overdueCount > 0 ? 'text-maroon-deep' : 'text-emerald-800'}`}>
               {loading ? <span className="text-sand">...</span> : error ? <span className="text-ink-muted">—</span> : overdueCount}
             </div>
-            <span className={`text-[11px] mt-0.5 block font-medium ${!error && overdueCount > 0 ? 'text-rose-700' : 'text-emerald-800/80'}`}>
+            <span className={`text-[11px] mt-0.5 block font-medium ${!error && overdueCount > 0 ? 'text-maroon' : 'text-emerald-800/80'}`}>
               {error ? 'Unable to check' : overdueCount > 0 ? 'Follow up on return' : 'All rentals on time'}
             </span>
           </div>
-          <div className={`p-3 rounded-xl border flex-shrink-0 transition-colors ${!error && overdueCount > 0 ? 'bg-rose-100 text-rose-700 border-rose-200 group-hover:bg-rose-600 group-hover:text-white' : 'bg-emerald-50 text-emerald-800 border-emerald-200 group-hover:bg-emerald-700 group-hover:text-white'}`}>
+          <div className={`p-3 rounded-xl border flex-shrink-0 transition-colors ${!error && overdueCount > 0 ? 'bg-maroon text-white border-maroon-deep group-hover:bg-maroon-hover' : 'bg-emerald-50 text-emerald-800 border-emerald-200 group-hover:bg-emerald-700 group-hover:text-white'}`}>
             <AlertTriangle className="w-6 h-6" />
           </div>
         </Link>
@@ -316,7 +322,7 @@ export default function DashboardPage() {
       <section className="bg-surface rounded-xl border border-sand shadow-sm overflow-hidden">
         <div className="px-5 py-4 border-b border-sand flex flex-wrap items-center justify-between gap-3 bg-ivory-soft/60">
           <div className="flex items-center gap-2.5">
-            <Clock className={`w-5 h-5 ${overdueBookings.length > 0 ? 'text-rose-600' : 'text-emerald-700'}`} />
+            <Clock className={`w-5 h-5 ${overdueBookings.length > 0 ? 'text-maroon' : 'text-emerald-700'}`} />
             <div>
               <h2 className="font-display text-lg font-bold text-ink">Overdue Rentals</h2>
               <p className="text-xs text-ink-muted">Rentals past their scheduled return date</p>
@@ -325,7 +331,7 @@ export default function DashboardPage() {
           <div className="flex items-center gap-2">
             <span className={`inline-flex items-center px-2.5 py-1 rounded-full text-xs font-bold border ${
               overdueBookings.length > 0
-                ? 'bg-rose-50 text-rose-700 border-rose-200'
+                ? 'bg-maroon text-white border-maroon-deep'
                 : 'bg-emerald-50 text-emerald-800 border-emerald-200'
             }`}>
               {loading ? 'Checking...' : `${overdueBookings.length} Overdue`}
@@ -342,7 +348,7 @@ export default function DashboardPage() {
         {loading ? (
           <div className="p-6 text-sm text-ink-muted">Loading overdue rentals...</div>
         ) : error ? (
-          <div className="p-6 text-sm text-rose-700">Unable to load overdue rentals right now.</div>
+          <div className="p-6 text-sm text-maroon font-medium">Unable to load overdue rentals right now.</div>
         ) : overdueBookings.length === 0 ? (
           <div className="p-6 flex items-center gap-3 text-sm text-emerald-800 bg-emerald-50/40">
             <CheckCircle2 className="w-5 h-5 text-emerald-700 flex-shrink-0" />
@@ -369,7 +375,7 @@ export default function DashboardPage() {
                           </div>
                         )}
                       </div>
-                      <span className="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-bold bg-rose-100 text-rose-800 border border-rose-200 flex-shrink-0">
+                      <span className="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-bold bg-maroon text-white border border-maroon-deep flex-shrink-0">
                         {daysLate > 0 ? `${daysLate}d overdue` : 'Overdue'}
                       </span>
                     </div>
@@ -431,7 +437,7 @@ export default function DashboardPage() {
                           {formatShortDate(b.due_date)}
                         </td>
                         <td className="py-3.5 px-4">
-                          <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-100 text-rose-800 border border-rose-200">
+                          <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-maroon text-white border border-maroon-deep">
                             {daysLate > 0 ? `${daysLate} day${daysLate === 1 ? '' : 's'}` : 'Overdue'}
                           </span>
                         </td>

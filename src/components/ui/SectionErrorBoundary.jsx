@@ -42,7 +42,7 @@ export default class SectionErrorBoundary extends Component {
             role="alert"
             className="bg-surface border border-sand rounded-2xl p-6 text-center max-w-lg mx-auto space-y-3 shadow-xs"
           >
-            <div className="w-10 h-10 rounded-full bg-rose-50 text-maroon flex items-center justify-center mx-auto border border-rose-200">
+            <div className="w-10 h-10 rounded-full bg-ivory-soft text-maroon flex items-center justify-center mx-auto border border-maroon/35">
               <AlertCircle className="w-5 h-5" />
             </div>
             <h2 className="font-display text-lg font-bold text-ink">

@@ -417,13 +417,13 @@ export default function WebsiteEnquiriesPage() {
           <p className="text-sm text-ink-muted">Loading enquiries...</p>
         </div>
       ) : error ? (
-        <div className="bg-rose-50 border border-rose-200 text-rose-800 p-4 rounded-xl flex items-center gap-3 text-sm">
-          <AlertCircle className="w-5 h-5 flex-shrink-0" />
+        <div className="bg-ivory-soft border border-maroon/40 text-ink p-4 rounded-xl flex items-center gap-3 text-sm font-medium">
+          <AlertCircle className="w-5 h-5 text-maroon flex-shrink-0" />
           <span className="flex-1">{error}</span>
           <button
             type="button"
             onClick={loadEnquiries}
-            className="px-3.5 py-1.5 bg-rose-100 hover:bg-rose-200 rounded-lg text-xs font-semibold cursor-pointer"
+            className="px-3.5 py-1.5 bg-surface border border-sand hover:bg-ivory rounded-lg text-xs font-semibold cursor-pointer"
           >
             Retry
           </button>

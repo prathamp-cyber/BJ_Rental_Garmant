@@ -297,7 +297,7 @@ export default function BookingsDetailPage() {
   if (error || !booking) {
     return (
       <div className="space-y-6 max-w-xl mx-auto mt-8">
-        <div className="bg-rose-50 border border-rose-200 text-rose-800 p-4 rounded-xl flex items-center gap-3 text-sm">
+        <div className="bg-ivory-soft border border-maroon/40 text-ink p-4 rounded-xl flex items-center gap-3 text-sm">
           <AlertCircle className="w-5 h-5 flex-shrink-0" />
           <span>{error || 'Transaction not found'}</span>
         </div>
@@ -371,11 +371,11 @@ export default function BookingsDetailPage() {
 
       {/* Overdue Alert Banner (Rentals) */}
       {isRental && booking.status === 'active' && overdueDays > 0 && (
-        <div className="bg-rose-50 border border-rose-200 text-rose-900 p-4 rounded-xl flex items-center gap-3 text-sm">
-          <AlertTriangle className="w-5 h-5 text-rose-700 flex-shrink-0" />
+        <div className="bg-ivory-soft border border-maroon/40 text-ink p-4 rounded-xl flex items-center gap-3 text-sm">
+          <AlertTriangle className="w-5 h-5 text-maroon flex-shrink-0" />
           <div>
-            <strong className="font-bold">Rental Overdue by {overdueDays} {overdueDays === 1 ? 'day' : 'days'}</strong>
-            <span className="block text-xs text-rose-800 mt-0.5">
+            <strong className="font-bold text-maroon-deep">Rental Overdue by {overdueDays} {overdueDays === 1 ? 'day' : 'days'}</strong>
+            <span className="block text-xs text-ink-muted mt-0.5">
               Due return date was {booking.due_date}. Record return or contact the customer.
             </span>
           </div>
@@ -426,9 +426,9 @@ export default function BookingsDetailPage() {
                 type="button"
                 onClick={() => setShowCancelPanel((v) => !v)}
                 disabled={actionBusy}
-                className="inline-flex items-center gap-2 px-4 py-2.5 min-h-[44px] rounded-xl border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-800 text-sm font-semibold cursor-pointer"
+                className="inline-flex items-center gap-2 px-4 py-2.5 min-h-[44px] rounded-xl border border-maroon/40 bg-ivory-soft hover:bg-sand/60 text-ink text-sm font-semibold cursor-pointer"
               >
-                <Ban className="w-4 h-4" /> Cancel Reservation
+                <Ban className="w-4 h-4 text-maroon" /> Cancel Reservation
               </button>
             </>
           )}
@@ -450,9 +450,9 @@ export default function BookingsDetailPage() {
               type="button"
               onClick={() => setShowCancelPanel((v) => !v)}
               disabled={actionBusy}
-              className="inline-flex items-center gap-2 px-4 py-2.5 min-h-[44px] rounded-xl border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-800 text-sm font-semibold cursor-pointer"
+              className="inline-flex items-center gap-2 px-4 py-2.5 min-h-[44px] rounded-xl border border-maroon/40 bg-ivory-soft hover:bg-sand/60 text-ink text-sm font-semibold cursor-pointer"
             >
-              <Ban className="w-4 h-4" /> Cancel Sale
+              <Ban className="w-4 h-4 text-maroon" /> Cancel Sale
             </button>
           )}
         </div>
@@ -462,12 +462,12 @@ export default function BookingsDetailPage() {
       {showCancelPanel && (
         <form
           onSubmit={handleCancelSubmit}
-          className="bg-rose-50/70 border border-rose-200 rounded-xl p-5 space-y-3"
+          className="bg-ivory-soft border border-maroon/35 rounded-xl p-5 space-y-3"
         >
-          <h3 className="font-bold text-rose-950 text-base">
+          <h3 className="font-bold text-ink text-base">
             {isRental ? 'Confirm Rental Cancellation' : 'Confirm Sale Cancellation'}
           </h3>
-          <p className="text-xs sm:text-sm text-rose-900">
+          <p className="text-xs sm:text-sm text-ink-muted">
             {isRental
               ? 'This will release the reserved dates so other customers can book this garment.'
               : 'Cancelling this sale marks the order as cancelled and returns the piece back to available stock.'}
@@ -477,7 +477,7 @@ export default function BookingsDetailPage() {
             value={cancelReason}
             onChange={(e) => setCancelReason(e.target.value)}
             placeholder="Reason for cancellation (optional)"
-            className="w-full px-3.5 py-2.5 min-h-[44px] rounded-xl border border-rose-200 bg-surface text-base lg:text-sm text-ink"
+            className="w-full px-3.5 py-2.5 min-h-[44px] rounded-xl border border-sand bg-surface text-base lg:text-sm text-ink"
           />
           <div className="flex flex-wrap gap-2 justify-end">
             <button
@@ -490,7 +490,7 @@ export default function BookingsDetailPage() {
             <button
               type="submit"
               disabled={actionBusy}
-              className="px-4 py-2 min-h-[44px] rounded-xl bg-rose-700 hover:bg-rose-800 text-white text-xs font-semibold cursor-pointer disabled:opacity-50"
+              className="px-4 py-2 min-h-[44px] rounded-xl bg-maroon-deep hover:bg-maroon text-white text-xs font-semibold cursor-pointer disabled:opacity-50"
             >
               {actionBusy ? 'Cancelling...' : isRental ? 'Confirm Cancel Rental' : 'Confirm Cancel Sale'}
             </button>
@@ -787,7 +787,7 @@ export default function BookingsDetailPage() {
               <p className="text-xs text-ink-muted pt-1 border-t border-sand">{booking.notes}</p>
             )}
             {booking.cancel_reason && (
-              <p className="text-xs text-rose-800 pt-1 border-t border-rose-200">
+              <p className="text-xs text-ink pt-1 border-t border-sand font-medium">
                 Cancel reason: {booking.cancel_reason}
               </p>
             )}
@@ -892,7 +892,7 @@ export default function BookingsDetailPage() {
                 </div>
                 <span
                   className={`font-extrabold ${
-                    pmt.direction === 'out' ? 'text-rose-700' : 'text-emerald-800'
+                    pmt.direction === 'out' ? 'text-maroon' : 'text-emerald-800'
                   }`}
                 >
                   {pmt.direction === 'out' ? '- ' : '+ '}₹{Number(pmt.amount).toLocaleString('en-IN')}

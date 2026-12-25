@@ -30,7 +30,7 @@ const STATUS_META = {
   },
   rejected: {
     label: 'Rejected',
-    cls: 'bg-rose-50 text-rose-800 border-rose-200',
+    cls: 'bg-ivory-soft text-maroon-deep border-maroon/40',
   },
 }
 
@@ -144,7 +144,7 @@ export default function OnlineOrdersPanel({ onCountChange }) {
       </div>
 
       {error && (
-        <div className="bg-rose-50 border border-rose-200 text-rose-800 p-4 rounded-xl text-sm">
+        <div className="bg-ivory-soft border border-maroon/40 text-ink p-4 rounded-xl text-sm font-medium">
           {error}
         </div>
       )}
@@ -240,7 +240,7 @@ export default function OnlineOrdersPanel({ onCountChange }) {
                               type="button"
                               disabled={isBusy}
                               onClick={() => handleStatusUpdate(order, 'rejected')}
-                              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-800 text-xs font-semibold disabled:opacity-50 cursor-pointer"
+                              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-maroon/40 bg-ivory-soft hover:bg-sand/60 text-ink text-xs font-semibold disabled:opacity-50 cursor-pointer"
                             >
                               <X className="w-3.5 h-3.5" />
                               Reject

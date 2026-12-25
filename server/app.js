@@ -83,7 +83,7 @@ export function createApp() {
 
     if (cfg.databaseUrl) {
       try {
-        const ping = await pingDatabaseWithTimeout(3000)
+        const ping = await pingDatabaseWithTimeout(8000)
         db = ping.db
         latestMigration = ping.latestMigration
       } catch {

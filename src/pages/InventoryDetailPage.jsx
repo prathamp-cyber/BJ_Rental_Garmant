@@ -191,8 +191,8 @@ export default function InventoryDetailPage() {
   if (error && !piece) {
     return (
       <div className="space-y-6 max-w-xl mx-auto mt-8">
-        <div className="bg-rose-50 border border-rose-200 text-rose-800 p-4 rounded-xl flex items-center gap-3 text-sm">
-          <AlertCircle className="w-5 h-5 flex-shrink-0" />
+        <div className="bg-ivory-soft border border-maroon/40 text-ink p-4 rounded-xl flex items-center gap-3 text-sm font-medium">
+          <AlertCircle className="w-5 h-5 text-maroon flex-shrink-0" />
           <span>{error || 'Piece not found'}</span>
         </div>
         <Link
@@ -230,7 +230,7 @@ export default function InventoryDetailPage() {
             type="button"
             onClick={() => setShowDeleteModal(true)}
             data-testid="detail-delete-piece-btn"
-            className="inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[44px] bg-rose-50 border border-rose-200 hover:bg-rose-700 text-rose-700 hover:text-white font-semibold text-sm rounded-xl shadow-xs transition-colors cursor-pointer"
+            className="inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[44px] bg-ivory-soft border border-maroon/35 hover:bg-maroon-deep text-ink hover:text-white font-semibold text-sm rounded-xl shadow-xs transition-colors cursor-pointer"
           >
             <Trash2 className="w-4 h-4" /> Delete Product
           </button>
@@ -519,12 +519,12 @@ export default function InventoryDetailPage() {
         </div>
 
         {bookingsError ? (
-          <div className="bg-rose-50 border border-rose-200 text-rose-800 p-4 rounded-xl flex items-center gap-3 text-sm">
-            <AlertCircle className="w-5 h-5 flex-shrink-0" />
+          <div className="bg-ivory-soft border border-maroon/40 text-ink p-4 rounded-xl flex items-center gap-3 text-sm font-medium">
+            <AlertCircle className="w-5 h-5 text-maroon flex-shrink-0" />
             <span className="flex-1">{bookingsError}</span>
             <button
               onClick={loadPieceAndBookings}
-              className="px-3 py-1.5 bg-rose-100 hover:bg-rose-200 text-rose-900 font-semibold text-xs rounded-lg transition-colors cursor-pointer"
+              className="px-3 py-1.5 bg-surface border border-sand hover:bg-ivory text-ink font-semibold text-xs rounded-lg transition-colors cursor-pointer"
             >
               Retry
             </button>

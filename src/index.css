@@ -3,23 +3,26 @@
 @tailwind utilities;
 
 :root {
-  --bj-wine: #7A1023;
-  --bj-gold: #B8862F;
-  --bj-gold-dark: #7E5718;
-  --bj-gold-light: #E9C877;
-  --bj-cream: #FBF3E7;
-  --bj-ink: #2A1C14;
+  --bj-wine: #4A2E1F;
+  --bj-brown: #4A2E1F;
+  --bj-mid-brown: #6B4A2F;
+  --bj-gold: #A07C54;
+  --bj-gold-dark: #6B4A2F;
+  --bj-gold-light: #E6D3B3;
+  --bj-cream: #FAF4EA;
+  --bj-beige: #E6D3B3;
+  --bj-ink: #2B1D14;
 
-  --color-maroon: #7A1023;
-  --color-maroon-hover: #610C1B;
-  --color-maroon-light: #F7E9EC;
-  --color-gold: #B8862F;
-  --color-gold-light: #E9C877;
-  --color-ivory: #FBF3E7;
+  --color-maroon: #4A2E1F;
+  --color-maroon-hover: #3A2316;
+  --color-maroon-light: #F4E9D6;
+  --color-gold: #A07C54;
+  --color-gold-light: #E6D3B3;
+  --color-ivory: #FAF4EA;
   --color-surface: #FFFFFF;
-  --color-ink: #2A1C14;
-  --color-muted: #665448;
-  --color-border: #E4D4BB;
+  --color-ink: #2B1D14;
+  --color-muted: #6B4A2F;
+  --color-border: #E6D3B3;
 
   /* Motion system tokens */
   --ease-out: cubic-bezier(.22, .61, .36, 1);
@@ -53,7 +56,7 @@
     color: var(--color-ink);
     min-height: 100vh;
     min-height: 100dvh;
-    -webkit-tap-highlight-color: rgba(122, 16, 35, 0.12);
+    -webkit-tap-highlight-color: rgba(74, 46, 31, 0.12);
     @apply font-sans antialiased;
   }
 

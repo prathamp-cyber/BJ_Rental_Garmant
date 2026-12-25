@@ -47,23 +47,23 @@ function renderSilhouetteIcon(name, category) {
 
 function resolveCardTheme(name, category) {
   const key = `${String(name || '')} ${String(category || '')}`.toLowerCase()
-  if (/wine|maroon|crimson|velvet/.test(key)) {
+  if (/wine|maroon|crimson|velvet|espresso|bronze/.test(key)) {
     return {
-      bg: 'radial-gradient(circle at 50% 34%, #5E0C1B 0%, #380710 100%)',
-      border: '#E9C877',
-      archStroke: '#E9C877',
-      ringBg: 'rgba(251, 243, 231, 0.08)',
-      iconStroke: '#E9C877',
+      bg: 'radial-gradient(circle at 50% 34%, #4A2E1F 0%, #2B1D14 100%)',
+      border: '#E6D3B3',
+      archStroke: '#E6D3B3',
+      ringBg: 'rgba(250, 244, 234, 0.08)',
+      iconStroke: '#E6D3B3',
       titleCls: 'text-ivory/90',
       subCls: 'text-gold-light/85',
     }
   }
   return {
-    bg: 'radial-gradient(circle at 50% 34%, #FBF3E7 0%, #F1E2CA 100%)',
-    border: '#B8862F',
-    archStroke: '#7A1023',
-    ringBg: 'rgba(122, 16, 35, 0.06)',
-    iconStroke: '#7A1023',
+    bg: 'radial-gradient(circle at 50% 34%, #FAF4EA 0%, #E6D3B3 100%)',
+    border: '#A07C54',
+    archStroke: '#4A2E1F',
+    ringBg: 'rgba(74, 46, 31, 0.06)',
+    iconStroke: '#4A2E1F',
     titleCls: 'text-ink',
     subCls: 'text-gold-dark',
   }

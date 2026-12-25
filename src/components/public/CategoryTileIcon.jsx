@@ -83,16 +83,16 @@ export default function CategoryTileIcon({ slug, name, className = '' }) {
         <rect x="8" y="8" width="224" height="164" rx="12" stroke="#B8862F" strokeOpacity="0.35" strokeWidth="1" />
         <path
           d="M 48 172 L 48 76 C 48 42 84 22 120 14 C 156 22 192 42 192 76 L 192 172"
-          stroke="#7A1023"
+          stroke="#4A2E1F"
           strokeOpacity="0.22"
           strokeWidth="1.2"
         />
-        <polygon points="120,24 124,29 120,34 116,29" fill="#B8862F" fillOpacity="0.6" />
+        <polygon points="120,24 124,29 120,34 116,29" fill="#A07C54" fillOpacity="0.6" />
       </svg>
 
       <div
         className="relative z-10 w-12 h-12 sm:w-16 sm:h-16 md:w-20 md:h-20 rounded-full flex items-center justify-center border border-gold/55 shadow-xs"
-        style={{ background: 'rgba(122, 16, 35, 0.06)' }}
+        style={{ background: 'rgba(74, 46, 31, 0.06)' }}
       >
         <svg
           viewBox="0 0 48 48"

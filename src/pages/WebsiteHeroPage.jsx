@@ -434,13 +434,13 @@ export default function WebsiteHeroPage() {
       )}
 
       {loadError && (
-        <div className="bg-rose-50 border border-rose-200 text-rose-800 p-4 rounded-xl flex items-center gap-3 text-sm">
-          <AlertCircle className="w-5 h-5 flex-shrink-0" />
+        <div className="bg-ivory-soft border border-maroon/40 text-ink p-4 rounded-xl flex items-center gap-3 text-sm font-medium">
+          <AlertCircle className="w-5 h-5 text-maroon flex-shrink-0" />
           <span className="flex-1">{loadError}</span>
           <button
             type="button"
             onClick={loadData}
-            className="px-3.5 py-2 min-h-[44px] bg-rose-100 hover:bg-rose-200 rounded-lg text-xs font-semibold cursor-pointer"
+            className="px-3.5 py-2 min-h-[44px] bg-surface border border-sand hover:bg-ivory rounded-lg text-xs font-semibold cursor-pointer"
           >
             Retry
           </button>
@@ -468,8 +468,8 @@ export default function WebsiteHeroPage() {
           </div>
 
           {formError && (
-            <div className="bg-rose-50 border border-rose-200 text-rose-800 p-3.5 rounded-xl flex items-center gap-2.5 text-sm">
-              <AlertCircle className="w-4 h-4 flex-shrink-0" />
+            <div className="bg-ivory-soft border border-maroon/40 text-ink p-3.5 rounded-xl flex items-center gap-2.5 text-sm font-medium">
+              <AlertCircle className="w-4 h-4 text-maroon flex-shrink-0" />
               <span>{formError}</span>
             </div>
           )}
@@ -481,7 +481,7 @@ export default function WebsiteHeroPage() {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label className="block text-sm font-semibold text-ink mb-1.5">
-                    Desktop Banner Image <span className="text-rose-700">*</span>
+                    Desktop Banner Image <span className="text-maroon">*</span>
                   </label>
                   {formData.image_url ? (
                     <div className="relative aspect-[16/9] rounded-xl overflow-hidden border border-sand bg-maroon-deep">
@@ -610,7 +610,7 @@ export default function WebsiteHeroPage() {
               <div>
                 <label className="block text-sm font-semibold text-ink mb-1">
                   {formData.placement !== 'homepage' ? 'Banner Title / Alt Label' : 'Headline'}{' '}
-                  <span className="text-rose-700">*</span>
+                  <span className="text-maroon">*</span>
                 </label>
                 <input
                   type="text"
@@ -800,7 +800,7 @@ export default function WebsiteHeroPage() {
                     />
                   )}
                   {/* Gradient contrast overlay */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#2A1C14] via-[#7A1023]/70 to-[#2A1C14]/20" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#2B1D14] via-[#4A2E1F]/70 to-[#2B1D14]/20" />
                   <div className="relative z-10 p-5 sm:p-6 space-y-2 text-ivory max-w-md">
                     <span className="inline-block text-[10px] font-bold uppercase tracking-[0.2em] text-gold-light">
                       {SHOP_CONFIG.name} Showcase
@@ -1014,7 +1014,7 @@ export default function WebsiteHeroPage() {
                       type="button"
                       onClick={() => handleDelete(slide.id)}
                       disabled={actionBusyId === slide.id}
-                      className="px-3.5 py-2 min-h-[44px] rounded-lg bg-rose-700 hover:bg-rose-800 text-white text-xs font-semibold cursor-pointer"
+                      className="px-3.5 py-2 min-h-[44px] rounded-lg bg-maroon-deep hover:bg-maroon text-white text-xs font-semibold cursor-pointer"
                     >
                       Confirm Delete
                     </button>
@@ -1030,7 +1030,7 @@ export default function WebsiteHeroPage() {
                   <button
                     type="button"
                     onClick={() => setConfirmDeleteId(slide.id)}
-                    className="p-2 min-w-[44px] min-h-[44px] rounded-lg border border-rose-200 bg-rose-50 text-rose-700 hover:bg-rose-100 cursor-pointer flex items-center justify-center"
+                    className="p-2 min-w-[44px] min-h-[44px] rounded-lg border border-maroon/35 bg-ivory-soft text-maroon hover:bg-sand/60 cursor-pointer flex items-center justify-center"
                     aria-label="Delete slide"
                   >
                     <Trash2 className="w-4 h-4" />

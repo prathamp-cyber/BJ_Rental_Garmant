@@ -92,14 +92,14 @@ export function buildInvoicePdfDoc(
   const address = shopOverrides?.address ?? SHOP_CONFIG.address
   const gstin = SHOP_CONFIG.gstin
 
-  // Official BJ Rental brand kit palette
-  const inkColor = [42, 28, 20]        // #2A1C14 ink
-  const mutedColor = [102, 84, 72]      // #665448 muted ink
-  const maroonColor = [122, 16, 35]    // #7A1023 wine
-  const goldColor = [184, 134, 47]     // #B8862F gold
-  const tintBg = [251, 243, 231]       // #FBF3E7 cream
+  // Official BJ Rental Cream, Brown & White palette
+  const inkColor = [43, 29, 20]        // #2B1D14 ink
+  const mutedColor = [107, 74, 47]     // #6B4A2F mid brown
+  const maroonColor = [74, 46, 31]     // #4A2E1F brown primary
+  const goldColor = [160, 124, 84]     // #A07C54 tan accent
+  const tintBg = [250, 244, 234]       // #FAF4EA cream
   const zebraBg = [253, 249, 243]      // Soft cream alternating row fill
-  const borderColor = [228, 212, 187]  // #E4D4BB warm sand border
+  const borderColor = [230, 211, 179]  // #E6D3B3 beige border
 
   const LEFT = 16
   const RIGHT = 194

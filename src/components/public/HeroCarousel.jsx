@@ -56,7 +56,7 @@ function EditorialAtelierComposition() {
         aria-hidden="true"
         className="absolute -inset-4 rounded-[2.5rem] bg-[radial-gradient(circle_at_50%_40%,rgba(233,200,119,0.28),transparent_68%)] pointer-events-none"
       />
-      <div className="relative rounded-[2rem] border border-gold-light/40 bg-gradient-to-b from-[#4A0814]/85 via-[#2A1C14]/75 to-[#4A0814]/90 p-5 sm:p-7 shadow-2xl overflow-hidden">
+      <div className="relative rounded-[2rem] border border-gold-light/40 bg-gradient-to-b from-[#4A2E1F]/90 via-[#2B1D14]/85 to-[#4A2E1F]/95 p-5 sm:p-7 shadow-2xl overflow-hidden">
         <svg
           viewBox="0 0 360 400"
           fill="none"
@@ -67,13 +67,13 @@ function EditorialAtelierComposition() {
         >
           <defs>
             <radialGradient id="bjHeroAura" cx="50%" cy="42%" r="48%">
-              <stop offset="0%" stopColor="#E9C877" stopOpacity="0.32" />
-              <stop offset="100%" stopColor="#7A1023" stopOpacity="0" />
+              <stop offset="0%" stopColor="#E6D3B3" stopOpacity="0.32" />
+              <stop offset="100%" stopColor="#4A2E1F" stopOpacity="0" />
             </radialGradient>
             <linearGradient id="bjGoldStroke" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stopColor="#E9C877" />
-              <stop offset="50%" stopColor="#B8862F" />
-              <stop offset="100%" stopColor="#E9C877" />
+              <stop offset="0%" stopColor="#E6D3B3" />
+              <stop offset="50%" stopColor="#A07C54" />
+              <stop offset="100%" stopColor="#E6D3B3" />
             </linearGradient>
           </defs>
 
@@ -100,14 +100,14 @@ function EditorialAtelierComposition() {
           {/* Centerpiece Bridal Lehenga & Drape Linework */}
           <g stroke="url(#bjGoldStroke)" strokeLinecap="round" strokeLinejoin="round">
             {/* Choli bodice */}
-            <path d="M 148 116 L 180 132 L 212 116 L 220 148 L 180 162 L 140 148 Z" strokeWidth="1.8" fill="#7A1023" fillOpacity="0.55" />
+            <path d="M 148 116 L 180 132 L 212 116 L 220 148 L 180 162 L 140 148 Z" strokeWidth="1.8" fill="#4A2E1F" fillOpacity="0.6" />
             <path d="M 162 124 L 180 142 L 198 124" strokeWidth="1.2" opacity="0.85" />
             {/* Flowing bridal lehenga skirt with panel embroidery */}
             <path
               d="M 142 170 L 218 170 L 266 322 C 232 338 128 338 94 322 Z"
               strokeWidth="1.9"
-              fill="#7A1023"
-              fillOpacity="0.38"
+              fill="#4A2E1F"
+              fillOpacity="0.45"
             />
             <path d="M 156 172 L 126 326 M 180 172 L 180 332 M 204 172 L 234 326" strokeWidth="1.15" opacity="0.65" />
             <path d="M 106 300 C 148 314 212 314 254 300" strokeWidth="1.3" opacity="0.75" />
@@ -248,7 +248,7 @@ export default function HeroCarousel({ slides = [], settings = null, waHref = ''
     return (
       <section
         aria-label="Showcase banner"
-        className="relative bg-gradient-to-br from-[#2A1C14] via-[#4A0814] to-[#7A1023] text-ivory overflow-hidden border-b border-gold/30"
+        className="relative bg-gradient-to-br from-[#2B1D14] via-[#4A2E1F] to-[#6B4A2F] text-ivory overflow-hidden border-b border-gold/30"
       >
         <div
           aria-hidden="true"

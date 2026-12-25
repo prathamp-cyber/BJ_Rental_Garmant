@@ -240,7 +240,7 @@ export default function HomePage() {
         {loading && !homeData ? (
           <section
             aria-label="Loading showcase banner"
-            className="bg-gradient-to-br from-[#2A1C14] via-[#4A0814] to-[#7A1023] text-ivory py-16 sm:py-24"
+            className="bg-gradient-to-br from-[#2B1D14] via-[#4A2E1F] to-[#6B4A2F] text-ivory py-16 sm:py-24"
           >
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
               <div className="max-w-xl space-y-4 animate-pulse">
@@ -305,7 +305,7 @@ export default function HomePage() {
                     />
                     <div
                       aria-hidden="true"
-                      className="absolute inset-0 z-10 bg-gradient-to-t from-[#4A0814]/95 via-[#4A0814]/35 to-transparent pointer-events-none"
+                      className="absolute inset-0 z-10 bg-gradient-to-t from-[#2B1D14]/95 via-[#4A2E1F]/35 to-transparent pointer-events-none"
                     />
                     <div className="absolute inset-x-0 bottom-0 z-20 p-3 sm:p-5 text-white">
                       <h3 className="font-display text-sm sm:text-xl font-bold leading-snug">

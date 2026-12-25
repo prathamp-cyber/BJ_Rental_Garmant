@@ -155,9 +155,9 @@ export default function BookingsNewPage() {
       {error && (
         <div
           role="alert"
-          className="max-w-3xl bg-rose-50 border border-rose-200 text-rose-800 p-4 rounded-xl flex items-center gap-3 text-sm"
+          className="max-w-3xl bg-ivory-soft border border-maroon/40 text-ink p-4 rounded-xl flex items-center gap-3 text-sm font-medium"
         >
-          <AlertCircle className="w-5 h-5 flex-shrink-0" />
+          <AlertCircle className="w-5 h-5 text-maroon flex-shrink-0" />
           <span>{error}</span>
         </div>
       )}

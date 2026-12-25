@@ -334,12 +334,12 @@ export default function BookingsListPage() {
           <p className="text-sm font-medium text-ink-muted">Loading transactions...</p>
         </div>
       ) : error ? (
-        <div className="bg-rose-50 border border-rose-200 text-rose-800 p-4 rounded-xl flex items-center gap-3">
-          <AlertCircle className="w-5 h-5 flex-shrink-0" />
-          <div className="flex-1 text-sm">{error}</div>
+        <div className="bg-ivory-soft border border-maroon/40 text-ink p-4 rounded-xl flex items-center gap-3">
+          <AlertCircle className="w-5 h-5 text-maroon flex-shrink-0" />
+          <div className="flex-1 text-sm font-medium">{error}</div>
           <button
             onClick={fetchBookings}
-            className="px-4 py-2 min-h-[44px] bg-rose-100 hover:bg-rose-200 text-rose-900 font-semibold text-xs rounded-lg transition-colors cursor-pointer"
+            className="px-4 py-2 min-h-[44px] bg-surface border border-sand hover:bg-ivory text-ink font-semibold text-xs rounded-lg transition-colors cursor-pointer"
           >
             Retry
           </button>

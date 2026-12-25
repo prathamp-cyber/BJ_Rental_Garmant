@@ -1011,13 +1011,13 @@ export default function CollectionsPage() {
             ))}
           </div>
         ) : error ? (
-          <div className="collections-grid-enter max-w-lg mx-auto bg-rose-50 border border-rose-200 text-rose-800 p-6 rounded-2xl text-center space-y-4">
-            <AlertCircle className="w-8 h-8 mx-auto text-rose-700" />
+          <div className="collections-grid-enter max-w-lg mx-auto bg-ivory-soft border border-maroon/40 text-ink p-6 rounded-2xl text-center space-y-4">
+            <AlertCircle className="w-8 h-8 mx-auto text-maroon" />
             <p className="text-sm font-medium">{error}</p>
             <button
               type="button"
               onClick={() => fetchProductsPage(1, false, { forceRevalidate: true })}
-              className="btn-interactive inline-flex items-center gap-2 px-5 py-2.5 min-h-[44px] rounded-xl bg-rose-100 hover:bg-rose-200 text-rose-900 font-semibold text-sm cursor-pointer"
+              className="btn-interactive inline-flex items-center gap-2 px-5 py-2.5 min-h-[44px] rounded-xl bg-surface border border-sand hover:bg-ivory text-ink font-semibold text-sm cursor-pointer"
             >
               <RefreshCw className="w-4 h-4" />
               Retry
@@ -1088,14 +1088,14 @@ export default function CollectionsPage() {
                 {loadMoreError && (
                   <div
                     role="alert"
-                    className="max-w-md mx-auto bg-rose-50 border border-rose-200 text-rose-800 px-4 py-3 rounded-xl flex items-center justify-between gap-3 text-xs sm:text-sm"
+                    className="max-w-md mx-auto bg-ivory-soft border border-maroon/40 text-ink px-4 py-3 rounded-xl flex items-center justify-between gap-3 text-xs sm:text-sm"
                   >
                     <span className="text-left font-medium">{loadMoreError}</span>
                     <button
                       type="button"
                       onClick={() => fetchProductsPage(page + 1, true)}
                       disabled={loadingMore}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-900 font-semibold flex-shrink-0 cursor-pointer"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface border border-sand hover:bg-ivory text-ink font-semibold flex-shrink-0 cursor-pointer"
                     >
                       <RefreshCw className="w-3.5 h-3.5" />
                       Retry

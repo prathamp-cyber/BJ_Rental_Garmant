@@ -377,7 +377,7 @@ export default function BookingForm({
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label className="block text-sm font-semibold text-ink mb-1">
-                  Pickup Date <span className="text-rose-700">*</span>
+                  Pickup Date <span className="text-maroon">*</span>
                 </label>
                 <input
                   type="date"
@@ -386,15 +386,15 @@ export default function BookingForm({
                   value={formData.rent_date}
                   onChange={handleChange}
                   className={`w-full px-3.5 py-3 min-h-[44px] rounded-xl border text-base lg:text-sm text-ink focus:ring-2 focus:ring-maroon/25 focus:border-maroon focus:outline-none bg-surface ${
-                    errors.rent_date ? 'border-rose-500' : 'border-sand'
+                    errors.rent_date ? 'border-maroon' : 'border-sand'
                   }`}
                 />
-                {errors.rent_date && <p className="text-xs text-rose-700 mt-1">{errors.rent_date}</p>}
+                {errors.rent_date && <p className="text-xs font-semibold text-maroon mt-1">{errors.rent_date}</p>}
               </div>
 
               <div>
                 <label className="block text-sm font-semibold text-ink mb-1">
-                  Return Due Date <span className="text-rose-700">*</span>
+                  Return Due Date <span className="text-maroon">*</span>
                 </label>
                 <input
                   type="date"
@@ -404,10 +404,10 @@ export default function BookingForm({
                   value={formData.due_date}
                   onChange={handleChange}
                   className={`w-full px-3.5 py-3 min-h-[44px] rounded-xl border text-base lg:text-sm text-ink focus:ring-2 focus:ring-maroon/25 focus:border-maroon focus:outline-none bg-surface ${
-                    errors.due_date ? 'border-rose-500' : 'border-sand'
+                    errors.due_date ? 'border-maroon' : 'border-sand'
                   }`}
                 />
-                {errors.due_date && <p className="text-xs text-rose-700 mt-1">{errors.due_date}</p>}
+                {errors.due_date && <p className="text-xs font-semibold text-maroon mt-1">{errors.due_date}</p>}
               </div>
             </div>
           </div>
@@ -418,7 +418,7 @@ export default function BookingForm({
       <div className="space-y-3">
         <div className="flex items-center justify-between">
           <label className="block text-sm font-bold text-ink">
-            Select Garment Piece <span className="text-rose-700">*</span>
+            Select Garment Piece <span className="text-maroon">*</span>
           </label>
           {isRental && loadingRentPieces && (
             <span className="text-xs text-ink-muted inline-flex items-center gap-1">
@@ -449,7 +449,7 @@ export default function BookingForm({
             value={formData.piece_id}
             onChange={handlePieceChange}
             className={`w-full px-3.5 py-3 min-h-[44px] rounded-xl border text-base lg:text-sm text-ink font-medium focus:ring-2 focus:ring-maroon/25 focus:border-maroon focus:outline-none bg-surface ${
-              errors.piece_id ? 'border-rose-500' : 'border-sand'
+              errors.piece_id ? 'border-maroon' : 'border-sand'
             }`}
           >
             <option value="" disabled>
@@ -466,7 +466,7 @@ export default function BookingForm({
             })}
           </select>
         )}
-        {errors.piece_id && <p className="text-xs text-rose-700">{errors.piece_id}</p>}
+        {errors.piece_id && <p className="text-xs font-semibold text-maroon">{errors.piece_id}</p>}
 
         {isRental && missingPiecePrice && selectedPiece && (
           <div className="p-3.5 bg-amber-50 border border-amber-200 rounded-xl text-amber-900 text-xs sm:text-sm flex flex-wrap items-center justify-between gap-2">
@@ -527,7 +527,7 @@ export default function BookingForm({
         <div className="pt-4 border-t border-sand grid grid-cols-1 sm:grid-cols-3 gap-4">
           <div>
             <label className="block text-sm font-semibold text-ink mb-1">
-              Sale Price (₹) <span className="text-rose-700">*</span>
+              Sale Price (₹) <span className="text-maroon">*</span>
             </label>
             <div className="relative">
               <IndianRupee className="w-3.5 h-3.5 absolute left-3.5 top-1/2 -translate-y-1/2 text-ink-muted" />
@@ -541,12 +541,12 @@ export default function BookingForm({
                 onChange={handleChange}
                 placeholder="0"
                 className={`w-full pl-9 pr-3.5 py-2.5 min-h-[44px] rounded-xl border text-base lg:text-sm text-ink focus:ring-2 focus:ring-maroon/25 focus:border-maroon focus:outline-none ${
-                  errors.sale_price_override ? 'border-rose-500' : 'border-sand'
+                  errors.sale_price_override ? 'border-maroon' : 'border-sand'
                 }`}
               />
             </div>
             {errors.sale_price_override && (
-              <p className="text-xs text-rose-700 mt-1">{errors.sale_price_override}</p>
+              <p className="text-xs font-semibold text-maroon mt-1">{errors.sale_price_override}</p>
             )}
           </div>
 
@@ -562,12 +562,12 @@ export default function BookingForm({
               onChange={handleChange}
               className="w-full px-3.5 py-2.5 min-h-[44px] rounded-xl border border-sand text-base lg:text-sm text-ink focus:ring-2 focus:ring-maroon/25 focus:border-maroon focus:outline-none"
             />
-            {errors.discount && <p className="text-xs text-rose-700 mt-1">{errors.discount}</p>}
+            {errors.discount && <p className="text-xs font-semibold text-maroon mt-1">{errors.discount}</p>}
           </div>
 
           <div>
             <label className="block text-sm font-semibold text-ink mb-1">
-              Sale Date <span className="text-rose-700">*</span>
+              Sale Date <span className="text-maroon">*</span>
             </label>
             <input
               type="date"
@@ -605,7 +605,7 @@ export default function BookingForm({
                   className="w-full px-3 py-2 min-h-[40px] rounded-lg border border-sand bg-surface text-base lg:text-sm text-ink focus:ring-2 focus:ring-maroon/25 focus:border-maroon focus:outline-none"
                 />
                 {errors.deposit_amount && (
-                  <p className="text-xs text-rose-700 mt-1">{errors.deposit_amount}</p>
+                  <p className="text-xs font-semibold text-maroon mt-1">{errors.deposit_amount}</p>
                 )}
               </div>
             )}
@@ -623,7 +623,7 @@ export default function BookingForm({
               onChange={handleChange}
               className="w-full px-3 py-2 min-h-[40px] rounded-lg border border-sand bg-surface text-base lg:text-sm text-ink focus:ring-2 focus:ring-maroon/25 focus:border-maroon focus:outline-none"
             />
-            {errors.discount && <p className="text-xs text-rose-700 mt-1">{errors.discount}</p>}
+            {errors.discount && <p className="text-xs font-semibold text-maroon mt-1">{errors.discount}</p>}
           </div>
         </div>
       )}
@@ -656,7 +656,7 @@ export default function BookingForm({
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
             <label className="block text-sm font-semibold text-ink mb-1">
-              Phone Number <span className="text-rose-700">*</span>
+              Phone Number <span className="text-maroon">*</span>
             </label>
             <div className="relative">
               <Phone className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-ink-muted" />
@@ -671,7 +671,7 @@ export default function BookingForm({
                 onChange={handleChange}
                 placeholder="Type 10-digit phone to lookup or add"
                 className={`w-full pl-10 pr-4 py-3 min-h-[44px] rounded-xl border text-base lg:text-sm text-ink focus:ring-2 focus:ring-maroon/25 focus:border-maroon focus:outline-none ${
-                  errors.customer_phone ? 'border-rose-500' : 'border-sand'
+                  errors.customer_phone ? 'border-maroon' : 'border-sand'
                 }`}
               />
             </div>
@@ -694,13 +694,13 @@ export default function BookingForm({
               </div>
             )}
             {errors.customer_phone && (
-              <p className="text-xs text-rose-700 mt-1">{errors.customer_phone}</p>
+              <p className="text-xs font-semibold text-maroon mt-1">{errors.customer_phone}</p>
             )}
           </div>
 
           <div>
             <label className="block text-sm font-semibold text-ink mb-1">
-              Customer Full Name <span className="text-rose-700">*</span>
+              Customer Full Name <span className="text-maroon">*</span>
             </label>
             <input
               type="text"
@@ -710,11 +710,11 @@ export default function BookingForm({
               onChange={handleChange}
               placeholder="e.g. Rajesh Patel"
               className={`w-full px-3.5 py-3 min-h-[44px] rounded-xl border text-base lg:text-sm text-ink focus:ring-2 focus:ring-maroon/25 focus:border-maroon focus:outline-none ${
-                errors.customer_name ? 'border-rose-500' : 'border-sand'
+                errors.customer_name ? 'border-maroon' : 'border-sand'
               }`}
             />
             {errors.customer_name && (
-              <p className="text-xs text-rose-700 mt-1">{errors.customer_name}</p>
+              <p className="text-xs font-semibold text-maroon mt-1">{errors.customer_name}</p>
             )}
           </div>
         </div>
@@ -784,7 +784,7 @@ export default function BookingForm({
                   className="w-full px-3 py-2 min-h-[40px] rounded-lg border border-sand bg-surface text-base lg:text-sm text-ink focus:ring-2 focus:ring-maroon/25 focus:border-maroon focus:outline-none"
                 />
                 {errors.payment_amount && (
-                  <p className="text-xs text-rose-700 mt-1">{errors.payment_amount}</p>
+                  <p className="text-xs font-semibold text-maroon mt-1">{errors.payment_amount}</p>
                 )}
               </div>
               <div>

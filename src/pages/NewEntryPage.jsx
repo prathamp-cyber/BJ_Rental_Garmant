@@ -25,6 +25,7 @@ import { api, photoUrl } from '../lib/api'
 import { formatErrorMessage, isAbortError } from '../lib/httpClient'
 import { useToast } from '../lib/ToastContext'
 import { SHOP_CONFIG, formatPhoneDisplay } from '../config/shop'
+import { buildBookingWhatsAppUrl } from '../lib/billShare'
 import BrandLogo from '../components/ui/BrandLogo'
 import GarmentPlaceholder from '../components/inventory/GarmentPlaceholder'
 import { TransactionKindBadge } from '../components/bookings/BookingStatusBadge'
@@ -101,82 +102,6 @@ function getPieceDefaultBuyPrice(piece) {
 
 function getPieceDefaultRentPrice(piece) {
   return Number(piece?.rent_price ?? 0) > 0 ? Number(piece.rent_price) : 0
-}
-
-function buildWhatsAppShareUrl(booking, siteInfo) {
-  const digits = extractPhoneDigits(booking?.customer_phone)
-  if (!digits) return null
-  const waTarget = `91${digits}`
-
-  const isMixed = booking.kind === 'mixed'
-  const isRental = booking.kind === 'rent' || isMixed
-  const items = Array.isArray(booking.items) ? booking.items : []
-  const financials = booking.financials || {}
-
-  const shopName = siteInfo?.shop_name || SHOP_CONFIG.name
-  const tagline = siteInfo?.tagline || SHOP_CONFIG.tagline
-  const subtotal = items.reduce((s, it) => s + Number(it.rent_price || 0), 0)
-  const discount = Number(booking.discount || 0)
-  const netCharges = Number(financials.charges_total ?? Math.max(0, subtotal - discount))
-  const paidCharges = Number(financials.paid_in_charges ?? 0)
-  const balanceDue = Number(financials.balance_due ?? Math.max(0, netCharges - paidCharges))
-  const depositExpected = Number(booking.deposit_amount ?? financials.deposit_expected ?? 0)
-  const depositHeld = Number(financials.deposit_held ?? 0)
-
-  const itemLines = items.map((it, idx) => {
-    const tag = it.item_kind === 'sale' ? 'BUY' : 'RENT'
-    const name = it.piece?.name || it.piece_name || 'Garment'
-    const sku = it.piece?.sku ? ` (${it.piece.sku})` : ''
-    return `${idx + 1}. [${tag}] ${name}${sku} - ${formatInr(it.rent_price)}`
-  })
-
-  const billLabel = isMixed
-    ? 'Sale & Rental Bill'
-    : isRental
-      ? 'Rental Booking Bill'
-      : 'Purchase Bill'
-
-  const lines = [
-    `*${shopName}* (${tagline})`,
-    `${billLabel} *${booking.booking_no}*`,
-    `Customer: ${booking.customer_name} (${digits})`,
-    '',
-    '*Items:*',
-    ...itemLines,
-  ]
-
-  if (isRental && booking.rent_date && booking.due_date) {
-    lines.push(
-      '',
-      `Pickup: ${formatHumanDate(booking.rent_date)} | Return: ${formatHumanDate(booking.due_date)}`
-    )
-  }
-
-  lines.push('', `Bill Subtotal: ${formatInr(subtotal)}`)
-  if (discount > 0) lines.push(`Discount: - ${formatInr(discount)}`)
-  lines.push(`*Bill Total (Charges): ${formatInr(netCharges)}*`)
-  lines.push(`Paid: ${formatInr(paidCharges)}`)
-  if (balanceDue > 0) lines.push(`*Balance Due: ${formatInr(balanceDue)}*`)
-
-  if (isRental && depositExpected > 0) {
-    lines.push(
-      '',
-      `*Security Deposit (Refundable · Separate):* ${formatInr(depositExpected)} (${
-        depositHeld >= depositExpected
-          ? `Collected ${formatInr(depositHeld)}`
-          : depositHeld > 0
-            ? `Collected ${formatInr(depositHeld)}, Due ${formatInr(depositExpected - depositHeld)}`
-            : 'Due at pickup'
-      })`
-    )
-  }
-
-  const contactPhone = formatPhoneDisplay(siteInfo?.phone || SHOP_CONFIG.phone)
-  if (contactPhone) {
-    lines.push('', `Showroom Contact: ${contactPhone}`)
-  }
-
-  return `https://wa.me/${waTarget}?text=${encodeURIComponent(lines.join('\n'))}`
 }
 
 export default function NewEntryPage() {
@@ -869,7 +794,7 @@ export default function NewEntryPage() {
       savedBooking.deposit_amount ?? receiptFin.deposit_expected ?? 0
     )
     const depositHeld = Number(receiptFin.deposit_held ?? 0)
-    const waShareUrl = buildWhatsAppShareUrl(savedBooking, siteSettings)
+    const waShareUrl = buildBookingWhatsAppUrl(savedBooking, siteSettings)
     const shopName = siteSettings?.shop_name || SHOP_CONFIG.name
     const shopTagline = siteSettings?.tagline || SHOP_CONFIG.tagline
     const shopPhone = formatPhoneDisplay(siteSettings?.phone || SHOP_CONFIG.phone)
@@ -1172,9 +1097,9 @@ export default function NewEntryPage() {
         <div
           role="alert"
           data-testid="new-entry-error"
-          className="bg-rose-50 border border-rose-300 text-rose-900 p-4 rounded-xl flex items-start gap-3 text-sm"
+          className="bg-ivory-soft border border-maroon/45 text-ink p-4 rounded-xl flex items-start gap-3 text-sm"
         >
-          <AlertCircle className="w-5 h-5 text-rose-700 flex-shrink-0 mt-0.5" />
+          <AlertCircle className="w-5 h-5 text-maroon flex-shrink-0 mt-0.5" />
           <div className="flex-1 font-medium">{submitError}</div>
         </div>
       )}
@@ -1209,7 +1134,7 @@ export default function NewEntryPage() {
                 {/* Mobile Number */}
                 <div className="relative">
                   <label htmlFor="entry-mobile" className="block text-xs font-semibold text-ink mb-1">
-                    Mobile Number <span className="text-rose-700">*</span>
+                    Mobile Number <span className="text-maroon">*</span>
                   </label>
                   <input
                     ref={phoneInputRef}
@@ -1256,7 +1181,7 @@ export default function NewEntryPage() {
                 {/* Customer Name */}
                 <div>
                   <label htmlFor="entry-name" className="block text-xs font-semibold text-ink mb-1">
-                    Customer Name <span className="text-rose-700">*</span>
+                    Customer Name <span className="text-maroon">*</span>
                   </label>
                   <input
                     ref={nameInputRef}
@@ -1430,7 +1355,7 @@ export default function NewEntryPage() {
                                   <span>·</span>
                                   <span>Size {piece.size || 'Free'}</span>
                                   {hasDateClash && (
-                                    <span className="text-rose-700 font-semibold">
+                                    <span className="text-maroon font-semibold">
                                       · Booked {overlaps[0].booking_no} ({overlaps[0].rent_date} to{' '}
                                       {overlaps[0].due_date})
                                     </span>
@@ -1445,7 +1370,7 @@ export default function NewEntryPage() {
                                   Added
                                 </span>
                               ) : blockReason ? (
-                                <span className="inline-block px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-50 border border-rose-200 text-rose-700">
+                                <span className="inline-block px-2 py-0.5 rounded-full text-[10px] font-bold bg-ivory-soft border border-maroon/40 text-maroon-deep">
                                   {blockReason}
                                 </span>
                               ) : (
@@ -1484,7 +1409,7 @@ export default function NewEntryPage() {
                         data-testid={`bill-item-${p.sku || p.id}`}
                         className={`p-3.5 rounded-xl border space-y-2.5 ${
                           conflictText
-                            ? 'bg-rose-50/70 border-rose-300'
+                            ? 'bg-ivory-soft border-maroon/50'
                             : 'bg-ivory/50 border-sand'
                         }`}
                       >
@@ -1567,7 +1492,7 @@ export default function NewEntryPage() {
                               type="button"
                               aria-label={`Remove ${p.name}`}
                               onClick={() => handleRemoveItem(p.id)}
-                              className="p-2 min-h-[38px] min-w-[38px] rounded-lg text-ink-muted hover:text-rose-700 hover:bg-rose-50 transition-colors cursor-pointer"
+                              className="p-2 min-h-[38px] min-w-[38px] rounded-lg text-ink-muted hover:text-maroon hover:bg-ivory-soft transition-colors cursor-pointer"
                             >
                               <Trash2 className="w-4 h-4" />
                             </button>
@@ -1575,8 +1500,8 @@ export default function NewEntryPage() {
                         </div>
 
                         {conflictText && (
-                          <div className="flex items-center gap-1.5 text-xs font-semibold text-rose-800 pt-1 border-t border-rose-200">
-                            <AlertTriangle className="w-3.5 h-3.5 text-rose-700 shrink-0" />
+                          <div className="flex items-center gap-1.5 text-xs font-semibold text-ink pt-1 border-t border-maroon/25">
+                            <AlertTriangle className="w-3.5 h-3.5 text-maroon shrink-0" />
                             <span>{conflictText}</span>
                           </div>
                         )}
@@ -1603,7 +1528,7 @@ export default function NewEntryPage() {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
                     <label htmlFor="entry-pickup-date" className="block text-xs font-semibold text-ink mb-1">
-                      Pickup Date <span className="text-rose-700">*</span>
+                      Pickup Date <span className="text-maroon">*</span>
                     </label>
                     <input
                       id="entry-pickup-date"
@@ -1615,7 +1540,7 @@ export default function NewEntryPage() {
                   </div>
                   <div>
                     <label htmlFor="entry-return-date" className="block text-xs font-semibold text-ink mb-1">
-                      Return Due Date <span className="text-rose-700">*</span>
+                      Return Due Date <span className="text-maroon">*</span>
                     </label>
                     <input
                       id="entry-return-date"

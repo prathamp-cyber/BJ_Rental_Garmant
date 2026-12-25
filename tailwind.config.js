@@ -1,5 +1,3 @@
-import bjColors from './assets/BJ-Rental-brand-kit/colors/tailwind-colors.js'
-
 /** @type {import('tailwindcss').Config} */
 export default {
   content: [
@@ -9,29 +7,48 @@ export default {
   theme: {
     extend: {
       colors: {
-        ...bjColors,
+        bj: {
+          wine: '#4A2E1F',
+          brown: '#4A2E1F',
+          'mid-brown': '#6B4A2F',
+          tan: '#A07C54',
+          beige: '#E6D3B3',
+          gold: '#A07C54',
+          'gold-dark': '#6B4A2F',
+          'gold-light': '#E6D3B3',
+          cream: '#FAF4EA',
+          ink: '#2B1D14',
+        },
         maroon: {
-          DEFAULT: bjColors.bj.wine,
-          hover: '#610C1B',
-          deep: '#4A0814',
-          light: '#F7E9EC',
-          border: '#E5C4CA',
+          DEFAULT: '#4A2E1F',
+          hover: '#3A2316',
+          deep: '#2B1D14',
+          light: '#F4E9D6',
+          border: '#D5BFA0',
         },
         gold: {
-          DEFAULT: bjColors.bj.gold,
-          dark: bjColors.bj['gold-dark'],
-          light: bjColors.bj['gold-light'],
+          DEFAULT: '#A07C54',
+          dark: '#6B4A2F',
+          light: '#E6D3B3',
         },
         ivory: {
-          DEFAULT: bjColors.bj.cream,
-          soft: '#F3E6D3',
+          DEFAULT: '#FAF4EA',
+          soft: '#EFE3CE',
         },
+        cream: '#FAF4EA',
+        beige: '#E6D3B3',
+        brown: {
+          DEFAULT: '#4A2E1F',
+          mid: '#6B4A2F',
+          dark: '#2B1D14',
+        },
+        tan: '#A07C54',
         surface: '#FFFFFF',
         ink: {
-          DEFAULT: bjColors.bj.ink,
-          muted: '#665448',
+          DEFAULT: '#2B1D14',
+          muted: '#6B4A2F',
         },
-        sand: '#E4D4BB',
+        sand: '#E6D3B3',
       },
       fontFamily: {
         brand: ['"Cinzel"', 'Georgia', 'serif'],

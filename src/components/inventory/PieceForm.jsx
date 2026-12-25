@@ -833,7 +833,7 @@ export default function PieceForm({
       {/* Name Input */}
       <div>
         <label className="block text-sm font-semibold text-ink mb-1">
-          Garment / Piece Name <span className="text-rose-700">*</span>
+          Garment / Piece Name <span className="text-maroon">*</span>
         </label>
         <input
           type="text"
@@ -842,17 +842,17 @@ export default function PieceForm({
           onChange={handleChange}
           placeholder="e.g. Champagne Embroidered Bridal Choli"
           className={`w-full px-3.5 py-3 min-h-[44px] rounded-xl border text-base lg:text-sm text-ink focus:ring-2 focus:ring-maroon/25 focus:border-maroon focus:outline-none transition-colors ${
-            errors.name ? 'border-rose-500 focus:ring-rose-200' : 'border-sand'
+            errors.name ? 'border-maroon focus:ring-maroon/20' : 'border-sand'
           }`}
         />
-        {errors.name && <p className="text-xs text-rose-700 mt-1">{errors.name}</p>}
+        {errors.name && <p className="text-xs font-semibold text-maroon mt-1">{errors.name}</p>}
       </div>
 
       {/* Category & Colour Row */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
           <label className="block text-sm font-semibold text-ink mb-1">
-            Category <span className="text-rose-700">*</span>
+            Category <span className="text-maroon">*</span>
           </label>
           <select
             name="category"
@@ -876,7 +876,7 @@ export default function PieceForm({
               className="mt-2 w-full px-3.5 py-3 min-h-[44px] rounded-xl border border-sand text-base lg:text-sm text-ink focus:ring-2 focus:ring-maroon/25 focus:border-maroon focus:outline-none"
             />
           )}
-          {errors.category && <p className="text-xs text-rose-700 mt-1">{errors.category}</p>}
+          {errors.category && <p className="text-xs font-semibold text-maroon mt-1">{errors.category}</p>}
         </div>
 
         {/* Colour (optional) */}
@@ -1017,7 +1017,7 @@ export default function PieceForm({
               </div>
             </div>
           )}
-          {errors.size && <p className="text-xs text-rose-700 mt-1">{errors.size}</p>}
+          {errors.size && <p className="text-xs font-semibold text-maroon mt-1">{errors.size}</p>}
       </div>
 
       {/* AVAILABILITY, INDEPENDENT RENT/SELL PRICING & INVENTORY */}
@@ -1030,7 +1030,7 @@ export default function PieceForm({
             <div className="space-y-3">
               <div>
                 <h3 className="text-xs font-bold uppercase tracking-[0.14em] text-ink-muted">
-                  Availability <span className="text-rose-700">*</span>
+                  Availability <span className="text-maroon">*</span>
                 </h3>
                 <p className="text-xs text-ink-muted mt-0.5">
                   Select one or both options. One garment record can appear in Rent, Sell, or both sections simultaneously.
@@ -1080,7 +1080,7 @@ export default function PieceForm({
               </div>
 
               {errors.availability && (
-                <p className="text-xs text-rose-700 font-semibold">{errors.availability}</p>
+                <p className="text-xs text-maroon font-semibold">{errors.availability}</p>
               )}
 
               {/* Live "How customers will see it" badge preview (no price) */}
@@ -1097,7 +1097,7 @@ export default function PieceForm({
                   </span>
                 )}
                 {!showRentCard && !showSaleCard && (
-                  <span className="text-rose-700 font-medium">Select at least one mode</span>
+                  <span className="text-maroon font-semibold">Select at least one mode</span>
                 )}
               </div>
             </div>
@@ -1112,7 +1112,7 @@ export default function PieceForm({
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                       <label className="block text-sm font-semibold text-ink mb-1">
-                        Rental Price (₹) <span className="text-rose-700">*</span>
+                        Rental Price (₹) <span className="text-maroon">*</span>
                       </label>
                       <div className="relative">
                         <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-ink-muted font-bold text-sm">
@@ -1129,14 +1129,14 @@ export default function PieceForm({
                           min="0"
                           step="50"
                           className={`w-full pl-8 pr-4 py-2.5 min-h-[44px] rounded-xl border text-base lg:text-sm text-ink bg-surface focus:ring-2 focus:ring-maroon/25 focus:border-maroon focus:outline-none ${
-                            errors.rent_price ? 'border-rose-500 focus:ring-rose-200' : 'border-sand'
+                            errors.rent_price ? 'border-maroon focus:ring-maroon/20' : 'border-sand'
                           }`}
                         />
                       </div>
                       <p className="text-xs text-ink-muted mt-1">
                         Rental rate per booking.
                       </p>
-                      {errors.rent_price && <p className="text-xs text-rose-700 mt-1">{errors.rent_price}</p>}
+                      {errors.rent_price && <p className="text-xs font-semibold text-maroon mt-1">{errors.rent_price}</p>}
                     </div>
 
                     <div>
@@ -1158,7 +1158,7 @@ export default function PieceForm({
                           min="0"
                           step="50"
                           className={`w-full pl-8 pr-4 py-2.5 min-h-[44px] rounded-xl border text-base lg:text-sm text-ink bg-surface focus:ring-2 focus:ring-maroon/25 focus:border-maroon focus:outline-none ${
-                            errors.default_deposit ? 'border-rose-500 focus:ring-rose-200' : 'border-sand'
+                            errors.default_deposit ? 'border-maroon focus:ring-maroon/20' : 'border-sand'
                           }`}
                         />
                       </div>
@@ -1166,7 +1166,7 @@ export default function PieceForm({
                         Applies only to rental transactions.
                       </p>
                       {errors.default_deposit && (
-                        <p className="text-xs text-rose-700 mt-1">{errors.default_deposit}</p>
+                        <p className="text-xs font-semibold text-maroon mt-1">{errors.default_deposit}</p>
                       )}
                     </div>
                   </div>
@@ -1184,7 +1184,7 @@ export default function PieceForm({
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                       <label className="block text-sm font-semibold text-ink mb-1">
-                        Selling Price (₹) <span className="text-rose-700">*</span>
+                        Selling Price (₹) <span className="text-maroon">*</span>
                       </label>
                       <div className="relative">
                         <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-ink-muted font-bold text-sm">
@@ -1201,11 +1201,11 @@ export default function PieceForm({
                           min="0"
                           step="50"
                           className={`w-full pl-8 pr-4 py-2.5 min-h-[44px] rounded-xl border text-base lg:text-sm text-ink bg-surface focus:ring-2 focus:ring-maroon/25 focus:border-maroon focus:outline-none ${
-                            errors.sale_price ? 'border-rose-500 focus:ring-rose-200' : 'border-sand'
+                            errors.sale_price ? 'border-maroon focus:ring-maroon/20' : 'border-sand'
                           }`}
                         />
                       </div>
-                      {errors.sale_price && <p className="text-xs text-rose-700 mt-1">{errors.sale_price}</p>}
+                      {errors.sale_price && <p className="text-xs font-semibold text-maroon mt-1">{errors.sale_price}</p>}
                     </div>
 
                     <div>
@@ -1227,7 +1227,7 @@ export default function PieceForm({
                           min="0"
                           step="50"
                           className={`w-full pl-8 pr-4 py-2.5 min-h-[44px] rounded-xl border text-base lg:text-sm text-ink bg-surface focus:ring-2 focus:ring-maroon/25 focus:border-maroon focus:outline-none ${
-                            errors.sale_discount ? 'border-rose-500 focus:ring-rose-200' : 'border-sand'
+                            errors.sale_discount ? 'border-maroon focus:ring-maroon/20' : 'border-sand'
                           }`}
                         />
                       </div>
@@ -1235,7 +1235,7 @@ export default function PieceForm({
                         Pre-filled on new sale orders.
                       </p>
                       {errors.sale_discount && (
-                        <p className="text-xs text-rose-700 mt-1">{errors.sale_discount}</p>
+                        <p className="text-xs font-semibold text-maroon mt-1">{errors.sale_discount}</p>
                       )}
                     </div>
                   </div>
@@ -1251,7 +1251,7 @@ export default function PieceForm({
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div>
                   <label className="block text-sm font-semibold text-ink mb-1">
-                    Stock Quantity <span className="text-rose-700">*</span>
+                    Stock Quantity <span className="text-maroon">*</span>
                   </label>
                   <input
                     type="number"
@@ -1262,11 +1262,11 @@ export default function PieceForm({
                     value={formData.stock_quantity}
                     onChange={handleChange}
                     className={`w-full px-3.5 py-3 min-h-[44px] rounded-xl border text-base lg:text-sm text-ink bg-surface focus:ring-2 focus:ring-maroon/25 focus:border-maroon focus:outline-none ${
-                      errors.stock_quantity ? 'border-rose-500 focus:ring-rose-200' : 'border-sand'
+                      errors.stock_quantity ? 'border-maroon focus:ring-maroon/20' : 'border-sand'
                     }`}
                   />
                   {errors.stock_quantity && (
-                    <p className="text-xs text-rose-700 mt-1">{errors.stock_quantity}</p>
+                    <p className="text-xs font-semibold text-maroon mt-1">{errors.stock_quantity}</p>
                   )}
                 </div>
 
@@ -1363,7 +1363,7 @@ export default function PieceForm({
                         className="w-full h-full object-cover"
                       />
                     ) : (
-                      <AlertCircle className="w-6 h-6 text-rose-300" />
+                      <AlertCircle className="w-6 h-6 text-gold-light" />
                     )}
                     {coverPhoto?.localId === item.localId && item.status === 'ready' && (
                       <span className="absolute top-1 left-1 px-1.5 py-0.5 rounded bg-maroon text-white text-[10px] font-bold uppercase tracking-wider shadow">
@@ -1395,7 +1395,7 @@ export default function PieceForm({
                     <button
                       type="button"
                       onClick={() => removePhotoAt(item.localId)}
-                      className="p-2 min-w-[44px] min-h-[44px] rounded-lg border border-rose-200 bg-rose-50 text-rose-700 cursor-pointer flex items-center justify-center"
+                      className="p-2 min-w-[44px] min-h-[44px] rounded-lg border border-maroon/35 bg-ivory-soft text-maroon cursor-pointer flex items-center justify-center"
                       aria-label="Remove photo"
                     >
                       <X className="w-4 h-4" />
@@ -1421,7 +1421,7 @@ export default function PieceForm({
                         </span>
                       )}
                       {item.status === 'error' && (
-                        <span className="font-semibold text-rose-700 flex items-center gap-1">
+                        <span className="font-semibold text-maroon flex items-center gap-1">
                           <AlertCircle className="w-3.5 h-3.5 flex-shrink-0" />
                           <span>{item.error || 'Image upload failed. Please try again.'}</span>
                         </span>
@@ -1500,7 +1500,7 @@ export default function PieceForm({
                   <button
                     type="button"
                     onClick={() => removePhotoAt(item.localId)}
-                    className="p-2 min-w-[44px] min-h-[44px] rounded-lg border border-rose-200 bg-rose-50 text-rose-700 hover:bg-rose-100 cursor-pointer flex items-center justify-center"
+                    className="p-2 min-w-[44px] min-h-[44px] rounded-lg border border-maroon/35 bg-ivory-soft text-maroon hover:bg-sand/60 cursor-pointer flex items-center justify-center"
                     title="Remove photo"
                     aria-label="Remove photo"
                   >
@@ -1511,7 +1511,7 @@ export default function PieceForm({
             ))}
           </div>
         )}
-        {errors.photo && <p className="text-xs text-rose-700 mt-1">{errors.photo}</p>}
+        {errors.photo && <p className="text-xs font-semibold text-maroon mt-1">{errors.photo}</p>}
       </div>
 
       {/* Website Listing + Live Public Preview */}
@@ -1579,7 +1579,7 @@ export default function PieceForm({
                 No photo uploaded yet — a placeholder will be shown on the website until you add photos.
               </p>
             )}
-            {errors.publish && <p className="text-xs text-rose-700 font-medium">{errors.publish}</p>}
+            {errors.publish && <p className="text-xs text-maroon font-medium">{errors.publish}</p>}
           </div>
 
           {/* Mode Badges on Website Preview (no prices) */}

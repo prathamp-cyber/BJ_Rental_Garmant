@@ -324,9 +324,9 @@ export default function BuyNowModal({
               {error && (
                 <div
                   role="alert"
-                  className="p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-sm flex items-start gap-2.5"
+                  className="p-3.5 rounded-xl bg-ivory-soft border border-maroon/40 text-ink text-sm font-medium flex items-start gap-2.5"
                 >
-                  <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
+                  <AlertCircle className="w-4 h-4 text-maroon shrink-0 mt-0.5" />
                   <span>{error}</span>
                 </div>
               )}
@@ -497,7 +497,7 @@ export default function BuyNowModal({
                             setScreenshotUrl('')
                             setScreenshotPreview('')
                           }}
-                          className="text-xs font-semibold text-rose-700 hover:underline cursor-pointer"
+                          className="text-xs font-semibold text-maroon hover:underline cursor-pointer"
                         >
                           Remove
                         </button>

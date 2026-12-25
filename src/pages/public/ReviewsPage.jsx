@@ -266,13 +266,13 @@ export default function ReviewsPage() {
             ))}
           </div>
         ) : error ? (
-          <div className="max-w-lg mx-auto bg-rose-50 border border-rose-200 text-rose-800 p-6 rounded-2xl text-center space-y-4">
-            <AlertCircle className="w-7 h-7 mx-auto text-rose-700" />
+          <div className="max-w-lg mx-auto bg-ivory-soft border border-maroon/40 text-ink p-6 rounded-2xl text-center space-y-4">
+            <AlertCircle className="w-7 h-7 mx-auto text-maroon" />
             <p className="text-sm font-medium">{error}</p>
             <button
               type="button"
               onClick={() => loadReviews(1, false)}
-              className="btn-interactive inline-flex items-center gap-2 px-5 py-2.5 min-h-[44px] rounded-xl bg-rose-100 hover:bg-rose-200 text-rose-900 font-semibold text-sm cursor-pointer"
+              className="btn-interactive inline-flex items-center gap-2 px-5 py-2.5 min-h-[44px] rounded-xl bg-surface border border-sand hover:bg-ivory text-ink font-semibold text-sm cursor-pointer"
             >
               <RefreshCw className="w-4 h-4" />
               Retry
@@ -354,9 +354,9 @@ export default function ReviewsPage() {
         {submitError && (
           <div
             role="alert"
-            className="bg-rose-50 border border-rose-200 text-rose-800 p-3.5 rounded-xl flex items-center gap-2.5 text-sm"
+            className="bg-ivory-soft border border-maroon/40 text-ink p-3.5 rounded-xl flex items-center gap-2.5 text-sm font-medium"
           >
-            <AlertCircle className="w-4 h-4 flex-shrink-0" />
+            <AlertCircle className="w-4 h-4 text-maroon flex-shrink-0" />
             <span>{submitError}</span>
           </div>
         )}
@@ -381,7 +381,7 @@ export default function ReviewsPage() {
                 htmlFor="review-customer-name"
                 className="block text-sm font-semibold text-ink mb-1"
               >
-                Your Name <span className="text-rose-700">*</span>
+                Your Name <span className="text-maroon">*</span>
               </label>
               <input
                 id="review-customer-name"
@@ -398,7 +398,7 @@ export default function ReviewsPage() {
 
             <div>
               <span className="block text-sm font-semibold text-ink mb-1">
-                Rating <span className="text-rose-700">*</span>
+                Rating <span className="text-maroon">*</span>
               </span>
               <div
                 role="radiogroup"
@@ -434,7 +434,7 @@ export default function ReviewsPage() {
 
           <div>
             <label htmlFor="review-text" className="block text-sm font-semibold text-ink mb-1">
-              Your Review <span className="text-rose-700">*</span>
+              Your Review <span className="text-maroon">*</span>
             </label>
             <textarea
               id="review-text"

@@ -324,13 +324,13 @@ export default function WebsiteCategoriesPage() {
       </div>
 
       {loadError && (
-        <div className="bg-rose-50 border border-rose-200 text-rose-800 p-4 rounded-xl flex items-center gap-3 text-sm">
-          <AlertCircle className="w-5 h-5 flex-shrink-0" />
+        <div className="bg-ivory-soft border border-maroon/40 text-ink p-4 rounded-xl flex items-center gap-3 text-sm font-medium">
+          <AlertCircle className="w-5 h-5 text-maroon flex-shrink-0" />
           <span className="flex-1">{loadError}</span>
           <button
             type="button"
             onClick={loadCategories}
-            className="px-3.5 py-2 min-h-[44px] bg-rose-100 hover:bg-rose-200 rounded-lg text-xs font-semibold cursor-pointer"
+            className="px-3.5 py-2 min-h-[44px] bg-surface border border-sand hover:bg-ivory rounded-lg text-xs font-semibold cursor-pointer"
           >
             Retry
           </button>
@@ -363,8 +363,8 @@ export default function WebsiteCategoriesPage() {
           </div>
 
           {formError && (
-            <div className="bg-rose-50 border border-rose-200 text-rose-800 p-3.5 rounded-xl flex items-center gap-2.5 text-sm">
-              <AlertCircle className="w-4 h-4 flex-shrink-0" />
+            <div className="bg-ivory-soft border border-maroon/40 text-ink p-3.5 rounded-xl flex items-center gap-2.5 text-sm font-medium">
+              <AlertCircle className="w-4 h-4 text-maroon flex-shrink-0" />
               <span>{formError}</span>
             </div>
           )}
@@ -375,7 +375,7 @@ export default function WebsiteCategoriesPage() {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label className="block text-sm font-semibold text-ink mb-1">
-                    Category Name <span className="text-rose-700">*</span>
+                    Category Name <span className="text-maroon">*</span>
                   </label>
                   <input
                     type="text"
@@ -388,7 +388,7 @@ export default function WebsiteCategoriesPage() {
 
                 <div>
                   <label className="block text-sm font-semibold text-ink mb-1">
-                    URL Slug <span className="text-rose-700">*</span>
+                    URL Slug <span className="text-maroon">*</span>
                   </label>
                   <input
                     type="text"
@@ -487,7 +487,7 @@ export default function WebsiteCategoriesPage() {
                         setImageMeta(null)
                         handleRemoveImage()
                       }}
-                      className="inline-flex items-center gap-1.5 px-3.5 py-2.5 min-h-[44px] rounded-xl border border-sand bg-ivory hover:bg-rose-50 hover:text-rose-700 hover:border-rose-200 text-sm font-medium text-ink-muted transition-colors cursor-pointer"
+                      className="inline-flex items-center gap-1.5 px-3.5 py-2.5 min-h-[44px] rounded-xl border border-sand bg-ivory hover:bg-ivory-soft hover:text-maroon hover:border-maroon/40 text-sm font-medium text-ink-muted transition-colors cursor-pointer"
                     >
                       <Trash2 className="w-4 h-4" /> Remove Image
                     </button>

@@ -482,6 +482,7 @@ export const api = {
     search = '',
     kind = 'ALL',
     status = 'ALL',
+    quickFilter = 'ALL',
     period = 'ALL',
     deposit = 'ALL',
     signal,
@@ -492,6 +493,7 @@ export const api = {
       search: search || '',
       kind: kind || 'ALL',
       status: status || 'ALL',
+      quickFilter: quickFilter || 'ALL',
       period: period || 'ALL',
       deposit: deposit || 'ALL',
     })
@@ -504,6 +506,12 @@ export const api = {
       totalCount,
       totalPages: Math.ceil(totalCount / pageSize) || 1,
       summary: payload.summary || { totalCharges: 0, totalDepositHeld: 0 },
+      counts: payload.counts || {
+        todayPickups: 0,
+        todayReturns: 0,
+        overdue: 0,
+        balancePending: 0,
+      },
     }
   },
 
@@ -594,6 +602,14 @@ export const api = {
     const payload = await request(`/bookings/${encodeURIComponent(bookingId)}/payments`, {
       method: 'POST',
       body: JSON.stringify(payment),
+    })
+    return payload.data
+  },
+
+  async updateBooking(bookingId, updates) {
+    const payload = await request(`/bookings/${encodeURIComponent(bookingId)}`, {
+      method: 'PATCH',
+      body: JSON.stringify(updates),
     })
     return payload.data
   },

@@ -213,13 +213,13 @@ export default function WebsiteSettingsPage() {
       </div>
 
       {loadError && (
-        <div className="bg-rose-50 border border-rose-200 text-rose-800 p-4 rounded-xl flex items-center gap-3 text-sm">
-          <AlertCircle className="w-5 h-5 flex-shrink-0" />
+        <div className="bg-ivory-soft border border-maroon/40 text-ink p-4 rounded-xl flex items-center gap-3 text-sm font-medium">
+          <AlertCircle className="w-5 h-5 text-maroon flex-shrink-0" />
           <span className="flex-1">{loadError}</span>
           <button
             type="button"
             onClick={loadSettings}
-            className="px-3.5 py-2 min-h-[44px] bg-rose-100 hover:bg-rose-200 rounded-lg text-xs font-semibold cursor-pointer"
+            className="px-3.5 py-2 min-h-[44px] bg-surface border border-sand hover:bg-ivory rounded-lg text-xs font-semibold cursor-pointer"
           >
             Reload
           </button>
@@ -233,7 +233,7 @@ export default function WebsiteSettingsPage() {
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
             <label className="block text-sm font-semibold text-ink mb-1">
-              Shop Name <span className="text-rose-700">*</span>
+              Shop Name <span className="text-maroon">*</span>
             </label>
             <input
               type="text"
@@ -243,7 +243,7 @@ export default function WebsiteSettingsPage() {
               className="w-full px-3.5 py-2.5 min-h-[44px] rounded-xl border border-sand text-base lg:text-sm text-ink focus:ring-2 focus:ring-maroon/25 focus:border-maroon focus:outline-none"
             />
             {fieldErrors.shop_name && (
-              <p className="text-xs text-rose-700 mt-1">{fieldErrors.shop_name}</p>
+              <p className="text-xs font-semibold text-maroon mt-1">{fieldErrors.shop_name}</p>
             )}
           </div>
 
@@ -284,7 +284,7 @@ export default function WebsiteSettingsPage() {
               className="w-full px-3.5 py-2.5 min-h-[44px] rounded-xl border border-sand text-base lg:text-sm text-ink focus:ring-2 focus:ring-maroon/25 focus:border-maroon focus:outline-none"
             />
             {fieldErrors.phone && (
-              <p className="text-xs text-rose-700 mt-1">{fieldErrors.phone}</p>
+              <p className="text-xs font-semibold text-maroon mt-1">{fieldErrors.phone}</p>
             )}
           </div>
 
@@ -303,7 +303,7 @@ export default function WebsiteSettingsPage() {
               Use country code without &quot;+&quot; for click-to-chat (e.g. <code>910000000000</code>).
             </p>
             {fieldErrors.whatsapp_number && (
-              <p className="text-xs text-rose-700 mt-1">{fieldErrors.whatsapp_number}</p>
+              <p className="text-xs font-semibold text-maroon mt-1">{fieldErrors.whatsapp_number}</p>
             )}
           </div>
         </div>
@@ -321,7 +321,7 @@ export default function WebsiteSettingsPage() {
               className="w-full px-3.5 py-2.5 min-h-[44px] rounded-xl border border-sand text-base lg:text-sm text-ink focus:ring-2 focus:ring-maroon/25 focus:border-maroon focus:outline-none"
             />
             {fieldErrors.email && (
-              <p className="text-xs text-rose-700 mt-1">{fieldErrors.email}</p>
+              <p className="text-xs font-semibold text-maroon mt-1">{fieldErrors.email}</p>
             )}
           </div>
 
@@ -363,7 +363,7 @@ export default function WebsiteSettingsPage() {
               className="w-full px-3.5 py-2.5 min-h-[44px] rounded-xl border border-sand text-base lg:text-sm text-ink focus:ring-2 focus:ring-maroon/25 focus:border-maroon focus:outline-none"
             />
             {fieldErrors.maps_url && (
-              <p className="text-xs text-rose-700 mt-1">{fieldErrors.maps_url}</p>
+              <p className="text-xs font-semibold text-maroon mt-1">{fieldErrors.maps_url}</p>
             )}
           </div>
 
@@ -379,7 +379,7 @@ export default function WebsiteSettingsPage() {
               className="w-full px-3.5 py-2.5 min-h-[44px] rounded-xl border border-sand text-base lg:text-sm text-ink focus:ring-2 focus:ring-maroon/25 focus:border-maroon focus:outline-none"
             />
             {fieldErrors.instagram_url && (
-              <p className="text-xs text-rose-700 mt-1">{fieldErrors.instagram_url}</p>
+              <p className="text-xs font-semibold text-maroon mt-1">{fieldErrors.instagram_url}</p>
             )}
           </div>
         </div>
@@ -562,7 +562,7 @@ export default function WebsiteSettingsPage() {
                         payment_qr_key: '',
                       }))
                     }}
-                    className="inline-flex items-center gap-1.5 px-3.5 py-2.5 min-h-[44px] rounded-xl border border-sand bg-ivory hover:bg-rose-50 hover:text-rose-700 hover:border-rose-200 text-sm font-medium text-ink-muted transition-colors cursor-pointer"
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2.5 min-h-[44px] rounded-xl border border-sand bg-ivory hover:bg-ivory-soft hover:text-maroon hover:border-maroon/40 text-sm font-medium text-ink-muted transition-colors cursor-pointer"
                   >
                     <Trash2 className="w-4 h-4" /> Remove QR
                   </button>

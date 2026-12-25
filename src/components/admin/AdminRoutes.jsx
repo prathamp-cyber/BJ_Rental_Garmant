@@ -16,6 +16,7 @@ const InventoryDetailPage = lazy(lazyWithRetry(() => import('../../pages/Invento
 const BookingsListPage = lazy(lazyWithRetry(() => import('../../pages/BookingsListPage')))
 const BookingsNewPage = lazy(lazyWithRetry(() => import('../../pages/BookingsNewPage')))
 const NewEntryPage = lazy(lazyWithRetry(() => import('../../pages/NewEntryPage')))
+const FindEntryPage = lazy(lazyWithRetry(() => import('../../pages/FindEntryPage')))
 const BookingsDetailPage = lazy(lazyWithRetry(() => import('../../pages/BookingsDetailPage')))
 const WebsiteHeroPage = lazy(lazyWithRetry(() => import('../../pages/WebsiteHeroPage')))
 const WebsiteCategoriesPage = lazy(lazyWithRetry(() => import('../../pages/WebsiteCategoriesPage')))
@@ -65,6 +66,7 @@ export default function AdminRoutes() {
                 <Route path="inventory/:id" element={<RouteErrorBoundary><InventoryDetailPage /></RouteErrorBoundary>} />
 
                 <Route path="new-entry" element={<RouteErrorBoundary><NewEntryPage /></RouteErrorBoundary>} />
+                <Route path="find-entry" element={<RouteErrorBoundary><FindEntryPage /></RouteErrorBoundary>} />
 
                 <Route path="bookings" element={<RouteErrorBoundary><BookingsListPage /></RouteErrorBoundary>} />
                 <Route path="bookings/new" element={<RouteErrorBoundary><BookingsNewPage /></RouteErrorBoundary>} />

@@ -127,9 +127,9 @@ export default function LoginPage() {
           {error && (
             <div
               role="alert"
-              className="bg-rose-50 border border-rose-200 text-rose-800 p-3.5 rounded-xl flex items-center gap-2.5 text-xs font-semibold text-left"
+              className="bg-ivory-soft border border-maroon/40 text-ink p-3.5 rounded-xl flex items-center gap-2.5 text-xs font-semibold text-left"
             >
-              <AlertCircle className="w-4 h-4 flex-shrink-0 text-rose-700" />
+              <AlertCircle className="w-4 h-4 flex-shrink-0 text-maroon" />
               <span>{error}</span>
             </div>
           )}
@@ -163,13 +163,13 @@ export default function LoginPage() {
                   autoFocus
                   className={`w-full pl-10 pr-4 py-2.5 min-h-[44px] text-base lg:text-sm bg-white border rounded-xl focus:ring-2 focus:outline-none text-ink placeholder:text-ink-muted font-medium ${
                     fieldErrors.email
-                      ? 'border-rose-400 focus:border-rose-500 focus:ring-rose-500/20'
+                      ? 'border-maroon focus:border-maroon-deep focus:ring-maroon/20'
                       : 'border-sand focus:ring-maroon/25 focus:border-maroon'
                   }`}
                 />
               </div>
               {fieldErrors.email && (
-                <p id="owner-email-error" role="alert" className="mt-1.5 text-xs font-semibold text-rose-700">
+                <p id="owner-email-error" role="alert" className="mt-1.5 text-xs font-semibold text-maroon">
                   {fieldErrors.email}
                 </p>
               )}
@@ -201,7 +201,7 @@ export default function LoginPage() {
                   aria-describedby={fieldErrors.password ? 'owner-password-error' : undefined}
                   className={`w-full pl-10 pr-12 py-2.5 min-h-[44px] text-base lg:text-sm bg-white border rounded-xl focus:ring-2 focus:outline-none text-ink placeholder:text-ink-muted font-medium ${
                     fieldErrors.password
-                      ? 'border-rose-400 focus:border-rose-500 focus:ring-rose-500/20'
+                      ? 'border-maroon focus:border-maroon-deep focus:ring-maroon/20'
                       : 'border-sand focus:ring-maroon/25 focus:border-maroon'
                   }`}
                 />
@@ -215,7 +215,7 @@ export default function LoginPage() {
                 </button>
               </div>
               {fieldErrors.password && (
-                <p id="owner-password-error" role="alert" className="mt-1.5 text-xs font-semibold text-rose-700">
+                <p id="owner-password-error" role="alert" className="mt-1.5 text-xs font-semibold text-maroon">
                   {fieldErrors.password}
                 </p>
               )}
@@ -244,12 +244,12 @@ export default function LoginPage() {
                   autoFocus
                   className={`w-full px-4 py-2.5 min-h-[44px] text-base lg:text-sm tracking-[0.35em] text-center bg-white border rounded-xl focus:ring-2 focus:outline-none text-ink font-semibold ${
                     fieldErrors.totpCode
-                      ? 'border-rose-400 focus:border-rose-500 focus:ring-rose-500/20'
+                      ? 'border-maroon focus:border-maroon-deep focus:ring-maroon/20'
                       : 'border-sand focus:ring-maroon/25 focus:border-maroon'
                   }`}
                 />
                 {fieldErrors.totpCode && (
-                  <p id="owner-totp-error" role="alert" className="mt-1.5 text-xs font-semibold text-rose-700">
+                  <p id="owner-totp-error" role="alert" className="mt-1.5 text-xs font-semibold text-maroon">
                     {fieldErrors.totpCode}
                   </p>
                 )}

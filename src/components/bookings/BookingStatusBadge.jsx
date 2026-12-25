@@ -38,8 +38,8 @@ export default function BookingStatusBadge({ kind = 'rent', status, overdueDays 
 
   if (status === 'active' && Number(overdueDays) > 0) {
     return (
-      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-rose-50 text-rose-800 border border-rose-200">
-        <span className="w-1.5 h-1.5 rounded-full bg-rose-600" />
+      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold bg-maroon text-white border border-maroon-deep">
+        <span className="w-1.5 h-1.5 rounded-full bg-gold-light" />
         Overdue ({overdueDays}d)
       </span>
     )

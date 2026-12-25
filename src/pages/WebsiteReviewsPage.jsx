@@ -28,7 +28,7 @@ function StatusBadge({ status }) {
   const map = {
     pending: 'bg-amber-50 text-amber-800 border-amber-200',
     approved: 'bg-emerald-50 text-emerald-800 border-emerald-200',
-    rejected: 'bg-rose-50 text-rose-800 border-rose-200',
+    rejected: 'bg-ivory-soft text-maroon-deep border-maroon/40',
   }
   const labels = {
     pending: 'Pending',
@@ -270,12 +270,12 @@ export default function WebsiteReviewsPage() {
           <p className="text-sm text-ink-muted">Loading reviews...</p>
         </div>
       ) : error ? (
-        <div className="bg-rose-50 border border-rose-200 text-rose-800 p-6 rounded-xl text-center space-y-3">
-          <p className="text-sm font-medium">{error}</p>
+        <div className="bg-ivory-soft border border-maroon/40 text-ink p-6 rounded-xl text-center space-y-3 font-medium">
+          <p className="text-sm">{error}</p>
           <button
             type="button"
             onClick={loadReviews}
-            className="px-4 py-2 min-h-[44px] rounded-xl bg-rose-100 hover:bg-rose-200 text-rose-900 text-sm font-semibold cursor-pointer"
+            className="px-4 py-2 min-h-[44px] rounded-xl bg-surface border border-sand hover:bg-ivory text-ink text-sm font-semibold cursor-pointer"
           >
             Retry
           </button>
@@ -377,7 +377,7 @@ export default function WebsiteReviewsPage() {
                         type="button"
                         disabled={busy}
                         onClick={() => handleDelete(rev.id)}
-                        className="px-3.5 py-2 min-h-[44px] rounded-xl bg-rose-700 hover:bg-rose-800 text-white text-xs font-semibold disabled:opacity-50 cursor-pointer"
+                        className="px-3.5 py-2 min-h-[44px] rounded-xl bg-maroon-deep hover:bg-maroon text-white text-xs font-semibold disabled:opacity-50 cursor-pointer"
                       >
                         Confirm Delete
                       </button>
@@ -395,7 +395,7 @@ export default function WebsiteReviewsPage() {
                       type="button"
                       disabled={busy}
                       onClick={() => setConfirmDeleteId(rev.id)}
-                      className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[44px] rounded-xl border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-800 text-xs font-semibold disabled:opacity-50 cursor-pointer"
+                      className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[44px] rounded-xl border border-maroon/35 bg-ivory-soft hover:bg-sand/60 text-ink text-xs font-semibold disabled:opacity-50 cursor-pointer"
                     >
                       <Trash2 className="w-4 h-4" />
                       Delete

@@ -108,9 +108,9 @@ export default function ReauthModal({
           {error && (
             <div
               role="alert"
-              className="bg-rose-50 border border-rose-200 text-rose-800 p-3 rounded-xl flex items-start gap-2.5 text-xs font-semibold"
+              className="bg-ivory-soft border border-maroon/40 text-ink p-3 rounded-xl flex items-start gap-2.5 text-xs font-semibold"
             >
-              <AlertCircle className="w-4 h-4 flex-shrink-0 mt-0.5 text-rose-700" />
+              <AlertCircle className="w-4 h-4 flex-shrink-0 mt-0.5 text-maroon" />
               <span>{error}</span>
             </div>
           )}
@@ -136,13 +136,13 @@ export default function ReauthModal({
                 placeholder="owner@example.com"
                 className={`w-full pl-10 pr-4 py-2.5 bg-ivory-soft border rounded-xl text-sm text-ink placeholder:text-ink-muted/60 focus:outline-none focus:ring-2 min-h-[44px] ${
                   fieldErrors.email
-                    ? 'border-rose-400 focus:border-rose-500 focus:ring-rose-500/20'
+                    ? 'border-maroon focus:border-maroon-deep focus:ring-maroon/20'
                     : 'border-sand focus:ring-maroon/20 focus:border-maroon'
                 }`}
               />
             </div>
             {fieldErrors.email && (
-              <p id="reauth-email-error" role="alert" className="mt-1.5 text-xs font-semibold text-rose-700">
+              <p id="reauth-email-error" role="alert" className="mt-1.5 text-xs font-semibold text-maroon">
                 {fieldErrors.email}
               </p>
             )}
@@ -170,7 +170,7 @@ export default function ReauthModal({
                 placeholder="Enter password"
                 className={`w-full pl-10 pr-11 py-2.5 bg-ivory-soft border rounded-xl text-sm text-ink placeholder:text-ink-muted/60 focus:outline-none focus:ring-2 min-h-[44px] ${
                   fieldErrors.password
-                    ? 'border-rose-400 focus:border-rose-500 focus:ring-rose-500/20'
+                    ? 'border-maroon focus:border-maroon-deep focus:ring-maroon/20'
                     : 'border-sand focus:ring-maroon/20 focus:border-maroon'
                 }`}
               />
@@ -184,7 +184,7 @@ export default function ReauthModal({
               </button>
             </div>
             {fieldErrors.password && (
-              <p id="reauth-password-error" role="alert" className="mt-1.5 text-xs font-semibold text-rose-700">
+              <p id="reauth-password-error" role="alert" className="mt-1.5 text-xs font-semibold text-maroon">
                 {fieldErrors.password}
               </p>
             )}

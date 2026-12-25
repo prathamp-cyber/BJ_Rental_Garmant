@@ -368,13 +368,13 @@ export default function ProductPage() {
   if (error || !product) {
     return (
       <div className="max-w-lg mx-auto px-4 py-16">
-        <div className="bg-rose-50 border border-rose-200 text-rose-800 p-6 rounded-2xl text-center space-y-4">
-          <AlertCircle className="w-8 h-8 mx-auto text-rose-700" />
+        <div className="bg-ivory-soft border border-maroon/40 text-ink p-6 rounded-2xl text-center space-y-4">
+          <AlertCircle className="w-8 h-8 mx-auto text-maroon" />
           <p className="text-sm font-medium">{error || 'Unable to load product.'}</p>
           <button
             type="button"
             onClick={() => loadProduct({ forceRevalidate: true })}
-            className="inline-flex items-center gap-2 px-5 py-2.5 min-h-[44px] rounded-xl bg-rose-100 hover:bg-rose-200 text-rose-900 font-semibold text-sm cursor-pointer"
+            className="inline-flex items-center gap-2 px-5 py-2.5 min-h-[44px] rounded-xl bg-surface border border-sand hover:bg-ivory text-ink font-semibold text-sm cursor-pointer"
           >
             <RefreshCw className="w-4 h-4" />
             Retry
@@ -789,7 +789,7 @@ export default function ProductPage() {
                         ref={sizeSelectorRef}
                         className={`space-y-2.5 pt-1 rounded-xl transition-colors ${
                           sizeError
-                            ? 'border border-rose-300 bg-rose-50/50 p-3 -mx-1'
+                            ? 'border border-maroon/50 bg-ivory-soft p-3 -mx-1'
                             : ''
                         }`}
                       >
@@ -797,7 +797,7 @@ export default function ProductPage() {
                           <div className="flex items-center gap-2">
                             <span
                               className={`text-xs font-bold uppercase tracking-wider ${
-                                sizeError ? 'text-rose-700' : 'text-ink-muted'
+                                sizeError ? 'text-maroon' : 'text-ink-muted'
                               }`}
                             >
                               Select Size
@@ -847,7 +847,7 @@ export default function ProductPage() {
                                     : isSelected
                                       ? 'border-maroon bg-maroon text-white shadow-xs cursor-pointer'
                                       : sizeError
-                                        ? 'border-rose-300 bg-surface text-ink hover:border-maroon hover:text-maroon cursor-pointer'
+                                        ? 'border-maroon/50 bg-surface text-ink hover:border-maroon hover:text-maroon cursor-pointer'
                                         : 'border-sand bg-surface text-ink hover:border-maroon hover:text-maroon cursor-pointer'
                                 }`}
                               >
@@ -859,7 +859,7 @@ export default function ProductPage() {
                         {sizeError && (
                           <p
                             role="alert"
-                            className="text-xs font-semibold text-rose-700 flex items-center gap-1.5 pt-0.5"
+                            className="text-xs font-semibold text-maroon flex items-center gap-1.5 pt-0.5"
                           >
                             <AlertCircle className="w-3.5 h-3.5 shrink-0" />
                             <span>{sizeError}</span>
@@ -1144,7 +1144,7 @@ export default function ProductPage() {
                 )}
               </button>
               {shareError && (
-                <p role="status" className="text-xs text-rose-700 mt-1 px-1">
+                <p role="status" className="text-xs font-semibold text-maroon mt-1 px-1">
                   {shareError}
                 </p>
               )}

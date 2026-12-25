@@ -36,9 +36,9 @@ export default function DeletePieceModal({
       data-testid="delete-piece-modal"
     >
       <div className="w-full max-w-md bg-surface rounded-2xl border border-sand shadow-2xl overflow-hidden my-auto">
-        <div className="px-5 py-4 border-b border-sand flex items-start justify-between gap-3 bg-rose-50/70">
+        <div className="px-5 py-4 border-b border-sand flex items-start justify-between gap-3 bg-ivory-soft">
           <div className="flex items-start gap-3">
-            <div className="w-10 h-10 rounded-full bg-rose-100 text-rose-700 border border-rose-200 flex items-center justify-center flex-shrink-0">
+            <div className="w-10 h-10 rounded-full bg-surface text-maroon border border-maroon/35 flex items-center justify-center flex-shrink-0">
               <AlertTriangle className="w-5 h-5" />
             </div>
             <div>
@@ -87,9 +87,9 @@ export default function DeletePieceModal({
           </div>
 
           {/* Inventory & Transaction Impact Warning */}
-          <div className="rounded-xl border border-amber-200 bg-amber-50/80 p-3.5 text-xs text-amber-950 space-y-1.5 leading-relaxed">
+          <div className="rounded-xl border border-sand bg-ivory p-3.5 text-xs text-ink space-y-1.5 leading-relaxed">
             {requiresForce ? (
-              <p className="text-rose-800 font-semibold">
+              <p className="text-maroon-deep font-semibold">
                 {piece.name} is currently on rent / has pending bookings
                 {activeRefs.length > 0 ? ` (${activeRefs.slice(0, 3).join(', ')})` : ''}. If you
                 delete it, it will be removed from inventory and from the website. Existing booking
@@ -133,7 +133,7 @@ export default function DeletePieceModal({
               onClick={() => onConfirm?.(piece, { force: requiresForce })}
               disabled={isDeleting}
               data-testid="confirm-delete-piece-btn"
-              className="inline-flex items-center justify-center gap-2 px-5 py-2.5 min-h-[44px] rounded-xl bg-rose-700 hover:bg-rose-800 text-white text-sm font-semibold shadow-xs transition-colors cursor-pointer disabled:opacity-50"
+              className="inline-flex items-center justify-center gap-2 px-5 py-2.5 min-h-[44px] rounded-xl bg-maroon-deep hover:bg-maroon text-white text-sm font-semibold shadow-xs transition-colors cursor-pointer disabled:opacity-50"
             >
               {isDeleting ? (
                 <>

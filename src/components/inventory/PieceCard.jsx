@@ -224,7 +224,7 @@ export default function PieceCard({
                 aria-label={`Delete ${name}`}
                 title={`Delete ${name}`}
                 data-testid={`delete-piece-${id}`}
-                className="inline-flex items-center gap-1 px-2.5 py-1.5 min-h-[36px] rounded-lg border border-rose-200 bg-rose-50 hover:bg-rose-600 text-rose-700 hover:text-white text-xs font-semibold transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1 px-2.5 py-1.5 min-h-[36px] rounded-lg border border-maroon/35 bg-ivory-soft hover:bg-maroon-deep text-ink hover:text-white text-xs font-semibold transition-colors cursor-pointer"
               >
                 <Trash2 className="w-3.5 h-3.5" />
                 <span>Delete</span>
