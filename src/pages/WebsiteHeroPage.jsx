@@ -21,6 +21,7 @@ import ImageUploadHint from '../components/admin/ImageUploadHint'
 import { SHOP_CONFIG } from '../config/shop'
 import { formatErrorMessage, isAbortError } from '../lib/httpClient'
 import { useToast } from '../lib/ToastContext'
+import { CardListSkeleton } from '../components/ui/Skeleton'
 
 const LINK_TYPE_OPTIONS = [
   { value: 'none', label: 'No button link' },
@@ -902,10 +903,7 @@ export default function WebsiteHeroPage() {
 
       {/* Existing Slides List */}
       {loading ? (
-        <div className="py-16 text-center">
-          <RefreshCw className="w-8 h-8 animate-spin text-brown mx-auto mb-3" />
-          <p className="text-sm text-ink-muted">Loading hero banners...</p>
-        </div>
+        <CardListSkeleton count={3} heightClass="h-32" />
       ) : filteredSlides.length === 0 ? (
         <div className="bg-surface rounded-xl border border-beige p-10 text-center max-w-lg mx-auto">
           <div className="w-12 h-12 rounded-full bg-cream text-brown flex items-center justify-center mx-auto mb-3">
@@ -930,7 +928,8 @@ export default function WebsiteHeroPage() {
           {filteredSlides.map((slide, idx) => (
             <div
               key={slide.id}
-              className="bg-surface rounded-xl border border-beige p-4 shadow-sm flex flex-col md:flex-row md:items-center gap-4"
+              style={{ '--stagger-idx': idx }}
+              className="admin-list-item admin-card-lift bg-surface rounded-xl border border-beige p-4 shadow-sm flex flex-col md:flex-row md:items-center gap-4"
             >
               <div className="relative w-full md:w-48 aspect-[16/9] rounded-lg overflow-hidden border border-beige bg-brown flex-shrink-0">
                 {slide.image_url && (
@@ -1013,8 +1012,9 @@ export default function WebsiteHeroPage() {
                   type="button"
                   onClick={() => handleToggleActive(slide)}
                   disabled={actionBusyId === slide.id}
-                  className="px-3.5 py-2 min-h-[44px] rounded-lg border border-beige text-xs font-semibold hover:bg-beige/40 cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[44px] rounded-lg border border-beige text-xs font-semibold hover:bg-beige/40 disabled:opacity-50 cursor-pointer"
                 >
+                  {actionBusyId === slide.id && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
                   {slide.is_active ? 'Pause' : 'Activate'}
                 </button>
                 <button
@@ -1030,9 +1030,10 @@ export default function WebsiteHeroPage() {
                       type="button"
                       onClick={() => handleDelete(slide.id)}
                       disabled={actionBusyId === slide.id}
-                      className="px-3.5 py-2 min-h-[44px] rounded-lg bg-brown hover:bg-brown text-white text-xs font-semibold cursor-pointer"
+                      className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[44px] rounded-lg bg-brown hover:bg-brown-mid text-white text-xs font-semibold disabled:opacity-50 cursor-pointer"
                     >
-                      Confirm Delete
+                      {actionBusyId === slide.id && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
+                      {actionBusyId === slide.id ? 'Deleting...' : 'Confirm Delete'}
                     </button>
                     <button
                       type="button"

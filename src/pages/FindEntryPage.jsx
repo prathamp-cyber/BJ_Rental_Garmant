@@ -27,6 +27,8 @@ import { useToast } from '../lib/ToastContext'
 import { formatBillDate, formatBillInr } from '../lib/billShare'
 import BookingStatusBadge, { TransactionKindBadge } from '../components/bookings/BookingStatusBadge'
 import GarmentPlaceholder from '../components/inventory/GarmentPlaceholder'
+import AnimatedTick from '../components/ui/AnimatedTick'
+import { CardListSkeleton } from '../components/ui/Skeleton'
 import Pagination from '../components/ui/Pagination'
 import PrintableBillModal from '../components/bookings/PrintableBillModal'
 import {
@@ -75,6 +77,29 @@ export default function FindEntryPage() {
   const [openDrawer, setOpenDrawer] = useState(null)
   const [billModalBooking, setBillModalBooking] = useState(null)
   const [pickupBusyId, setPickupBusyId] = useState(null)
+  const [recentTick, setRecentTick] = useState(null)
+  const tickTimerRef = useRef(0)
+
+  const triggerTick = useCallback((bookingId, actionType) => {
+    const labelMap = {
+      payment: 'Payment saved',
+      return: 'Return saved',
+      pickup: 'Picked up',
+      edit: 'Changes saved',
+      cancel: 'Cancelled',
+    }
+    if (tickTimerRef.current) window.clearTimeout(tickTimerRef.current)
+    setRecentTick({ bookingId, label: labelMap[actionType] || 'Saved' })
+    tickTimerRef.current = window.setTimeout(() => {
+      setRecentTick(null)
+    }, 4500)
+  }, [])
+
+  useEffect(() => {
+    return () => {
+      if (tickTimerRef.current) window.clearTimeout(tickTimerRef.current)
+    }
+  }, [])
 
   // Auto-focus search box when opening /admin/find-entry
   useEffect(() => {
@@ -153,7 +178,10 @@ export default function FindEntryPage() {
   )
 
   const handleRefreshAfterMutation = useCallback(
-    async (updatedBookingId) => {
+    async (updatedBookingId, actionType = null) => {
+      if (updatedBookingId && actionType) {
+        triggerTick(updatedBookingId, actionType)
+      }
       await loadBookings()
       if (billModalBooking && billModalBooking.id === updatedBookingId) {
         api
@@ -162,7 +190,7 @@ export default function FindEntryPage() {
           .catch(() => {})
       }
     },
-    [billModalBooking, loadBookings]
+    [billModalBooking, loadBookings, triggerTick]
   )
 
   const handlePickup = async (booking) => {
@@ -172,7 +200,7 @@ export default function FindEntryPage() {
     try {
       await api.pickupBooking(booking.id)
       toast.success(`Bill ${booking.booking_no} marked picked up.`)
-      await handleRefreshAfterMutation(booking.id)
+      await handleRefreshAfterMutation(booking.id, 'pickup')
     } catch (err) {
       toast.error(formatErrorMessage(err, 'Failed to mark rental as picked up.'))
     } finally {
@@ -341,20 +369,7 @@ export default function FindEntryPage() {
       )}
 
       {loading && bookings.length === 0 ? (
-        <div className="space-y-3 py-4" aria-busy="true">
-          {[1, 2, 3].map((idx) => (
-            <div
-              key={idx}
-              className="bg-surface rounded-2xl border border-beige p-5 animate-pulse space-y-3"
-            >
-              <div className="flex justify-between">
-                <div className="h-5 w-36 bg-beige/70 rounded" />
-                <div className="h-5 w-24 bg-beige/70 rounded-full" />
-              </div>
-              <div className="h-12 bg-cream rounded-xl" />
-            </div>
-          ))}
-        </div>
+        <CardListSkeleton count={3} heightClass="h-32" />
       ) : bookings.length === 0 ? (
         <div className="bg-surface rounded-2xl border border-beige p-8 sm:p-12 text-center shadow-xs space-y-3">
           <div className="w-12 h-12 rounded-full bg-beige/40 border border-beige flex items-center justify-center mx-auto text-brown">
@@ -367,7 +382,7 @@ export default function FindEntryPage() {
         </div>
       ) : (
         <div className="space-y-3.5">
-          {bookings.map((booking) => {
+          {bookings.map((booking, idx) => {
             const fin = booking.financials || {}
             const items = Array.isArray(booking.items) ? booking.items : []
             const isRental = booking.kind === 'rent' || booking.kind === 'mixed'
@@ -397,7 +412,8 @@ export default function FindEntryPage() {
               <article
                 key={booking.id}
                 data-testid={`booking-card-${booking.booking_no}`}
-                className={`bg-surface rounded-2xl border p-4 sm:p-5 shadow-xs transition-colors ${
+                style={{ '--stagger-idx': idx }}
+                className={`admin-list-item admin-card-lift bg-surface rounded-2xl border p-4 sm:p-5 shadow-xs ${
                   booking.status === 'active' && overdueDays > 0
                     ? 'border-brown/50'
                     : 'border-beige'
@@ -416,6 +432,9 @@ export default function FindEntryPage() {
                         status={booking.status}
                         overdueDays={overdueDays}
                       />
+                      {recentTick?.bookingId === booking.id && (
+                        <AnimatedTick size={18} variant="pill" label={recentTick.label} />
+                      )}
                     </div>
                     <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
                       <span className="font-bold text-ink">{booking.customer_name}</span>

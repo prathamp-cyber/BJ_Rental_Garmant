@@ -9,6 +9,7 @@ import {
   XCircle,
   Trash2,
   Clock,
+  Loader2,
   X,
 } from 'lucide-react'
 import { api } from '../lib/api'
@@ -18,6 +19,8 @@ import { useFocusAndSyncRefresh } from '../lib/sync'
 import { useToast } from '../lib/ToastContext'
 import Pagination from '../components/ui/Pagination'
 import ListFilterHeader from '../components/ui/ListFilterHeader'
+import Modal from '../components/ui/Modal'
+import { CardListSkeleton } from '../components/ui/Skeleton'
 
 const TABS = [
   { value: 'pending', label: 'Pending' },
@@ -65,6 +68,11 @@ export default function WebsiteReviewsPage() {
   const [debouncedSearch, setDebouncedSearch] = useState(() => searchParams.get('search') || '')
   const [tabCounts, setTabCounts] = useState({ pending: 0, approved: 0, rejected: 0, all: 0 })
   const [selectedReview, setSelectedReview] = useState(null)
+  const lastSelectedReviewRef = useRef(null)
+  if (selectedReview) {
+    lastSelectedReviewRef.current = selectedReview
+  }
+  const displayReview = selectedReview || lastSelectedReviewRef.current
 
   const setActiveStatus = (val) => {
     const next = new URLSearchParams(searchParams)
@@ -262,10 +270,7 @@ export default function WebsiteReviewsPage() {
       </div>
 
       {loading ? (
-        <div className="py-16 text-center">
-          <RefreshCw className="w-8 h-8 animate-spin text-brown mx-auto mb-3" />
-          <p className="text-sm text-ink-muted">Loading reviews...</p>
-        </div>
+        <CardListSkeleton count={4} />
       ) : error ? (
         <div className="bg-beige/40 border border-brown/40 text-ink p-6 rounded-xl text-center space-y-3 font-medium">
           <p className="text-sm">{error}</p>
@@ -288,7 +293,7 @@ export default function WebsiteReviewsPage() {
         </div>
       ) : (
         <div className="space-y-4">
-          {reviews.map((rev) => {
+          {reviews.map((rev, idx) => {
             const busy = busyId === rev.id
             const confirmingDelete = confirmDeleteId === rev.id
             return (
@@ -298,7 +303,8 @@ export default function WebsiteReviewsPage() {
                   if (e.target.closest('button, a')) return
                   setSelectedReview(rev)
                 }}
-                className="bg-surface rounded-xl border border-beige p-5 shadow-xs space-y-4 cursor-pointer hover:border-brown/40 transition-colors"
+                style={{ '--stagger-idx': idx }}
+                className="admin-list-item admin-card-lift bg-surface rounded-xl border border-beige p-5 shadow-xs space-y-4 cursor-pointer hover:border-brown/40"
               >
                 <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
                   <div className="space-y-1">
@@ -341,7 +347,7 @@ export default function WebsiteReviewsPage() {
                       onClick={() => handleModerate(rev.id, 'approved')}
                       className="inline-flex items-center gap-1.5 px-4 py-2 min-h-[44px] rounded-xl bg-brown hover:bg-brown-mid text-white text-xs font-semibold disabled:opacity-50 cursor-pointer"
                     >
-                      <CheckCircle2 className="w-4 h-4" />
+                      {busy ? <Loader2 className="w-4 h-4 animate-spin" /> : <CheckCircle2 className="w-4 h-4" />}
                       Approve &amp; Publish
                     </button>
                   )}
@@ -352,7 +358,7 @@ export default function WebsiteReviewsPage() {
                       onClick={() => handleModerate(rev.id, 'rejected')}
                       className="inline-flex items-center gap-1.5 px-4 py-2 min-h-[44px] rounded-xl border border-tan bg-beige/60 hover:bg-beige text-ink text-xs font-semibold disabled:opacity-50 cursor-pointer"
                     >
-                      <XCircle className="w-4 h-4" />
+                      {busy ? <Loader2 className="w-4 h-4 animate-spin" /> : <XCircle className="w-4 h-4" />}
                       Reject
                     </button>
                   )}
@@ -363,7 +369,7 @@ export default function WebsiteReviewsPage() {
                       onClick={() => handleModerate(rev.id, 'pending')}
                       className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[44px] rounded-xl border border-beige bg-cream hover:bg-beige/40 text-ink text-xs font-semibold disabled:opacity-50 cursor-pointer"
                     >
-                      <Clock className="w-4 h-4" />
+                      {busy ? <Loader2 className="w-4 h-4 animate-spin" /> : <Clock className="w-4 h-4" />}
                       Move to Pending
                     </button>
                   )}
@@ -374,9 +380,10 @@ export default function WebsiteReviewsPage() {
                         type="button"
                         disabled={busy}
                         onClick={() => handleDelete(rev.id)}
-                        className="px-3.5 py-2 min-h-[44px] rounded-xl bg-brown hover:bg-brown text-white text-xs font-semibold disabled:opacity-50 cursor-pointer"
+                        className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[44px] rounded-xl bg-brown hover:bg-brown-mid text-white text-xs font-semibold disabled:opacity-50 cursor-pointer"
                       >
-                        Confirm Delete
+                        {busy && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
+                        {busy ? 'Deleting...' : 'Confirm Delete'}
                       </button>
                       <button
                         type="button"
@@ -415,27 +422,25 @@ export default function WebsiteReviewsPage() {
         </div>
       )}
 
-      {selectedReview && (
-        <div
-          className="fixed inset-0 z-[105] flex items-center justify-center p-4 bg-ink/60 backdrop-blur-sm overflow-y-auto"
-          role="dialog"
-          aria-modal="true"
-          onClick={() => setSelectedReview(null)}
-        >
-          <div
-            className="w-full max-w-lg bg-surface rounded-2xl border border-beige shadow-2xl p-6 space-y-4 my-auto"
-            onClick={(e) => e.stopPropagation()}
-          >
+      <Modal
+        open={Boolean(selectedReview)}
+        onClose={() => setSelectedReview(null)}
+        ariaLabel={displayReview ? `Review by ${displayReview.customer_name}` : 'Review details'}
+        maxWidthClass="max-w-lg"
+        panelClassName="bg-surface border-beige p-5 sm:p-6 space-y-4"
+      >
+        {displayReview && (
+          <>
             <div className="flex items-start justify-between gap-3 border-b border-beige pb-3">
               <div>
                 <div className="flex items-center gap-2">
                   <h2 className="font-display text-xl font-bold text-ink">
-                    {selectedReview.customer_name}
+                    {displayReview.customer_name}
                   </h2>
-                  <StatusBadge status={selectedReview.status} />
+                  <StatusBadge status={displayReview.status} />
                 </div>
                 <p className="text-xs text-ink-muted mt-0.5">
-                  Submitted {formatIstDate(selectedReview.created_at)}
+                  Submitted {formatIstDate(displayReview.created_at)}
                 </p>
               </div>
               <button
@@ -447,27 +452,27 @@ export default function WebsiteReviewsPage() {
                 <X className="w-4 h-4" />
               </button>
             </div>
-            <div className="flex items-center gap-1" aria-label={`${selectedReview.rating} stars`}>
+            <div className="flex items-center gap-1" aria-label={`${displayReview.rating} stars`}>
               {[1, 2, 3, 4, 5].map((s) => (
                 <Star
                   key={s}
                   className={`w-4 h-4 ${
-                    s <= selectedReview.rating ? 'fill-tan text-tan' : 'text-beige'
+                    s <= displayReview.rating ? 'fill-tan text-tan' : 'text-beige'
                   }`}
                 />
               ))}
             </div>
-            {selectedReview.contact_info && (
+            {displayReview.contact_info && (
               <p className="text-xs text-ink-muted">
-                Private contact: <strong className="text-ink">{selectedReview.contact_info}</strong>
+                Private contact: <strong className="text-ink">{displayReview.contact_info}</strong>
               </p>
             )}
             <p className="text-sm text-ink leading-relaxed whitespace-pre-line bg-cream/60 border border-beige rounded-xl p-3.5">
-              {selectedReview.review_text}
+              {displayReview.review_text}
             </p>
-          </div>
-        </div>
-      )}
+          </>
+        )}
+      </Modal>
     </div>
   )
 }

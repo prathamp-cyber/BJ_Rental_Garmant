@@ -21,6 +21,7 @@ import { useToast } from '../lib/ToastContext'
 import CategoryTileIcon from '../components/public/CategoryTileIcon'
 import { resolveCategoryCoverUrl, resolveCategoryObjectPosition } from '../lib/categoryImages'
 import ImageUploadHint from '../components/admin/ImageUploadHint'
+import { CardListSkeleton } from '../components/ui/Skeleton'
 
 function slugifyCategoryName(name) {
   return String(name || '')
@@ -555,10 +556,7 @@ export default function WebsiteCategoriesPage() {
 
       {/* Categories List */}
       {loading ? (
-        <div className="py-16 text-center">
-          <RefreshCw className="w-8 h-8 animate-spin text-brown mx-auto mb-3" />
-          <p className="text-sm text-ink-muted">Loading categories...</p>
-        </div>
+        <CardListSkeleton count={4} />
       ) : categories.length === 0 ? (
         <div className="bg-surface border border-beige rounded-xl p-10 text-center space-y-3">
           <p className="font-display text-xl font-bold text-ink">No categories yet</p>
@@ -572,7 +570,8 @@ export default function WebsiteCategoriesPage() {
             return (
               <div
                 key={cat.id}
-                className="p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-cream/40 transition-colors"
+                style={{ '--stagger-idx': idx }}
+                className="admin-list-item p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-cream/40 transition-colors"
               >
                 <div className="flex items-center gap-4 min-w-0">
                   <div className="w-14 h-16 rounded-xl overflow-hidden border border-beige bg-brown flex-shrink-0">
@@ -639,7 +638,11 @@ export default function WebsiteCategoriesPage() {
                     onClick={() => handleToggleActive(cat)}
                     className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[44px] rounded-xl border border-beige bg-cream hover:border-brown text-xs font-semibold text-ink hover:text-brown disabled:opacity-50 cursor-pointer"
                   >
-                    {cat.is_active !== false ? (
+                    {busy ? (
+                      <>
+                        <Loader2 className="w-4 h-4 animate-spin" /> Updating...
+                      </>
+                    ) : cat.is_active !== false ? (
                       <>
                         <EyeOff className="w-4 h-4" /> Hide
                       </>

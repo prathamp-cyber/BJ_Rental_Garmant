@@ -1,5 +1,5 @@
 import React, { useEffect, useState, useRef, useCallback } from 'react'
-import { useParams, Link } from 'react-router-dom'
+import { useParams, Link, useLocation } from 'react-router-dom'
 import {
   ArrowLeft,
   User,
@@ -25,10 +25,13 @@ import { useFocusAndSyncRefresh } from '../lib/sync'
 import { useToast } from '../lib/ToastContext'
 import BookingStatusBadge, { TransactionKindBadge } from '../components/bookings/BookingStatusBadge'
 import GarmentPlaceholder from '../components/inventory/GarmentPlaceholder'
+import AnimatedTick from '../components/ui/AnimatedTick'
+import { DetailPageSkeleton } from '../components/ui/Skeleton'
 import { computeInvoiceTotals } from '../lib/invoiceTotals'
 
 export default function BookingsDetailPage() {
   const { id } = useParams()
+  const location = useLocation()
   const toast = useToast()
   const [booking, setBooking] = useState(null)
   const [shopSettings, setShopSettings] = useState(null)
@@ -47,6 +50,27 @@ export default function BookingsDetailPage() {
   const [actionBusy, setActionBusy] = useState(false)
   const [actionError, setActionError] = useState(null)
   const actionBusyRef = useRef(false)
+  const [recentSuccessLabel, setRecentSuccessLabel] = useState(() =>
+    location.state?.justSaved === 'bill' ? 'Bill saved' : null
+  )
+  const successTimerRef = useRef(0)
+
+  const flashSuccessTick = useCallback((label) => {
+    if (successTimerRef.current) window.clearTimeout(successTimerRef.current)
+    setRecentSuccessLabel(label)
+    successTimerRef.current = window.setTimeout(() => {
+      setRecentSuccessLabel(null)
+    }, 5000)
+  }, [])
+
+  useEffect(() => {
+    if (location.state?.justSaved === 'bill') {
+      flashSuccessTick('Bill saved')
+    }
+    return () => {
+      if (successTimerRef.current) window.clearTimeout(successTimerRef.current)
+    }
+  }, [location.state?.justSaved, flashSuccessTick])
 
   // Cancel confirmation state
   const [showCancelPanel, setShowCancelPanel] = useState(false)
@@ -217,6 +241,7 @@ export default function BookingsDetailPage() {
     try {
       await api.pickupBooking(booking.id)
       await loadAll(undefined, { silent: true })
+      flashSuccessTick('Marked picked up')
       toast.success('Rental marked as picked up and active.')
     } catch (err) {
       const msg = formatErrorMessage(err, 'Failed to mark rental as picked up.')
@@ -261,6 +286,7 @@ export default function BookingsDetailPage() {
       })
       await loadAll(undefined, { silent: true })
       setShowReturnPanel(false)
+      flashSuccessTick('Return saved')
       toast.success('Rental return recorded and piece stock updated.')
     } catch (err) {
       const msg = formatErrorMessage(err, 'Failed to record return.')
@@ -283,6 +309,7 @@ export default function BookingsDetailPage() {
       await loadAll(undefined, { silent: true })
       setShowCancelPanel(false)
       setCancelReason('')
+      flashSuccessTick('Cancelled')
       toast.success(
         booking.kind === 'sale'
           ? 'Sale cancelled and garment piece returned to stock.'
@@ -323,6 +350,7 @@ export default function BookingsDetailPage() {
       await loadAll(undefined, { silent: true })
       setPaymentAmount('')
       setPaymentNote('')
+      flashSuccessTick('Payment saved')
       toast.success('Payment recorded.')
     } catch (err) {
       const msg = formatErrorMessage(err, 'Failed to record payment.')
@@ -335,12 +363,7 @@ export default function BookingsDetailPage() {
   }
 
   if (loading) {
-    return (
-      <div className="py-16 text-center">
-        <RefreshCw className="w-8 h-8 animate-spin text-brown mx-auto mb-3" />
-        <p className="text-sm font-medium text-ink-muted">Loading transaction details...</p>
-      </div>
-    )
+    return <DetailPageSkeleton />
   }
 
   if (error || !booking) {
@@ -413,6 +436,9 @@ export default function BookingsDetailPage() {
             )}
           </button>
 
+          {recentSuccessLabel && (
+            <AnimatedTick size={18} variant="pill" label={recentSuccessLabel} />
+          )}
           <TransactionKindBadge kind={booking.kind} />
           <BookingStatusBadge kind={booking.kind} status={booking.status} overdueDays={overdueDays} />
         </div>
@@ -476,7 +502,8 @@ export default function BookingsDetailPage() {
                 disabled={actionBusy}
                 className="inline-flex items-center gap-2 px-4 py-2.5 min-h-[44px] rounded-xl bg-brown hover:bg-brown-mid text-white text-sm font-semibold cursor-pointer disabled:opacity-50"
               >
-                <PackageCheck className="w-4 h-4" /> Mark Picked Up
+                {actionBusy ? <Loader2 className="w-4 h-4 animate-spin" /> : <PackageCheck className="w-4 h-4" />}
+                {actionBusy ? 'Saving...' : 'Mark Picked Up'}
               </button>
               <button
                 type="button"
@@ -546,8 +573,9 @@ export default function BookingsDetailPage() {
             <button
               type="submit"
               disabled={actionBusy}
-              className="px-4 py-2 min-h-[44px] rounded-xl bg-brown hover:bg-brown text-white text-xs font-semibold cursor-pointer disabled:opacity-50"
+              className="inline-flex items-center gap-1.5 px-4 py-2 min-h-[44px] rounded-xl bg-brown hover:bg-brown-mid text-white text-xs font-semibold cursor-pointer disabled:opacity-50"
             >
+              {actionBusy && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
               {actionBusy ? 'Cancelling...' : isRental ? 'Confirm Cancel Rental' : 'Confirm Cancel Sale'}
             </button>
           </div>
@@ -692,8 +720,9 @@ export default function BookingsDetailPage() {
             <button
               type="submit"
               disabled={actionBusy}
-              className="px-5 py-2.5 min-h-[44px] rounded-xl bg-brown hover:bg-brown-mid text-white text-sm font-semibold cursor-pointer disabled:opacity-50"
+              className="inline-flex items-center gap-2 px-5 py-2.5 min-h-[44px] rounded-xl bg-brown hover:bg-brown-mid text-white text-sm font-semibold cursor-pointer disabled:opacity-50"
             >
+              {actionBusy && <Loader2 className="w-4 h-4 animate-spin" />}
               {actionBusy ? 'Saving Return...' : 'Complete Return'}
             </button>
           </div>

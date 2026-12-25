@@ -22,6 +22,8 @@ import { formatDateIST } from '../lib/dates'
 import { formatErrorMessage, isAbortError } from '../lib/httpClient'
 import { useFocusAndSyncRefresh } from '../lib/sync'
 import { SHOP_CONFIG } from '../config/shop'
+import CountUpNumber from '../components/ui/CountUpNumber'
+import { SkeletonBlock, TableRowsSkeleton } from '../components/ui/Skeleton'
 
 function formatRupees(value) {
   const num = Number(value || 0)
@@ -96,6 +98,7 @@ export default function DashboardPage() {
 
   const overdueCount = Number(stats.overdueRentals ?? stats.overdueBookings ?? overdueBookings.length ?? 0)
   const upcomingPickups = Number(stats.upcomingPickups ?? stats.upcomingPickups7d ?? 0)
+  const kpiReady = !loading && !error
 
   return (
     <div className="space-y-8">
@@ -163,12 +166,13 @@ export default function DashboardPage() {
         <Link
           to="/admin/inventory"
           aria-label="View all pieces"
-          className="bg-surface p-5 rounded-xl border border-beige shadow-sm flex items-center justify-between gap-3 cursor-pointer hover:border-brown/40 hover:shadow-md hover:-translate-y-0.5 transition-all group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brown focus-visible:ring-offset-2"
+          style={{ '--stagger-idx': 0 }}
+          className="admin-list-item admin-card-lift bg-surface p-5 rounded-xl border border-beige shadow-sm flex items-center justify-between gap-3 cursor-pointer hover:border-brown/40 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brown focus-visible:ring-offset-2"
         >
           <div className="min-w-0">
             <span className="text-xs font-semibold text-ink-muted uppercase tracking-wider block">Pieces</span>
             <div className="text-2xl font-extrabold text-ink mt-1">
-              {loading ? <span className="text-beige">...</span> : error ? <span className="text-ink-muted">—</span> : stats.totalPieces ?? 0}
+              {loading ? <SkeletonBlock className="h-7 w-14 my-0.5" /> : error ? <span className="text-ink-muted">—</span> : <CountUpNumber value={stats.totalPieces ?? 0} ready={kpiReady} />}
             </div>
             <span className="text-[11px] text-ink-muted mt-0.5 block">Total collection pieces</span>
           </div>
@@ -181,12 +185,13 @@ export default function DashboardPage() {
         <Link
           to="/admin/inventory?status=available"
           aria-label="View available pieces"
-          className="bg-surface p-5 rounded-xl border border-beige shadow-sm flex items-center justify-between gap-3 cursor-pointer hover:border-tan hover:shadow-md hover:-translate-y-0.5 transition-all group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brown focus-visible:ring-offset-2"
+          style={{ '--stagger-idx': 1 }}
+          className="admin-list-item admin-card-lift bg-surface p-5 rounded-xl border border-beige shadow-sm flex items-center justify-between gap-3 cursor-pointer hover:border-tan group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brown focus-visible:ring-offset-2"
         >
           <div className="min-w-0">
             <span className="text-xs font-semibold text-ink-muted uppercase tracking-wider block">Available now</span>
             <div className="text-2xl font-extrabold text-brown mt-1">
-              {loading ? <span className="text-beige">...</span> : error ? <span className="text-ink-muted">—</span> : stats.availablePieces ?? 0}
+              {loading ? <SkeletonBlock className="h-7 w-14 my-0.5" /> : error ? <span className="text-ink-muted">—</span> : <CountUpNumber value={stats.availablePieces ?? 0} ready={kpiReady} />}
             </div>
             <span className="text-[11px] text-brown/80 mt-0.5 block font-medium">Ready for sale or rent</span>
           </div>
@@ -199,12 +204,13 @@ export default function DashboardPage() {
         <Link
           to="/admin/bookings?kind=rentals&status=ACTIVE"
           aria-label="View active rentals"
-          className="bg-surface p-5 rounded-xl border border-beige shadow-sm flex items-center justify-between gap-3 cursor-pointer hover:border-tan hover:shadow-md hover:-translate-y-0.5 transition-all group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brown focus-visible:ring-offset-2"
+          style={{ '--stagger-idx': 2 }}
+          className="admin-list-item admin-card-lift bg-surface p-5 rounded-xl border border-beige shadow-sm flex items-center justify-between gap-3 cursor-pointer hover:border-tan group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brown focus-visible:ring-offset-2"
         >
           <div className="min-w-0">
             <span className="text-xs font-semibold text-ink-muted uppercase tracking-wider block">Active rentals</span>
             <div className="text-2xl font-extrabold text-ink mt-1">
-              {loading ? <span className="text-beige">...</span> : error ? <span className="text-ink-muted">—</span> : stats.activeRentals ?? 0}
+              {loading ? <SkeletonBlock className="h-7 w-14 my-0.5" /> : error ? <span className="text-ink-muted">—</span> : <CountUpNumber value={stats.activeRentals ?? 0} ready={kpiReady} />}
             </div>
             <span className="text-[11px] text-ink-muted mt-0.5 block font-medium">
               {upcomingPickups > 0 ? `${upcomingPickups} pickup${upcomingPickups === 1 ? '' : 's'} in 7d` : 'Reserved or out with client'}
@@ -219,12 +225,13 @@ export default function DashboardPage() {
         <Link
           to="/admin/bookings?kind=rentals&status=OVERDUE"
           aria-label="View overdue rentals"
-          className={`bg-surface p-5 rounded-xl border shadow-sm flex items-center justify-between gap-3 cursor-pointer hover:shadow-md hover:-translate-y-0.5 transition-all group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brown focus-visible:ring-offset-2 ${!loading && !error && overdueCount > 0 ? 'border-brown bg-beige/40 hover:border-brown-mid' : 'border-beige hover:border-brown/40'}`}
+          style={{ '--stagger-idx': 3 }}
+          className={`admin-list-item admin-card-lift bg-surface p-5 rounded-xl border shadow-sm flex items-center justify-between gap-3 cursor-pointer group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brown focus-visible:ring-offset-2 ${!loading && !error && overdueCount > 0 ? 'border-brown bg-beige/40 hover:border-brown-mid' : 'border-beige hover:border-brown/40'}`}
         >
           <div className="min-w-0">
             <span className="text-xs font-semibold text-ink-muted uppercase tracking-wider block">Overdue rentals</span>
             <div className={`text-2xl font-extrabold mt-1 ${!error && overdueCount > 0 ? 'text-ink' : 'text-brown'}`}>
-              {loading ? <span className="text-beige">...</span> : error ? <span className="text-ink-muted">—</span> : overdueCount}
+              {loading ? <SkeletonBlock className="h-7 w-14 my-0.5" /> : error ? <span className="text-ink-muted">—</span> : <CountUpNumber value={overdueCount} ready={kpiReady} />}
             </div>
             <span className={`text-[11px] mt-0.5 block font-medium ${!error && overdueCount > 0 ? 'text-brown' : 'text-brown/80'}`}>
               {error ? 'Unable to check' : overdueCount > 0 ? 'Follow up on return' : 'All rentals on time'}
@@ -239,15 +246,16 @@ export default function DashboardPage() {
         <Link
           to="/admin/bookings?kind=sale&period=this_month"
           aria-label="View sales this month"
-          className="bg-surface p-5 rounded-xl border border-beige shadow-sm flex items-center justify-between gap-3 cursor-pointer hover:border-brown/40 hover:shadow-md hover:-translate-y-0.5 transition-all group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brown focus-visible:ring-offset-2"
+          style={{ '--stagger-idx': 4 }}
+          className="admin-list-item admin-card-lift bg-surface p-5 rounded-xl border border-beige shadow-sm flex items-center justify-between gap-3 cursor-pointer hover:border-brown/40 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brown focus-visible:ring-offset-2"
         >
           <div className="min-w-0">
             <span className="text-xs font-semibold text-ink-muted uppercase tracking-wider block">Sales this month</span>
             <div className="text-2xl font-extrabold text-ink mt-1">
-              {loading ? <span className="text-beige">...</span> : error ? <span className="text-ink-muted">—</span> : stats.salesThisMonth ?? 0}
+              {loading ? <SkeletonBlock className="h-7 w-14 my-0.5" /> : error ? <span className="text-ink-muted">—</span> : <CountUpNumber value={stats.salesThisMonth ?? 0} ready={kpiReady} />}
             </div>
             <span className="text-[11px] text-brown-mid mt-0.5 block font-semibold">
-              {loading ? '...' : error ? '—' : `${formatRupees(stats.salesAmountThisMonth)} billed`}
+              {loading ? <SkeletonBlock className="h-3.5 w-20 mt-1" /> : error ? '—' : <><CountUpNumber value={stats.salesAmountThisMonth ?? 0} ready={kpiReady} format={formatRupees} /> billed</>}
             </span>
           </div>
           <div className="p-3 rounded-xl bg-beige/40 text-brown border border-beige flex-shrink-0 transition-colors group-hover:bg-brown group-hover:text-white">
@@ -259,12 +267,13 @@ export default function DashboardPage() {
         <Link
           to="/admin/bookings?kind=rentals&deposit=held"
           aria-label="View rentals with deposits held"
-          className="bg-surface p-5 rounded-xl border border-beige shadow-sm flex items-center justify-between gap-3 cursor-pointer hover:border-tan hover:shadow-md hover:-translate-y-0.5 transition-all group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brown focus-visible:ring-offset-2"
+          style={{ '--stagger-idx': 5 }}
+          className="admin-list-item admin-card-lift bg-surface p-5 rounded-xl border border-beige shadow-sm flex items-center justify-between gap-3 cursor-pointer hover:border-tan group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brown focus-visible:ring-offset-2"
         >
           <div className="min-w-0">
             <span className="text-xs font-semibold text-ink-muted uppercase tracking-wider block">Deposits held</span>
             <div className="text-2xl font-extrabold text-ink mt-1">
-              {loading ? <span className="text-beige">...</span> : error ? <span className="text-ink-muted">—</span> : formatRupees(stats.depositsHeld)}
+              {loading ? <SkeletonBlock className="h-7 w-20 my-0.5" /> : error ? <span className="text-ink-muted">—</span> : <CountUpNumber value={stats.depositsHeld ?? 0} ready={kpiReady} format={formatRupees} />}
             </div>
             <span className="text-[11px] text-ink-muted mt-0.5 block font-medium">
               Refundable security held
@@ -279,14 +288,15 @@ export default function DashboardPage() {
         <Link
           to="/admin/website/enquiries?status=new"
           aria-label="View new enquiries"
-          className="bg-surface p-5 rounded-xl border border-beige shadow-sm flex items-center justify-between gap-3 cursor-pointer hover:border-brown/40 hover:shadow-md hover:-translate-y-0.5 transition-all group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brown focus-visible:ring-offset-2"
+          style={{ '--stagger-idx': 6 }}
+          className="admin-list-item admin-card-lift bg-surface p-5 rounded-xl border border-beige shadow-sm flex items-center justify-between gap-3 cursor-pointer hover:border-brown/40 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brown focus-visible:ring-offset-2"
         >
           <div className="min-w-0">
             <span className="text-xs font-semibold text-ink-muted uppercase tracking-wider block">
               New enquiries
             </span>
             <div className={`text-2xl font-extrabold mt-1 ${!error && stats.newEnquiries > 0 ? 'text-brown' : 'text-ink'}`}>
-              {loading ? <span className="text-beige">...</span> : error ? <span className="text-ink-muted">—</span> : stats.newEnquiries ?? 0}
+              {loading ? <SkeletonBlock className="h-7 w-14 my-0.5" /> : error ? <span className="text-ink-muted">—</span> : <CountUpNumber value={stats.newEnquiries ?? 0} ready={kpiReady} />}
             </div>
             <span className={`text-[11px] mt-0.5 block font-medium ${!error && stats.newEnquiries > 0 ? 'text-brown' : 'text-ink-muted'}`}>
               {error ? 'Unable to load count' : stats.newEnquiries > 0 ? 'Open inbox to reply to leads' : 'Inbox caught up'}
@@ -301,14 +311,15 @@ export default function DashboardPage() {
         <Link
           to="/admin/website/reviews?status=pending"
           aria-label="View pending reviews"
-          className="bg-surface p-5 rounded-xl border border-beige shadow-sm flex items-center justify-between gap-3 cursor-pointer hover:border-brown/40 hover:shadow-md hover:-translate-y-0.5 transition-all group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brown focus-visible:ring-offset-2"
+          style={{ '--stagger-idx': 7 }}
+          className="admin-list-item admin-card-lift bg-surface p-5 rounded-xl border border-beige shadow-sm flex items-center justify-between gap-3 cursor-pointer hover:border-brown/40 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brown focus-visible:ring-offset-2"
         >
           <div className="min-w-0">
             <span className="text-xs font-semibold text-ink-muted uppercase tracking-wider block">
               Pending reviews
             </span>
             <div className={`text-2xl font-extrabold mt-1 ${!error && stats.pendingReviews > 0 ? 'text-brown' : 'text-ink'}`}>
-              {loading ? <span className="text-beige">...</span> : error ? <span className="text-ink-muted">—</span> : stats.pendingReviews ?? 0}
+              {loading ? <SkeletonBlock className="h-7 w-14 my-0.5" /> : error ? <span className="text-ink-muted">—</span> : <CountUpNumber value={stats.pendingReviews ?? 0} ready={kpiReady} />}
             </div>
             <span className={`text-[11px] mt-0.5 block font-medium ${!error && stats.pendingReviews > 0 ? 'text-brown' : 'text-ink-muted'}`}>
               {error ? 'Unable to load count' : stats.pendingReviews > 0 ? 'Approve or reject submissions' : 'All reviews moderated'}
@@ -348,7 +359,9 @@ export default function DashboardPage() {
         </div>
 
         {loading ? (
-          <div className="p-6 text-sm text-ink-muted">Loading overdue rentals...</div>
+          <div className="p-4">
+            <TableRowsSkeleton rows={3} />
+          </div>
         ) : error ? (
           <div className="p-6 text-sm text-brown font-medium">Unable to load overdue rentals right now.</div>
         ) : overdueBookings.length === 0 ? (

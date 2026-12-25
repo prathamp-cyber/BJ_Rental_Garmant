@@ -1,5 +1,6 @@
 import React from 'react'
 import { CheckCircle2, AlertCircle, AlertTriangle, Info, X } from 'lucide-react'
+import AnimatedTick from './AnimatedTick'
 
 const TOAST_STYLES = {
   success: {
@@ -72,7 +73,11 @@ export default function ToastViewport({ toasts, onDismiss }) {
               <div
                 className={`w-8 h-8 rounded-lg border flex items-center justify-center flex-shrink-0 mt-0.5 ${style.iconWrap}`}
               >
-                <Icon className="w-4 h-4" />
+                {item.type === 'success' ? (
+                  <AnimatedTick size={18} />
+                ) : (
+                  <Icon className="w-4 h-4" />
+                )}
               </div>
               <div className="flex-1 min-w-0 py-0.5">
                 {item.title && (

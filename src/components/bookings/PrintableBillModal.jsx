@@ -6,6 +6,7 @@ import { formatErrorMessage } from '../../lib/httpClient'
 import { useToast } from '../../lib/ToastContext'
 import { buildBookingWhatsAppUrl, formatBillDate, formatBillInr } from '../../lib/billShare'
 import BrandLogo from '../ui/BrandLogo'
+import Modal from '../ui/Modal'
 import { TransactionKindBadge } from './BookingStatusBadge'
 
 export default function PrintableBillModal({ booking, siteSettings = null, onClose }) {
@@ -15,9 +16,18 @@ export default function PrintableBillModal({ booking, siteSettings = null, onClo
   const [pdfFallbackUrl, setPdfFallbackUrl] = useState(null)
   const pdfLockRef = useRef(false)
   const blobUrlRef = useRef(null)
+  const lastBookingRef = useRef(booking)
+  if (booking) {
+    lastBookingRef.current = booking
+  }
+  const activeBooking = booking || lastBookingRef.current
 
   useEffect(() => {
-    if (!booking?.id) return undefined
+    setPdfFallbackUrl(null)
+    if (!booking?.id) {
+      setInvoice(null)
+      return undefined
+    }
     let active = true
     const controller = new AbortController()
     api
@@ -33,37 +43,32 @@ export default function PrintableBillModal({ booking, siteSettings = null, onClo
   }, [booking?.id])
 
   useEffect(() => {
-    const onKeyDown = (e) => {
-      if (e.key === 'Escape') onClose()
-    }
-    document.addEventListener('keydown', onKeyDown)
     return () => {
-      document.removeEventListener('keydown', onKeyDown)
       if (blobUrlRef.current) {
         URL.revokeObjectURL(blobUrlRef.current)
       }
     }
-  }, [onClose])
+  }, [])
 
-  if (!booking) return null
+  if (!activeBooking && !booking) return null
 
-  const items = Array.isArray(booking.items) ? booking.items : []
-  const financials = booking.financials || {}
-  const isMixed = booking.kind === 'mixed'
-  const isRental = booking.kind === 'rent' || isMixed
+  const items = Array.isArray(activeBooking.items) ? activeBooking.items : []
+  const financials = activeBooking.financials || {}
+  const isMixed = activeBooking.kind === 'mixed'
+  const isRental = activeBooking.kind === 'rent' || isMixed
   const subtotal = items.reduce((s, it) => s + Number(it.rent_price || 0), 0)
-  const discount = Number(booking.discount || 0)
-  const lateFee = Number(booking.late_fee_charged ?? financials.late_fee ?? 0)
+  const discount = Number(activeBooking.discount || 0)
+  const lateFee = Number(activeBooking.late_fee_charged ?? financials.late_fee ?? 0)
   const damageTotal = Number(financials.damage_total ?? 0)
   const chargesTotal = Number(
     financials.charges_total ?? Math.max(0, subtotal - discount + lateFee + damageTotal)
   )
   const paidCharges = Number(financials.paid_in_charges ?? 0)
   const balanceDue = Number(financials.balance_due ?? Math.max(0, chargesTotal - paidCharges))
-  const depositExpected = Number(booking.deposit_amount ?? financials.deposit_expected ?? 0)
+  const depositExpected = Number(activeBooking.deposit_amount ?? financials.deposit_expected ?? 0)
   const depositHeld = Number(financials.deposit_held ?? 0)
 
-  const waShareUrl = buildBookingWhatsAppUrl(booking, siteSettings)
+  const waShareUrl = buildBookingWhatsAppUrl(activeBooking, siteSettings)
   const shopName = siteSettings?.shop_name || SHOP_CONFIG.name
   const shopTagline = siteSettings?.tagline || SHOP_CONFIG.tagline
   const shopPhone = formatPhoneDisplay(siteSettings?.phone || SHOP_CONFIG.phone)
@@ -82,11 +87,11 @@ export default function PrintableBillModal({ booking, siteSettings = null, onClo
     try {
       let inv = invoice
       if (!inv?.invoice_number) {
-        inv = await api.createInvoice({ booking_id: booking.id })
+        inv = await api.createInvoice({ booking_id: activeBooking.id })
         setInvoice(inv)
       }
       const { generateInvoicePdf } = await import('../../lib/generateInvoicePdf')
-      const res = await generateInvoicePdf(booking, inv, siteSettings)
+      const res = await generateInvoicePdf(activeBooking, inv, siteSettings)
       if (res?.blocked && res.blobUrl) {
         blobUrlRef.current = res.blobUrl
         setPdfFallbackUrl({
@@ -106,13 +111,15 @@ export default function PrintableBillModal({ booking, siteSettings = null, onClo
   }
 
   return (
-    <div
-      className="fixed inset-0 z-[95] bg-ink/60 backdrop-blur-xs overflow-y-auto p-3 sm:p-6 flex items-start sm:items-center justify-center"
-      role="dialog"
-      aria-modal="true"
-      aria-label={`Bill ${booking.booking_no}`}
+    <Modal
+      open={Boolean(booking)}
+      onClose={onClose}
+      ariaLabel={`Bill ${activeBooking.booking_no}`}
+      maxWidthClass="max-w-2xl"
+      panelClassName="bg-cream border-tan/50"
+      backdropClassName="p-0 sm:p-6"
+      zIndexClass="z-[95]"
     >
-      <div className="bg-cream border border-tan/50 rounded-2xl shadow-2xl w-full max-w-2xl overflow-hidden my-auto">
         {/* Top Action Bar */}
         <div className="no-print px-4 py-3 bg-surface border-b border-tan/40 flex flex-wrap items-center justify-between gap-2">
           <div className="flex flex-wrap items-center gap-2">
@@ -192,17 +199,17 @@ export default function PrintableBillModal({ booking, siteSettings = null, onClo
               </div>
             </div>
             <div className="sm:text-right space-y-1 flex-shrink-0">
-              <TransactionKindBadge kind={booking.kind} />
-              <div className="text-sm font-bold text-ink">Bill #{booking.booking_no}</div>
+              <TransactionKindBadge kind={activeBooking.kind} />
+              <div className="text-sm font-bold text-ink">Bill #{activeBooking.booking_no}</div>
               {invoice?.invoice_number && (
                 <div className="text-xs font-semibold text-brown">
                   Invoice #{invoice.invoice_number}
                 </div>
               )}
               <div className="text-xs text-ink-muted">
-                Date: {formatBillDate(booking.rent_date || booking.created_at)}
+                Date: {formatBillDate(activeBooking.rent_date || activeBooking.created_at)}
               </div>
-              {booking.status === 'cancelled' && (
+              {activeBooking.status === 'cancelled' && (
                 <div className="inline-block px-2 py-0.5 rounded bg-cream border border-tan/40 text-[10px] font-bold uppercase text-ink">
                   Cancelled
                 </div>
@@ -215,10 +222,10 @@ export default function PrintableBillModal({ booking, siteSettings = null, onClo
               <span className="text-[11px] font-bold uppercase tracking-wider text-ink-muted block">
                 Billed To
               </span>
-              <p className="font-bold text-ink text-base mt-0.5">{booking.customer_name}</p>
-              <p className="text-xs text-ink-muted">{booking.customer_phone}</p>
-              {booking.customer_address && (
-                <p className="text-xs text-ink-muted mt-0.5">{booking.customer_address}</p>
+              <p className="font-bold text-ink text-base mt-0.5">{activeBooking.customer_name}</p>
+              <p className="text-xs text-ink-muted">{activeBooking.customer_phone}</p>
+              {activeBooking.customer_address && (
+                <p className="text-xs text-ink-muted mt-0.5">{activeBooking.customer_address}</p>
               )}
             </div>
             {isRental && (
@@ -227,10 +234,10 @@ export default function PrintableBillModal({ booking, siteSettings = null, onClo
                   Rental Dates
                 </span>
                 <p className="text-xs sm:text-sm font-semibold text-ink mt-0.5">
-                  Pickup: {formatBillDate(booking.rent_date)}
+                  Pickup: {formatBillDate(activeBooking.rent_date)}
                 </p>
                 <p className="text-xs sm:text-sm font-semibold text-brown">
-                  Return Due: {formatBillDate(booking.due_date)}
+                  Return Due: {formatBillDate(activeBooking.due_date)}
                 </p>
               </div>
             )}
@@ -326,7 +333,6 @@ export default function PrintableBillModal({ booking, siteSettings = null, onClo
             </div>
           </div>
         </article>
-      </div>
-    </div>
+    </Modal>
   )
 }

@@ -66,7 +66,7 @@ export default function PieceCard({
   return (
     <Link
       to={`/admin/inventory/${id}`}
-      className={`group bg-surface rounded-xl border shadow-sm hover:shadow-md transition-all duration-200 flex flex-col overflow-hidden ${
+      className={`admin-card-lift h-full group bg-surface rounded-xl border shadow-sm flex flex-col overflow-hidden ${
         selected ? 'border-brown ring-2 ring-brown/25' : 'border-beige hover:border-tan'
       }`}
     >

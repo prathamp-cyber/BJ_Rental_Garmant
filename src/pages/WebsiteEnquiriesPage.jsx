@@ -19,6 +19,8 @@ import { useFocusAndSyncRefresh } from '../lib/sync'
 import { useToast } from '../lib/ToastContext'
 import Pagination from '../components/ui/Pagination'
 import ListFilterHeader from '../components/ui/ListFilterHeader'
+import Modal from '../components/ui/Modal'
+import { TableRowsSkeleton } from '../components/ui/Skeleton'
 
 const TABS = [
   { value: 'new', label: 'New' },
@@ -70,6 +72,11 @@ export default function WebsiteEnquiriesPage() {
   const [debouncedSearch, setDebouncedSearch] = useState(() => searchParams.get('search') || '')
   const [tabCounts, setTabCounts] = useState({ new: 0, contacted: 0, closed: 0, ALL: 0 })
   const [selectedEnquiry, setSelectedEnquiry] = useState(null)
+  const lastSelectedEnquiryRef = useRef(null)
+  if (selectedEnquiry) {
+    lastSelectedEnquiryRef.current = selectedEnquiry
+  }
+  const displayEnquiry = selectedEnquiry || lastSelectedEnquiryRef.current
 
   const updateUrlParams = useCallback(
     (updates) => {
@@ -416,10 +423,7 @@ export default function WebsiteEnquiriesPage() {
 
       {/* List / Table */}
       {loading ? (
-        <div className="py-16 text-center">
-          <RefreshCw className="w-8 h-8 animate-spin text-brown mx-auto mb-3" />
-          <p className="text-sm text-ink-muted">Loading enquiries...</p>
-        </div>
+        <TableRowsSkeleton rows={5} />
       ) : error ? (
         <div className="bg-beige/40 border border-brown/40 text-ink p-4 rounded-xl flex items-center gap-3 text-sm font-medium">
           <AlertCircle className="w-5 h-5 text-brown flex-shrink-0" />
@@ -450,14 +454,15 @@ export default function WebsiteEnquiriesPage() {
         <>
           {/* Mobile Stacked Cards (< md) */}
           <div className="space-y-4 md:hidden">
-            {enquiries.map((enq) => (
+            {enquiries.map((enq, idx) => (
               <div
                 key={enq.id}
                 onClick={(e) => {
                   if (e.target.closest('button, a, select, textarea, input')) return
                   setSelectedEnquiry(enq)
                 }}
-                className="bg-surface rounded-xl border border-beige p-4 shadow-sm space-y-3 cursor-pointer hover:border-brown/40 transition-colors"
+                style={{ '--stagger-idx': idx }}
+                className="admin-list-item admin-card-lift bg-surface rounded-xl border border-beige p-4 shadow-sm space-y-3 cursor-pointer hover:border-brown/40"
               >
                 <div className="flex items-start justify-between gap-2">
                   <div>
@@ -624,25 +629,23 @@ export default function WebsiteEnquiriesPage() {
         </>
       )}
 
-      {selectedEnquiry && (
-        <div
-          className="fixed inset-0 z-[105] flex items-center justify-center p-4 bg-ink/60 backdrop-blur-sm overflow-y-auto"
-          role="dialog"
-          aria-modal="true"
-          onClick={() => setSelectedEnquiry(null)}
-        >
-          <div
-            className="w-full max-w-lg bg-surface rounded-2xl border border-beige shadow-2xl p-6 space-y-4 my-auto"
-            onClick={(e) => e.stopPropagation()}
-          >
+      <Modal
+        open={Boolean(selectedEnquiry)}
+        onClose={() => setSelectedEnquiry(null)}
+        ariaLabel={displayEnquiry ? `Enquiry from ${displayEnquiry.name}` : 'Enquiry details'}
+        maxWidthClass="max-w-lg"
+        panelClassName="bg-surface border-beige p-5 sm:p-6 space-y-4"
+      >
+        {displayEnquiry && (
+          <>
             <div className="flex items-start justify-between gap-3 border-b border-beige pb-3">
               <div>
                 <div className="flex items-center gap-2">
-                  <h2 className="font-display text-xl font-bold text-ink">{selectedEnquiry.name}</h2>
-                  <IntentBadge intent={selectedEnquiry.intent} />
+                  <h2 className="font-display text-xl font-bold text-ink">{displayEnquiry.name}</h2>
+                  <IntentBadge intent={displayEnquiry.intent} />
                 </div>
                 <p className="text-xs text-ink-muted mt-0.5">
-                  Received {formatIstTimestamp(selectedEnquiry.created_at)}
+                  Received {formatIstTimestamp(displayEnquiry.created_at)}
                 </p>
               </div>
               <button
@@ -654,19 +657,19 @@ export default function WebsiteEnquiriesPage() {
                 <X className="w-4 h-4" />
               </button>
             </div>
-            {renderPhoneActions(selectedEnquiry.phone)}
-            <div>{renderLinkedPiece(selectedEnquiry.piece)}</div>
+            {renderPhoneActions(displayEnquiry.phone)}
+            <div>{renderLinkedPiece(displayEnquiry.piece)}</div>
             <div className="bg-cream/70 border border-beige rounded-xl p-3.5 text-sm text-ink leading-relaxed">
-              {selectedEnquiry.message || 'Callback requested (no message).'}
+              {displayEnquiry.message || 'Callback requested (no message).'}
             </div>
-            {selectedEnquiry.admin_note && (
+            {displayEnquiry.admin_note && (
               <div className="text-xs text-ink-muted">
-                <span className="font-bold text-ink">Staff note:</span> {selectedEnquiry.admin_note}
+                <span className="font-bold text-ink">Staff note:</span> {displayEnquiry.admin_note}
               </div>
             )}
-          </div>
-        </div>
-      )}
+          </>
+        )}
+      </Modal>
     </div>
   )
 }

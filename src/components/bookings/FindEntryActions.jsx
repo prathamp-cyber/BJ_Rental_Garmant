@@ -83,7 +83,7 @@ export function PaymentActionDrawer({ booking, onUpdated, onClose }) {
         idempotency_key: idemKeyRef.current,
       })
       toast.success(`Recorded ${formatBillInr(parsedAmount)} via ${method.toUpperCase()}.`)
-      await onUpdated(booking.id)
+      await onUpdated(booking.id, 'payment')
       onClose()
     } catch (err) {
       const msg = formatErrorMessage(err, 'Failed to record payment.')
@@ -98,7 +98,7 @@ export function PaymentActionDrawer({ booking, onUpdated, onClose }) {
   return (
     <form
       onSubmit={handleSubmit}
-      className="mt-3 pt-3 border-t border-beige bg-cream/70 rounded-xl p-3.5 sm:p-4 space-y-3"
+      className="admin-list-item mt-3 pt-3 border-t border-beige bg-cream/70 rounded-xl p-3.5 sm:p-4 space-y-3"
     >
       <div className="flex items-center justify-between gap-2">
         <div className="flex items-center gap-1.5 text-sm font-bold text-ink">
@@ -345,7 +345,7 @@ export function ReturnActionDrawer({ booking, shopSettings, onUpdated, onClose }
           ? `${selectedItems.length} of ${openItems.length} items marked returned.`
           : 'Return recorded successfully.'
       toast.success(partialNote)
-      await onUpdated(booking.id)
+      await onUpdated(booking.id, 'return')
       onClose()
     } catch (err) {
       const msg = formatErrorMessage(err, 'Failed to record rental return.')
@@ -360,7 +360,7 @@ export function ReturnActionDrawer({ booking, shopSettings, onUpdated, onClose }
   return (
     <form
       onSubmit={handleSubmit}
-      className="mt-3 pt-3 border-t border-tan/40 bg-cream/70 rounded-xl p-3.5 sm:p-4 space-y-3.5"
+      className="admin-list-item mt-3 pt-3 border-t border-tan/40 bg-cream/70 rounded-xl p-3.5 sm:p-4 space-y-3.5"
     >
       <div className="flex items-center justify-between gap-2">
         <div className="flex items-center gap-1.5 text-sm font-bold text-ink">
@@ -751,7 +751,7 @@ export function EditBookingDrawer({ booking, onUpdated, onClose }) {
       }
       await api.updateBooking(booking.id, payload)
       toast.success(`Bill ${booking.booking_no} updated.`)
-      await onUpdated(booking.id)
+      await onUpdated(booking.id, 'edit')
       onClose()
     } catch (err) {
       const msg = formatErrorMessage(err, 'Failed to update bill.')
@@ -766,7 +766,7 @@ export function EditBookingDrawer({ booking, onUpdated, onClose }) {
   return (
     <form
       onSubmit={handleSubmit}
-      className="mt-3 pt-3 border-t border-beige bg-cream/70 rounded-xl p-3.5 sm:p-4 space-y-3.5"
+      className="admin-list-item mt-3 pt-3 border-t border-beige bg-cream/70 rounded-xl p-3.5 sm:p-4 space-y-3.5"
     >
       <div className="flex items-center justify-between gap-2">
         <div className="flex items-center gap-1.5 text-sm font-bold text-ink">
@@ -1034,7 +1034,7 @@ export function CancelActionDrawer({ booking, onUpdated, onClose }) {
     try {
       await api.cancelBooking(booking.id, reason.trim() || null)
       toast.success(`Bill ${booking.booking_no} cancelled and garment availability restored.`)
-      await onUpdated(booking.id)
+      await onUpdated(booking.id, 'cancel')
       onClose()
     } catch (err) {
       const msg = formatErrorMessage(err, 'Failed to cancel bill.')
@@ -1049,7 +1049,7 @@ export function CancelActionDrawer({ booking, onUpdated, onClose }) {
   return (
     <form
       onSubmit={handleConfirm}
-      className="mt-3 pt-3 border-t border-brown/30 bg-beige/40 rounded-xl p-3.5 sm:p-4 space-y-3"
+      className="admin-list-item mt-3 pt-3 border-t border-brown/30 bg-beige/40 rounded-xl p-3.5 sm:p-4 space-y-3"
     >
       <div className="flex items-start justify-between gap-2">
         <div className="flex items-center gap-2 text-sm font-bold text-ink">

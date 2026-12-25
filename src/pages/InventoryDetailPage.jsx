@@ -21,6 +21,7 @@ import BookingStatusBadge from '../components/bookings/BookingStatusBadge'
 import GarmentPlaceholder from '../components/inventory/GarmentPlaceholder'
 import PieceForm from '../components/inventory/PieceForm'
 import DeletePieceModal from '../components/inventory/DeletePieceModal'
+import { DetailPageSkeleton } from '../components/ui/Skeleton'
 
 export default function InventoryDetailPage() {
   const { id } = useParams()
@@ -200,12 +201,7 @@ export default function InventoryDetailPage() {
   }
 
   if (loading) {
-    return (
-      <div className="py-16 text-center">
-        <RefreshCw className="w-8 h-8 animate-spin text-brown mx-auto mb-3" />
-        <p className="text-sm font-medium text-ink-muted">Loading garment piece details...</p>
-      </div>
-    )
+    return <DetailPageSkeleton />
   }
 
   if (error && !piece) {

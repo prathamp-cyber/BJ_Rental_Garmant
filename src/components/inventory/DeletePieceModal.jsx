@@ -1,6 +1,7 @@
-import React, { useEffect } from 'react'
+import React, { useRef } from 'react'
 import { AlertTriangle, Loader2, Trash2, X } from 'lucide-react'
 import { photoUrl } from '../../lib/api'
+import Modal from '../ui/Modal'
 import GarmentPlaceholder from './GarmentPlaceholder'
 
 export default function DeletePieceModal({
@@ -9,147 +10,147 @@ export default function DeletePieceModal({
   onCancel,
   onConfirm,
 }) {
-  useEffect(() => {
-    if (!piece) return
-    const handleKeyDown = (e) => {
-      if (e.key === 'Escape' && !isDeleting) {
-        onCancel?.()
-      }
-    }
-    document.addEventListener('keydown', handleKeyDown)
-    return () => document.removeEventListener('keydown', handleKeyDown)
-  }, [piece, isDeleting, onCancel])
+  const cancelBtnRef = useRef(null)
+  const lastPieceRef = useRef(piece)
+  if (piece) {
+    lastPieceRef.current = piece
+  }
+  const displayPiece = piece || lastPieceRef.current
 
-  if (!piece) return null
+  if (!displayPiece && !piece) return null
 
-  const activeBookings = Number(piece.active_booking_count ?? 0)
-  const activeRefs = Array.isArray(piece.active_booking_refs) ? piece.active_booking_refs : []
-  const totalTransactions = Number(piece.transaction_count ?? 0)
+  const activeBookings = Number(displayPiece?.active_booking_count ?? 0)
+  const activeRefs = Array.isArray(displayPiece?.active_booking_refs)
+    ? displayPiece.active_booking_refs
+    : []
+  const totalTransactions = Number(displayPiece?.transaction_count ?? 0)
   const requiresForce = activeBookings > 0
 
   return (
-    <div
-      className="fixed inset-0 z-[105] flex items-center justify-center p-4 bg-ink/60 backdrop-blur-sm overflow-y-auto"
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="delete-piece-title"
-      data-testid="delete-piece-modal"
+    <Modal
+      open={Boolean(piece)}
+      onClose={() => !isDeleting && onCancel?.()}
+      preventClose={isDeleting}
+      ariaLabelledBy="delete-piece-title"
+      initialFocusRef={cancelBtnRef}
+      maxWidthClass="max-w-md"
+      zIndexClass="z-[105]"
+      testId="delete-piece-modal"
     >
-      <div className="w-full max-w-md bg-surface rounded-2xl border border-beige shadow-2xl overflow-hidden my-auto">
-        <div className="px-5 py-4 border-b border-beige flex items-start justify-between gap-3 bg-beige/40">
-          <div className="flex items-start gap-3">
-            <div className="w-10 h-10 rounded-full bg-surface text-brown border border-brown/35 flex items-center justify-center flex-shrink-0">
-              <AlertTriangle className="w-5 h-5" />
-            </div>
-            <div>
-              <h2 id="delete-piece-title" className="font-display text-lg font-bold text-ink leading-snug">
-                Are you sure you want to delete this product?
-              </h2>
-              <p className="text-xs text-ink-muted mt-0.5">
-                Review the garment details below before continuing.
-              </p>
-            </div>
+      <div className="px-5 py-4 border-b border-beige flex items-start justify-between gap-3 bg-beige/40">
+        <div className="flex items-start gap-3">
+          <div className="w-10 h-10 rounded-full bg-surface text-brown border border-brown/35 flex items-center justify-center flex-shrink-0">
+            <AlertTriangle className="w-5 h-5" />
           </div>
+          <div>
+            <h2 id="delete-piece-title" className="font-display text-lg font-bold text-ink leading-snug">
+              Are you sure you want to delete this product?
+            </h2>
+            <p className="text-xs text-ink-muted mt-0.5">
+              Review the garment details below before continuing.
+            </p>
+          </div>
+        </div>
+        <button
+          type="button"
+          onClick={onCancel}
+          disabled={isDeleting}
+          aria-label="Close confirmation dialog"
+          className="min-w-[36px] min-h-[36px] flex items-center justify-center rounded-lg text-ink-muted hover:text-ink hover:bg-black/5 cursor-pointer disabled:opacity-50"
+        >
+          <X className="w-4 h-4" />
+        </button>
+      </div>
+
+      <div className="p-5 space-y-4">
+        {/* Product Preview Card */}
+        <div className="flex items-center gap-3.5 p-3 rounded-xl border border-beige bg-cream/70">
+          <div className="w-16 h-16 rounded-lg overflow-hidden bg-brown border border-beige flex items-center justify-center flex-shrink-0">
+            {displayPiece.photo_url ? (
+              <img
+                src={photoUrl(displayPiece.photo_url, 240)}
+                alt={displayPiece.name}
+                className="w-full h-full object-cover"
+              />
+            ) : (
+              <GarmentPlaceholder category={displayPiece.category} compact />
+            )}
+          </div>
+          <div className="min-w-0 flex-1 space-y-0.5">
+            <p className="font-bold text-ink text-sm truncate">{displayPiece.name}</p>
+            <p className="text-xs text-ink-muted font-mono">
+              SKU: <span className="font-semibold text-ink">{displayPiece.sku || '—'}</span>
+            </p>
+            <p className="text-[11px] text-ink-muted font-mono truncate">
+              ID: {displayPiece.id}
+            </p>
+          </div>
+        </div>
+
+        {/* Inventory & Transaction Impact Warning */}
+        <div className="rounded-xl border border-beige bg-cream p-3.5 text-xs text-ink space-y-1.5 leading-relaxed">
+          {requiresForce ? (
+            <p className="text-ink font-semibold">
+              {displayPiece.name} is currently on rent / has pending bookings
+              {activeRefs.length > 0 ? ` (${activeRefs.slice(0, 3).join(', ')})` : ''}. If you
+              delete it, it will be removed from inventory and from the website. Existing booking
+              and sales records will remain intact. Do you still want to delete it?
+            </p>
+          ) : totalTransactions > 0 ? (
+            <>
+              <p className="font-semibold">
+                This action may affect inventory availability and public storefront listings.
+              </p>
+              <p>
+                This product has {totalTransactions} historical transaction(s). Deleting it will
+                archive it—removing it from the storefront and new orders while preserving all
+                historical invoices, payments, and bookings.
+              </p>
+            </>
+          ) : (
+            <>
+              <p className="font-semibold">
+                This action may affect inventory availability and public storefront listings.
+              </p>
+              <p>
+                This product has no transaction history and will be permanently removed from
+                inventory.
+              </p>
+            </>
+          )}
+        </div>
+
+        <div className="flex flex-col-reverse sm:flex-row sm:justify-end gap-2.5 pt-2">
           <button
+            ref={cancelBtnRef}
             type="button"
             onClick={onCancel}
             disabled={isDeleting}
-            aria-label="Close confirmation dialog"
-            className="min-w-[36px] min-h-[36px] flex items-center justify-center rounded-lg text-ink-muted hover:text-ink hover:bg-black/5 cursor-pointer disabled:opacity-50"
+            className="px-4 py-2.5 min-h-[44px] rounded-xl border border-beige text-sm font-semibold text-ink hover:bg-beige/40 transition-colors cursor-pointer disabled:opacity-50"
           >
-            <X className="w-4 h-4" />
+            Cancel
           </button>
-        </div>
-
-        <div className="p-5 space-y-4">
-          {/* Product Preview Card */}
-          <div className="flex items-center gap-3.5 p-3 rounded-xl border border-beige bg-cream/70">
-            <div className="w-16 h-16 rounded-lg overflow-hidden bg-brown border border-beige flex items-center justify-center flex-shrink-0">
-              {piece.photo_url ? (
-                <img
-                  src={photoUrl(piece.photo_url, 240)}
-                  alt={piece.name}
-                  className="w-full h-full object-cover"
-                />
-              ) : (
-                <GarmentPlaceholder category={piece.category} compact />
-              )}
-            </div>
-            <div className="min-w-0 flex-1 space-y-0.5">
-              <p className="font-bold text-ink text-sm truncate">{piece.name}</p>
-              <p className="text-xs text-ink-muted font-mono">
-                SKU: <span className="font-semibold text-ink">{piece.sku || '—'}</span>
-              </p>
-              <p className="text-[11px] text-ink-muted font-mono truncate">
-                ID: {piece.id}
-              </p>
-            </div>
-          </div>
-
-          {/* Inventory & Transaction Impact Warning */}
-          <div className="rounded-xl border border-beige bg-cream p-3.5 text-xs text-ink space-y-1.5 leading-relaxed">
-            {requiresForce ? (
-              <p className="text-ink font-semibold">
-                {piece.name} is currently on rent / has pending bookings
-                {activeRefs.length > 0 ? ` (${activeRefs.slice(0, 3).join(', ')})` : ''}. If you
-                delete it, it will be removed from inventory and from the website. Existing booking
-                and sales records will remain intact. Do you still want to delete it?
-              </p>
-            ) : totalTransactions > 0 ? (
+          <button
+            type="button"
+            onClick={() => onConfirm?.(displayPiece, { force: requiresForce })}
+            disabled={isDeleting}
+            data-testid="confirm-delete-piece-btn"
+            className="inline-flex items-center justify-center gap-2 px-5 py-2.5 min-h-[44px] rounded-xl bg-brown hover:bg-brown-mid text-white text-sm font-semibold shadow-xs transition-colors cursor-pointer disabled:opacity-50"
+          >
+            {isDeleting ? (
               <>
-                <p className="font-semibold">
-                  This action may affect inventory availability and public storefront listings.
-                </p>
-                <p>
-                  This product has {totalTransactions} historical transaction(s). Deleting it will
-                  archive it—removing it from the storefront and new orders while preserving all
-                  historical invoices, payments, and bookings.
-                </p>
+                <Loader2 className="w-4 h-4 animate-spin" />
+                Deleting...
               </>
             ) : (
               <>
-                <p className="font-semibold">
-                  This action may affect inventory availability and public storefront listings.
-                </p>
-                <p>
-                  This product has no transaction history and will be permanently removed from
-                  inventory.
-                </p>
+                <Trash2 className="w-4 h-4" />
+                {requiresForce ? 'Yes, delete anyway' : 'Delete Product'}
               </>
             )}
-          </div>
-
-          <div className="flex flex-col-reverse sm:flex-row sm:justify-end gap-2.5 pt-2">
-            <button
-              type="button"
-              onClick={onCancel}
-              disabled={isDeleting}
-              className="px-4 py-2.5 min-h-[44px] rounded-xl border border-beige text-sm font-semibold text-ink hover:bg-beige/40 transition-colors cursor-pointer disabled:opacity-50"
-            >
-              Cancel
-            </button>
-            <button
-              type="button"
-              onClick={() => onConfirm?.(piece, { force: requiresForce })}
-              disabled={isDeleting}
-              data-testid="confirm-delete-piece-btn"
-              className="inline-flex items-center justify-center gap-2 px-5 py-2.5 min-h-[44px] rounded-xl bg-brown hover:bg-brown text-white text-sm font-semibold shadow-xs transition-colors cursor-pointer disabled:opacity-50"
-            >
-              {isDeleting ? (
-                <>
-                  <Loader2 className="w-4 h-4 animate-spin" />
-                  Deleting...
-                </>
-              ) : (
-                <>
-                  <Trash2 className="w-4 h-4" />
-                  {requiresForce ? 'Yes, delete anyway' : 'Delete Product'}
-                </>
-              )}
-            </button>
-          </div>
+          </button>
         </div>
       </div>
-    </div>
+    </Modal>
   )
 }

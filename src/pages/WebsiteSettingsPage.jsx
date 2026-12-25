@@ -6,6 +6,7 @@ import { SHOP_CONFIG } from '../config/shop'
 import { formatErrorMessage, isAbortError } from '../lib/httpClient'
 import { useFocusAndSyncRefresh } from '../lib/sync'
 import { useToast } from '../lib/ToastContext'
+import { FormPageSkeleton } from '../components/ui/Skeleton'
 
 const EMPTY_SETTINGS = {
   shop_name: '',
@@ -204,12 +205,7 @@ export default function WebsiteSettingsPage() {
   }
 
   if (loading) {
-    return (
-      <div className="py-16 text-center">
-        <RefreshCw className="w-8 h-8 animate-spin text-brown mx-auto mb-3" />
-        <p className="text-sm text-ink-muted">Loading website settings...</p>
-      </div>
-    )
+    return <FormPageSkeleton />
   }
 
   return (

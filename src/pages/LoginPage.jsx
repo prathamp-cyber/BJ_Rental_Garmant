@@ -76,8 +76,8 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="min-h-[100dvh] bg-cream flex flex-col items-center justify-center px-4 pt-[max(1.25rem,env(safe-area-inset-top))] pb-[max(1.25rem,env(safe-area-inset-bottom))] overflow-y-auto">
-      <div className="w-full max-w-[420px] my-auto space-y-5">
+    <div className="admin-shell min-h-[100dvh] bg-cream flex flex-col items-center justify-center px-4 pt-[max(1.25rem,env(safe-area-inset-top))] pb-[max(1.25rem,env(safe-area-inset-bottom))] overflow-y-auto">
+      <div className="admin-page-enter w-full max-w-[420px] my-auto space-y-5">
         {/* Brand Header */}
         <div className="text-center space-y-2.5">
           <div className="flex justify-center">

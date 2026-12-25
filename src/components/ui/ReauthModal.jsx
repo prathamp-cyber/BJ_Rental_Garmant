@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from 'react'
 import { ShieldAlert, Mail, Lock, Eye, EyeOff, AlertCircle, Loader2 } from 'lucide-react'
 import { formatErrorMessage } from '../../lib/httpClient'
 import { INVALID_CREDENTIALS_MESSAGE, validateLoginCredentials } from '../../lib/authValidation'
+import Modal from './Modal'
 
 export default function ReauthModal({
   open,
@@ -29,13 +30,8 @@ export default function ReauthModal({
       setFieldErrors({})
       setError(null)
       setShowPassword(false)
-      setTimeout(() => {
-        passwordInputRef.current?.focus()
-      }, 50)
     }
   }, [open, defaultEmail])
-
-  if (!open) return null
 
   const handleSubmit = async (e) => {
     e.preventDefault()
@@ -83,13 +79,15 @@ export default function ReauthModal({
   }
 
   return (
-    <div
-      className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-ink/60 backdrop-blur-sm overflow-y-auto"
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="reauth-modal-title"
+    <Modal
+      open={open}
+      onClose={() => !submitting && onSignOutRedirect?.()}
+      preventClose={submitting}
+      ariaLabelledBy="reauth-modal-title"
+      initialFocusRef={passwordInputRef}
+      maxWidthClass="max-w-md"
+      zIndexClass="z-[100]"
     >
-      <div className="w-full max-w-md bg-surface rounded-2xl border border-beige shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-200 my-auto">
         <div className="p-5 sm:p-6 border-b border-beige flex items-start gap-3 bg-beige/60">
           <div className="w-10 h-10 rounded-full bg-beige/60 text-ink flex items-center justify-center flex-shrink-0 border border-tan">
             <ShieldAlert className="w-5 h-5" />
@@ -236,7 +234,6 @@ export default function ReauthModal({
             </button>
           </div>
         </form>
-      </div>
-    </div>
+    </Modal>
   )
 }

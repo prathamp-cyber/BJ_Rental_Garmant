@@ -14,11 +14,15 @@ export default function ProtectedRoute() {
         role="status"
         aria-live="polite"
       >
-        <div className="flex flex-col items-center gap-3 text-center">
+        <div className="w-full max-w-md flex flex-col items-center gap-4 text-center admin-page-enter">
           <BrandLogo size="circle" variant="circle" />
           <div className="inline-flex items-center gap-2 text-sm font-medium text-ink-muted">
             <Loader2 className="w-4 h-4 animate-spin text-brown" />
             <span>Checking session...</span>
+          </div>
+          <div className="w-full space-y-2.5 pt-2" aria-hidden="true">
+            <div className="admin-skeleton h-10 w-3/4 mx-auto rounded-xl" />
+            <div className="admin-skeleton h-20 w-full rounded-xl" />
           </div>
         </div>
       </div>

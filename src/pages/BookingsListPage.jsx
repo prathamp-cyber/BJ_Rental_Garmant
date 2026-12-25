@@ -8,6 +8,7 @@ import BookingTable from '../components/bookings/BookingTable'
 import OnlineOrdersPanel from '../components/bookings/OnlineOrdersPanel'
 import Pagination from '../components/ui/Pagination'
 import ListFilterHeader from '../components/ui/ListFilterHeader'
+import { TableRowsSkeleton } from '../components/ui/Skeleton'
 
 function formatRupees(value) {
   return `₹${Number(value || 0).toLocaleString('en-IN', { maximumFractionDigits: 0 })}`
@@ -345,10 +346,7 @@ export default function BookingsListPage() {
 
       {/* Main Content Area */}
       {loading ? (
-        <div className="py-16 text-center">
-          <RefreshCw className="w-8 h-8 animate-spin text-brown mx-auto mb-3" />
-          <p className="text-sm font-medium text-ink-muted">Loading transactions...</p>
-        </div>
+        <TableRowsSkeleton rows={5} />
       ) : error ? (
         <div className="bg-beige/40 border border-brown/40 text-ink p-4 rounded-xl flex items-center gap-3">
           <AlertCircle className="w-5 h-5 text-brown flex-shrink-0" />

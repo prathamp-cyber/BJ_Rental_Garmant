@@ -21,6 +21,8 @@ import { useToast } from '../lib/ToastContext'
 import { CATALOGUE_CATEGORIES } from '../config/shop'
 import PieceCard from '../components/inventory/PieceCard'
 import DeletePieceModal from '../components/inventory/DeletePieceModal'
+import ConfirmModal from '../components/ui/ConfirmModal'
+import { GridCardsSkeleton } from '../components/ui/Skeleton'
 import Pagination from '../components/ui/Pagination'
 import ListFilterHeader from '../components/ui/ListFilterHeader'
 
@@ -68,6 +70,7 @@ export default function InventoryListPage() {
   const [selectedIds, setSelectedIds] = useState([])
   const [bulkLoading, setBulkLoading] = useState(false)
   const [pieceToDelete, setPieceToDelete] = useState(null)
+  const [publishConfirmCount, setPublishConfirmCount] = useState(0)
   const [deletingPiece, setDeletingPiece] = useState(false)
   const piecesControllerRef = useRef(null)
   const bulkLoadingRef = useRef(false)
@@ -200,23 +203,8 @@ export default function InventoryListPage() {
     }
   }
 
-  const handleBulkAction = async (action) => {
+  const executeBulkAction = async (action) => {
     if (selectedIds.length === 0 || bulkLoading || bulkLoadingRef.current) return
-
-    if (action === 'publish') {
-      const selectedWithoutPhoto = pieces.filter(
-        (p) =>
-          selectedIds.includes(p.id) &&
-          !(Number(p.photo_count ?? (p.photos?.length || (p.photo_url ? 1 : 0))) > 0)
-      )
-      if (
-        selectedWithoutPhoto.length > 0 &&
-        typeof window !== 'undefined' &&
-        !window.confirm('No photo yet. A placeholder will be shown on the website. Publish anyway?')
-      ) {
-        return
-      }
-    }
 
     bulkLoadingRef.current = true
     setBulkLoading(true)
@@ -266,6 +254,24 @@ export default function InventoryListPage() {
       bulkLoadingRef.current = false
       setBulkLoading(false)
     }
+  }
+
+  const handleBulkAction = async (action) => {
+    if (selectedIds.length === 0 || bulkLoading || bulkLoadingRef.current) return
+
+    if (action === 'publish') {
+      const selectedWithoutPhoto = pieces.filter(
+        (p) =>
+          selectedIds.includes(p.id) &&
+          !(Number(p.photo_count ?? (p.photos?.length || (p.photo_url ? 1 : 0))) > 0)
+      )
+      if (selectedWithoutPhoto.length > 0) {
+        setPublishConfirmCount(selectedWithoutPhoto.length)
+        return
+      }
+    }
+
+    await executeBulkAction(action)
   }
 
   const handleConfirmDelete = async (piece, { force = false } = {}) => {
@@ -532,10 +538,7 @@ export default function InventoryListPage() {
 
       {/* Content Area */}
       {loading ? (
-        <div className="py-16 text-center">
-          <RefreshCw className="w-8 h-8 animate-spin text-brown mx-auto mb-3" />
-          <p className="text-sm font-medium text-ink-muted">Loading inventory...</p>
-        </div>
+        <GridCardsSkeleton count={8} />
       ) : error ? (
         <div className="bg-beige/40 border border-brown/40 text-ink p-4 rounded-xl flex items-center gap-3">
           <AlertCircle className="w-5 h-5 text-brown flex-shrink-0" />
@@ -581,15 +584,20 @@ export default function InventoryListPage() {
       ) : (
         <>
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6">
-            {pieces.map((piece) => (
-              <PieceCard
+            {pieces.map((piece, idx) => (
+              <div
                 key={piece.id}
-                piece={piece}
-                selectable
-                selected={selectedIds.includes(piece.id)}
-                onToggleSelect={togglePieceSelect}
-                onRequestDelete={setPieceToDelete}
-              />
+                className="admin-list-item h-full flex flex-col"
+                style={{ '--stagger-idx': idx }}
+              >
+                <PieceCard
+                  piece={piece}
+                  selectable
+                  selected={selectedIds.includes(piece.id)}
+                  onToggleSelect={togglePieceSelect}
+                  onRequestDelete={setPieceToDelete}
+                />
+              </div>
             ))}
           </div>
 
@@ -609,6 +617,21 @@ export default function InventoryListPage() {
         isDeleting={deletingPiece}
         onCancel={() => !deletingPiece && setPieceToDelete(null)}
         onConfirm={handleConfirmDelete}
+      />
+
+      <ConfirmModal
+        open={publishConfirmCount > 0}
+        title="Publish without photo?"
+        message={`${publishConfirmCount} selected ${publishConfirmCount === 1 ? 'piece has' : 'pieces have'} no photo yet. A placeholder will be shown on the website until you upload one.`}
+        confirmLabel="Publish Anyway"
+        cancelLabel="Cancel"
+        isBusy={bulkLoading}
+        onCancel={() => !bulkLoading && setPublishConfirmCount(0)}
+        onConfirm={async () => {
+          setPublishConfirmCount(0)
+          await executeBulkAction('publish')
+        }}
+        testId="confirm-publish-no-photo-modal"
       />
     </div>
   )

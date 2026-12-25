@@ -1,10 +1,11 @@
 import React, { useEffect, useState, useCallback, useRef } from 'react'
-import { Check, X, ExternalLink, RefreshCw, Search, QrCode } from 'lucide-react'
+import { Check, X, ExternalLink, Loader2, RefreshCw, Search, QrCode } from 'lucide-react'
 import { api, photoUrl } from '../../lib/api'
 import { formatDateIST } from '../../lib/dates'
 import { formatErrorMessage, isAbortError } from '../../lib/httpClient'
 import { useFocusAndSyncRefresh } from '../../lib/sync'
 import { useToast } from '../../lib/ToastContext'
+import { TableRowsSkeleton } from '../ui/Skeleton'
 
 function formatRupees(value) {
   return `₹${Number(value || 0).toLocaleString('en-IN', { maximumFractionDigits: 0 })}`
@@ -156,9 +157,7 @@ export default function OnlineOrdersPanel({ onCountChange }) {
       )}
 
       {loading && orders.length === 0 ? (
-        <div className="bg-surface border border-beige rounded-xl p-8 text-center text-sm text-ink-muted">
-          Loading online QR orders...
-        </div>
+        <TableRowsSkeleton rows={4} />
       ) : orders.length === 0 ? (
         <div className="bg-surface border border-beige rounded-xl p-10 text-center space-y-2">
           <QrCode className="w-8 h-8 text-ink-muted mx-auto" />
@@ -235,9 +234,9 @@ export default function OnlineOrdersPanel({ onCountChange }) {
                               type="button"
                               disabled={isBusy}
                               onClick={() => handleStatusUpdate(order, 'verified')}
-                              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-brown hover:bg-brown text-white text-xs font-semibold disabled:opacity-50 cursor-pointer"
+                              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-brown hover:bg-brown-mid text-white text-xs font-semibold disabled:opacity-50 cursor-pointer"
                             >
-                              <Check className="w-3.5 h-3.5" />
+                              {isBusy ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Check className="w-3.5 h-3.5" />}
                               Verify
                             </button>
                           )}
@@ -248,7 +247,7 @@ export default function OnlineOrdersPanel({ onCountChange }) {
                               onClick={() => handleStatusUpdate(order, 'rejected')}
                               className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-brown/40 bg-beige/40 hover:bg-beige/60 text-ink text-xs font-semibold disabled:opacity-50 cursor-pointer"
                             >
-                              <X className="w-3.5 h-3.5" />
+                              {isBusy ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <X className="w-3.5 h-3.5" />}
                               Reject
                             </button>
                           )}

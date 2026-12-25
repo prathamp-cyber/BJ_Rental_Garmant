@@ -6,6 +6,7 @@ import { addDaysLocalIST, todayLocalIST } from '../lib/dates'
 import { formatErrorMessage, isAbortError } from '../lib/httpClient'
 import { useFocusAndSyncRefresh } from '../lib/sync'
 import { useToast } from '../lib/ToastContext'
+import { FormPageSkeleton } from '../components/ui/Skeleton'
 import { RefreshCw, AlertCircle } from 'lucide-react'
 
 export default function BookingsNewPage() {
@@ -128,7 +129,7 @@ export default function BookingsNewPage() {
       toast.success(
         formData.kind === 'rent' ? 'Rental booking created.' : 'Sale order recorded.'
       )
-      navigate(`/admin/bookings/${created.id}`)
+      navigate(`/admin/bookings/${created.id}`, { state: { justSaved: 'bill' } })
     } catch (err) {
       console.error('Failed to create transaction:', err)
       const msg = formatErrorMessage(
@@ -183,10 +184,7 @@ export default function BookingsNewPage() {
       )}
 
       {loading ? (
-        <div className="py-16 text-center">
-          <RefreshCw className="w-8 h-8 animate-spin text-brown mx-auto mb-3" />
-          <p className="text-sm font-medium text-ink-muted">Loading available inventory pieces...</p>
-        </div>
+        <FormPageSkeleton />
       ) : (
         <BookingForm
           kind={kind}

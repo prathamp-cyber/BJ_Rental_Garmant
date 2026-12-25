@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react'
+import React, { useState, useEffect, useRef } from 'react'
 import { NavLink, Outlet, useNavigate, useLocation } from 'react-router-dom'
 import {
   LayoutDashboard,
@@ -20,6 +20,7 @@ import {
 } from 'lucide-react'
 import { useAuth } from '../../lib/AuthContext'
 import { api } from '../../lib/api'
+import { useAnimatedPresence } from '../../lib/motion'
 import { useFocusAndSyncRefresh } from '../../lib/sync'
 import { useToast } from '../../lib/ToastContext'
 import { SHOP_CONFIG } from '../../config/shop'
@@ -53,6 +54,12 @@ export default function Layout() {
   const [newEnquiryCount, setNewEnquiryCount] = useState(0)
   const [pendingReviewCount, setPendingReviewCount] = useState(0)
   const [loggingOut, setLoggingOut] = useState(false)
+  const { shouldRender: drawerRendered, isVisible: drawerVisible } = useAnimatedPresence(
+    mobileMenuOpen,
+    200
+  )
+  const drawerPanelRef = useRef(null)
+  const mobileMenuBtnRef = useRef(null)
   const { logout } = useAuth()
   const navigate = useNavigate()
   const location = useLocation()
@@ -115,17 +122,45 @@ export default function Layout() {
   }, [location.pathname, location.search])
 
   useEffect(() => {
-    if (!mobileMenuOpen) return
-    const handleEsc = (e) => {
-      if (e.key === 'Escape') setMobileMenuOpen(false)
+    if (!drawerRendered) return undefined
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        e.preventDefault()
+        setMobileMenuOpen(false)
+        return
+      }
+      if (e.key === 'Tab' && drawerPanelRef.current) {
+        const focusables = drawerPanelRef.current.querySelectorAll(
+          'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'
+        )
+        if (focusables.length === 0) return
+        const first = focusables[0]
+        const last = focusables[focusables.length - 1]
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault()
+          last.focus()
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault()
+          first.focus()
+        }
+      }
     }
-    document.addEventListener('keydown', handleEsc)
+    const prevOverflow = document.body.style.overflow
     document.body.style.overflow = 'hidden'
+    document.addEventListener('keydown', handleKeyDown)
+    const focusTimer = window.setTimeout(() => {
+      const closeBtn = drawerPanelRef.current?.querySelector('button[aria-label="Close navigation menu"]')
+      closeBtn?.focus({ preventScroll: true })
+    }, 20)
     return () => {
-      document.removeEventListener('keydown', handleEsc)
-      document.body.style.overflow = ''
+      window.clearTimeout(focusTimer)
+      document.removeEventListener('keydown', handleKeyDown)
+      document.body.style.overflow = prevOverflow
+      if (!mobileMenuOpen && mobileMenuBtnRef.current) {
+        mobileMenuBtnRef.current.focus({ preventScroll: true })
+      }
     }
-  }, [mobileMenuOpen])
+  }, [drawerRendered, mobileMenuOpen])
 
   const handleLogout = async () => {
     setMobileMenuOpen(false)
@@ -343,7 +378,7 @@ export default function Layout() {
   )
 
   return (
-    <div className="min-h-[100dvh] bg-cream text-ink flex flex-col md:flex-row">
+    <div className="admin-shell min-h-[100dvh] bg-cream text-ink flex flex-col md:flex-row">
       {/* Desktop / Tablet Persistent Vertical Sidebar */}
       <aside
         aria-label="Admin Sidebar"
@@ -382,6 +417,7 @@ export default function Layout() {
         </NavLink>
 
         <button
+          ref={mobileMenuBtnRef}
           type="button"
           onClick={() => setMobileMenuOpen((prev) => !prev)}
           aria-label="Toggle navigation menu"
@@ -396,7 +432,7 @@ export default function Layout() {
       </header>
 
       {/* Mobile Full-Height Slide-Over Drawer */}
-      {mobileMenuOpen && (
+      {drawerRendered && (
         <div
           className="md:hidden fixed inset-0 z-50 flex"
           role="dialog"
@@ -406,9 +442,16 @@ export default function Layout() {
           <div
             aria-hidden="true"
             onClick={() => setMobileMenuOpen(false)}
-            className="fixed inset-0 bg-ink/40 backdrop-blur-[2px]"
+            className={`admin-modal-backdrop fixed inset-0 bg-ink/40 backdrop-blur-[2px] ${
+              drawerVisible ? 'opacity-100' : 'opacity-0 pointer-events-none'
+            }`}
           />
-          <div className="relative z-10 w-72 max-w-[85vw] h-full bg-[#3A2418] shadow-2xl border-r border-beige/20">
+          <div
+            ref={drawerPanelRef}
+            className={`admin-drawer-panel relative z-10 w-72 max-w-[85vw] h-full bg-[#3A2418] shadow-2xl border-r border-beige/20 ${
+              drawerVisible ? 'translate-x-0 opacity-100' : '-translate-x-full opacity-0'
+            }`}
+          >
             {renderSidebarInner({ collapsed: false, isMobile: true })}
           </div>
         </div>
@@ -417,7 +460,9 @@ export default function Layout() {
       {/* Main Content + Footer */}
       <div className="flex-1 min-w-0 flex flex-col min-h-[100dvh]">
         <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
-          <Outlet />
+          <div key={location.pathname} className="admin-page-enter">
+            <Outlet />
+          </div>
         </main>
 
         <footer className="border-t border-beige bg-surface/80 py-4 px-4 text-center text-xs text-ink-muted">

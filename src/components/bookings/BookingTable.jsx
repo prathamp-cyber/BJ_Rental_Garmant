@@ -35,7 +35,7 @@ export default function BookingTable({ bookings = [] }) {
     <div className="space-y-4">
       {/* Mobile Stacked Card View (< sm screens) */}
       <div className="block sm:hidden space-y-3">
-        {bookings.map((booking) => {
+        {bookings.map((booking, idx) => {
           const piece = booking.piece || {}
           const itemCount = Array.isArray(booking.items) ? booking.items.length : 1
           const isRental = booking.kind === 'rent' || booking.kind === 'mixed'
@@ -44,7 +44,8 @@ export default function BookingTable({ bookings = [] }) {
             <div
               key={booking.id}
               onClick={() => navigate(`/admin/bookings/${booking.id}`)}
-              className="bg-surface rounded-xl border border-beige p-4 shadow-xs space-y-3 cursor-pointer hover:border-brown/40 transition-colors"
+              style={{ '--stagger-idx': idx }}
+              className="admin-list-item admin-card-lift bg-surface rounded-xl border border-beige p-4 shadow-xs space-y-3 cursor-pointer hover:border-brown/40"
             >
               <div className="flex items-start justify-between gap-2 border-b border-beige pb-3">
                 <div className="flex items-center gap-2.5 min-w-0">

@@ -26,14 +26,15 @@ const WebsiteReviewsPage = lazy(lazyWithRetry(() => import('../../pages/WebsiteR
 
 function AdminPageFallback() {
   return (
-    <div className="space-y-4 animate-pulse py-2" aria-hidden="true">
-      <div className="h-7 w-48 bg-beige/70 rounded-lg" />
+    <div className="space-y-4 py-2" aria-busy="true" aria-label="Loading page">
+      <div className="admin-skeleton h-7 w-48 rounded-lg" />
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="h-24 bg-surface border border-beige rounded-lg" />
-        <div className="h-24 bg-surface border border-beige rounded-lg" />
-        <div className="h-24 bg-surface border border-beige rounded-lg" />
-        <div className="h-24 bg-surface border border-beige rounded-lg" />
+        <div className="admin-skeleton h-24 rounded-xl" />
+        <div className="admin-skeleton h-24 rounded-xl" />
+        <div className="admin-skeleton h-24 rounded-xl" />
+        <div className="admin-skeleton h-24 rounded-xl" />
       </div>
+      <div className="admin-skeleton h-48 rounded-xl" />
     </div>
   )
 }

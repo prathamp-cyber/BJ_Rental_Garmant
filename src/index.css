@@ -620,10 +620,209 @@ html:not(.intro-done) .hero-ken-burns {
   animation: toastSlideOut 200ms var(--ease-out) both;
 }
 
+@media (hover: hover) {
+  @keyframes toastSlideIn {
+    from {
+      opacity: 0;
+      transform: translate3d(24px, 0, 0) scale(0.98);
+    }
+    to {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+  }
+}
+
+/* ============================================================
+   BJ Rental Admin Motion System
+   Cream (#FAF4EA), Brown (#4A2E1F), White (#FFFFFF) — zero red
+   ============================================================ */
+
+@keyframes adminPageEnter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.admin-page-enter {
+  animation: adminPageEnter 200ms var(--ease-out) both;
+}
+
+@keyframes adminItemEnter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.admin-list-item {
+  animation: adminItemEnter 200ms var(--ease-out) both;
+  animation-delay: min(calc(var(--stagger-idx, 0) * 28ms), 220ms);
+}
+
+.admin-card-lift {
+  transition:
+    transform 200ms var(--ease-out),
+    box-shadow 200ms var(--ease-out),
+    border-color 200ms var(--ease-out),
+    background-color 180ms var(--ease-out);
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .admin-card-lift:hover {
+    transform: translate3d(0, -2px, 0);
+    box-shadow: 0 12px 24px -12px rgba(43, 29, 20, 0.16);
+  }
+}
+
+@media (hover: none) and (prefers-reduced-motion: no-preference) {
+  .admin-card-lift:active {
+    transform: scale(0.99);
+  }
+}
+
+.admin-shell button:not(:disabled),
+.btn-press {
+  transition:
+    transform 130ms var(--ease-out),
+    background-color 160ms var(--ease-out),
+    border-color 160ms var(--ease-out),
+    color 160ms var(--ease-out),
+    box-shadow 160ms var(--ease-out),
+    opacity 160ms var(--ease-out);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .admin-shell button:not(:disabled):active,
+  .btn-press:not(:disabled):active {
+    transform: scale(0.975);
+  }
+}
+
+/* Shared Modal & Mobile Bottom Sheet (~200ms enter/exit) */
+.admin-modal-backdrop {
+  transition: opacity 200ms var(--ease-out);
+}
+
+.admin-modal-panel {
+  transition:
+    opacity 200ms var(--ease-out),
+    transform 200ms var(--ease-out);
+  will-change: transform, opacity;
+}
+
+.admin-drawer-panel {
+  transition:
+    transform 200ms var(--ease-out),
+    opacity 200ms var(--ease-out);
+  will-change: transform;
+}
+
+/* Animated SVG Tick (cream & brown stroke draw) */
+@keyframes tickCircleDraw {
+  from {
+    stroke-dashoffset: 66;
+    opacity: 0.4;
+  }
+  to {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
+@keyframes tickCheckDraw {
+  from {
+    stroke-dashoffset: 24;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes tickPopIn {
+  0% {
+    transform: scale(0.82);
+    opacity: 0;
+  }
+  65% {
+    transform: scale(1.06);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.admin-tick-wrap {
+  animation: tickPopIn 240ms var(--ease-out) both;
+}
+
+.admin-tick-circle {
+  stroke-dasharray: 66;
+  stroke-dashoffset: 66;
+  animation: tickCircleDraw 320ms var(--ease-out) both;
+}
+
+.admin-tick-check {
+  stroke-dasharray: 24;
+  stroke-dashoffset: 24;
+  animation: tickCheckDraw 240ms var(--ease-out) 110ms both;
+}
+
+/* Skeleton Loader Shimmer in Warm Cream / Beige */
+@keyframes adminSkeletonShimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.admin-skeleton {
+  background: linear-gradient(
+    90deg,
+    rgba(230, 211, 179, 0.55) 25%,
+    rgba(250, 244, 234, 0.95) 50%,
+    rgba(230, 211, 179, 0.55) 75%
+  );
+  background-size: 200% 100%;
+  animation: adminSkeletonShimmer 1.35s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .toast-enter,
-  .toast-exit {
-    animation: none;
+  .toast-exit,
+  .admin-page-enter,
+  .admin-list-item,
+  .admin-tick-wrap,
+  .admin-tick-circle,
+  .admin-tick-check,
+  .admin-skeleton {
+    animation: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+    stroke-dashoffset: 0 !important;
+  }
+
+  .admin-card-lift,
+  .admin-shell button:not(:disabled),
+  .btn-press,
+  .admin-modal-backdrop,
+  .admin-modal-panel,
+  .admin-drawer-panel {
+    transition-duration: 0.01ms !important;
+    transform: none !important;
   }
 }
 
@@ -643,6 +842,26 @@ html:not(.intro-done) .hero-ken-burns {
   nav,
   .no-print {
     display: none !important;
+  }
+
+  .admin-modal-backdrop {
+    position: static !important;
+    background: transparent !important;
+    backdrop-filter: none !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    display: block !important;
+  }
+
+  .admin-modal-panel {
+    position: static !important;
+    max-width: 100% !important;
+    max-height: none !important;
+    overflow: visible !important;
+    border: none !important;
+    box-shadow: none !important;
+    transform: none !important;
+    opacity: 1 !important;
   }
 
   main {

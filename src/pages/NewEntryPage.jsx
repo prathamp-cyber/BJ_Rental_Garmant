@@ -28,6 +28,7 @@ import { useFocusAndSyncRefresh } from '../lib/sync'
 import { useToast } from '../lib/ToastContext'
 import { SHOP_CONFIG, formatPhoneDisplay } from '../config/shop'
 import { buildBookingWhatsAppUrl } from '../lib/billShare'
+import AnimatedTick from '../components/ui/AnimatedTick'
 import BrandLogo from '../components/ui/BrandLogo'
 import GarmentPlaceholder from '../components/inventory/GarmentPlaceholder'
 import { TransactionKindBadge } from '../components/bookings/BookingStatusBadge'
@@ -803,11 +804,11 @@ export default function NewEntryPage() {
     const shopInsta = siteSettings?.instagram || SHOP_CONFIG.instagram
 
     return (
-      <div className="max-w-3xl mx-auto space-y-5">
+      <div className="max-w-3xl mx-auto space-y-5 admin-page-enter">
         {/* Saved Confirmation + Action Toolbar (hidden when printing) */}
-        <div className="no-print bg-cream border border-tan rounded-xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="no-print bg-cream border border-tan rounded-xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-xs">
           <div className="flex items-start gap-3">
-            <CheckCircle2 className="w-6 h-6 text-brown flex-shrink-0 mt-0.5" />
+            <AnimatedTick size={28} className="mt-0.5" />
             <div>
               <h1 className="font-display text-xl font-bold text-ink">
                 Bill Saved · {savedBooking.booking_no}
