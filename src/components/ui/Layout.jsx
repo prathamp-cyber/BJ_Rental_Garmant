@@ -22,7 +22,8 @@ import { useAuth } from '../../lib/AuthContext'
 import { api } from '../../lib/api'
 import { useToast } from '../../lib/ToastContext'
 import { SHOP_CONFIG } from '../../config/shop'
-import BrandLogo from './BrandLogo'
+
+const SIDEBAR_MONOGRAM_SRC = '/brand/monogram-beige.svg'
 
 const SIDEBAR_ROUTE_PREFETCH = {
   '/admin/dashboard': () => import('../../pages/DashboardPage'),
@@ -142,26 +143,54 @@ export default function Layout() {
     <div className="flex flex-col h-full bg-[#3A2418] text-cream select-none">
       {/* Compact Branded Sidebar Header with Desktop Collapse Control */}
       <div
-        className={`h-16 flex items-center border-b border-beige/20 shrink-0 ${
-          collapsed ? 'justify-center px-1 gap-[3px]' : 'justify-between px-3.5 gap-2'
+        className={`border-b border-beige/20 shrink-0 ${
+          collapsed
+            ? 'flex flex-col items-center justify-center py-3 px-2 gap-2'
+            : 'min-h-[72px] py-3 pl-[22px] pr-2.5 flex items-center justify-between gap-2'
         }`}
       >
         <NavLink
           to="/admin/dashboard"
           onClick={() => isMobile && setMobileMenuOpen(false)}
           title={`${SHOP_CONFIG.name} — Admin Portal`}
-          className="flex items-center min-w-0 group focus:outline-none focus-visible:ring-2 focus-visible:ring-beige focus-visible:ring-offset-2 focus-visible:ring-offset-[#3A2418] rounded-lg"
+          className={`flex items-center min-w-0 group rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-beige focus-visible:ring-offset-2 focus-visible:ring-offset-[#3A2418] ${
+            collapsed ? 'justify-center' : 'gap-2.5'
+          }`}
         >
           {!collapsed ? (
-            <div className="inline-flex items-center rounded-lg bg-cream px-2.5 py-1.5 shadow-xs min-w-0">
-              <BrandLogo size="sm" variant="horizontal" />
+            <>
+              <img
+                src={SIDEBAR_MONOGRAM_SRC}
+                width={44}
+                height={44}
+                alt=""
+                loading="eager"
+                decoding="sync"
+                className="h-[44px] w-[44px] object-contain shrink-0"
+              />
+              <div className="flex flex-col min-w-0">
+                <span className="font-brand text-[18px] font-semibold tracking-[0.08em] leading-tight text-cream whitespace-nowrap">
+                  BJ RENTAL
+                </span>
+                <span className="text-[10px] font-medium uppercase tracking-[0.2em] leading-tight text-[#C9A877] mt-0.5 whitespace-nowrap">
+                  ADMIN PANEL
+                </span>
+              </div>
               <span className="sr-only">{SHOP_CONFIG.name} Admin Portal</span>
-            </div>
+            </>
           ) : (
-            <div className="w-8 h-8 rounded-lg bg-cream flex items-center justify-center p-1 shadow-xs shrink-0">
-              <BrandLogo size="monogram" variant="monogram" className="max-h-[20px] max-w-[24px]" />
+            <>
+              <img
+                src={SIDEBAR_MONOGRAM_SRC}
+                width={36}
+                height={36}
+                alt={`${SHOP_CONFIG.name} logo`}
+                loading="eager"
+                decoding="sync"
+                className="h-9 w-9 object-contain shrink-0"
+              />
               <span className="sr-only">{SHOP_CONFIG.name} Admin Portal</span>
-            </div>
+            </>
           )}
         </NavLink>
 
@@ -170,7 +199,7 @@ export default function Layout() {
             type="button"
             onClick={() => setMobileMenuOpen(false)}
             aria-label="Close navigation menu"
-            className="p-2 min-h-[40px] min-w-[40px] flex items-center justify-center rounded-lg text-cream hover:bg-[#4A2E1F] transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-beige focus-visible:ring-offset-2 focus-visible:ring-offset-[#3A2418]"
+            className="p-2 min-h-[40px] min-w-[40px] flex items-center justify-center rounded-lg text-cream hover:bg-[#4A2E1F] transition-colors cursor-pointer shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-beige focus-visible:ring-offset-2 focus-visible:ring-offset-[#3A2418]"
           >
             <X className="w-5 h-5" />
           </button>
@@ -180,9 +209,7 @@ export default function Layout() {
             onClick={toggleSidebarCollapse}
             aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
             title={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
-            className={`flex items-center justify-center rounded-lg text-cream hover:bg-[#4A2E1F] transition-colors cursor-pointer shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-beige focus-visible:ring-offset-2 focus-visible:ring-offset-[#3A2418] ${
-              collapsed ? 'w-7 h-8 p-1' : 'p-1.5 min-h-[36px] min-w-[36px]'
-            }`}
+            className="p-1.5 min-h-[34px] min-w-[34px] flex items-center justify-center rounded-lg text-cream hover:bg-[#4A2E1F] transition-colors cursor-pointer shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-beige focus-visible:ring-offset-2 focus-visible:ring-offset-[#3A2418]"
           >
             {collapsed ? (
               <PanelLeftOpen className="w-4 h-4" />
@@ -328,19 +355,30 @@ export default function Layout() {
       </aside>
 
       {/* Mobile Compact Header Bar */}
-      <header className="md:hidden sticky top-0 z-30 h-14 bg-[#3A2418] text-cream border-b border-beige/20 px-4 flex items-center justify-between gap-3 shadow-xs">
+      <header className="md:hidden sticky top-0 z-30 h-16 bg-[#3A2418] text-cream border-b border-beige/20 px-4 flex items-center justify-between gap-3 shadow-xs">
         <NavLink
           to="/admin/dashboard"
           onClick={() => setMobileMenuOpen(false)}
           className="flex items-center gap-2.5 min-w-0 rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-beige focus-visible:ring-offset-2 focus-visible:ring-offset-[#3A2418]"
         >
-          <span className="inline-flex items-center rounded-lg bg-cream px-2 py-1 shadow-xs shrink-0">
-            <BrandLogo size="sm" variant="horizontal" />
-          </span>
+          <img
+            src={SIDEBAR_MONOGRAM_SRC}
+            width={40}
+            height={40}
+            alt=""
+            loading="eager"
+            decoding="sync"
+            className="h-10 w-10 object-contain shrink-0"
+          />
+          <div className="flex flex-col min-w-0">
+            <span className="font-brand text-[17px] font-semibold tracking-[0.08em] leading-tight text-cream whitespace-nowrap">
+              BJ RENTAL
+            </span>
+            <span className="text-[10px] font-medium uppercase tracking-[0.2em] leading-tight text-[#C9A877] mt-0.5 whitespace-nowrap">
+              ADMIN PANEL
+            </span>
+          </div>
           <span className="sr-only">{SHOP_CONFIG.name}</span>
-          <span className="text-[10.5px] font-bold uppercase tracking-[0.14em] text-beige border-l border-beige/20 pl-2.5 truncate">
-            Admin
-          </span>
         </NavLink>
 
         <button
