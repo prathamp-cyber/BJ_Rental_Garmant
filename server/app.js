@@ -2,7 +2,7 @@ import './env.js'
 import express from 'express'
 import helmet from 'helmet'
 import cookieParser from 'cookie-parser'
-import { getConfig } from './config.js'
+import { getConfig, logIncompleteConfigOnce } from './config.js'
 import { pingDatabaseWithTimeout } from './db.js'
 import { requireAuth } from './middleware/auth.js'
 import {
@@ -34,6 +34,7 @@ import ordersRoutes from './routes/orders.js'
 import sitemapHandler from '../api/sitemap.js'
 
 export function createApp() {
+  logIncompleteConfigOnce(getConfig())
   const app = express()
   app.set('trust proxy', 1)
 
@@ -78,6 +79,9 @@ export function createApp() {
   // Public liveness + DB readiness probe (never blocked by incomplete non-DB config)
   app.get('/api/health', async (_req, res) => {
     const cfg = getConfig()
+    if (!cfg.ok) {
+      logIncompleteConfigOnce(cfg)
+    }
     let db = 'down'
     let latestMigration = null
 

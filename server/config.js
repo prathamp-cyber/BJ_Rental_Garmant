@@ -89,23 +89,45 @@ export function getConfig() {
     new Set([siteOrigin, DEFAULT_SITE_ORIGIN, ...baseAllowedOrigins].filter(Boolean))
   )
 
+const CONFIG_ISSUE_HINTS = {
+  missing: 'Environment variable is not set.',
+  psql_prefix: 'Remove the "psql " CLI prefix; provide only the postgresql:// URL.',
+  invalid_scheme: 'URL must start with postgres:// or postgresql://.',
+  missing_host: 'Database URL is missing a hostname.',
+  invalid_url: 'Must be a valid URL (e.g. postgresql://user:pass@host/db?sslmode=require).',
+  too_short: 'Secret must be at least 32 characters long.',
+  too_weak: 'Replace placeholder/repetitive secret with a high-entropy random string (>= 32 chars, >= 8 unique characters).',
+  invalid_email: 'Must be a valid email address.',
+  invalid_bcrypt_format: 'Must be a 60-character bcrypt hash ($2a$, $2b$, or $2y$). Wrap in single quotes or escape $ locally if shell expansion drops characters.',
+}
+
+function buildIssue(key, reason) {
+  return {
+    key,
+    reason,
+    hint: CONFIG_ISSUE_HINTS[reason] || 'Invalid configuration value.',
+  }
+}
+
   const issues = []
   if (!dbCheck.valid) {
-    issues.push({ key: 'DATABASE_URL', reason: dbCheck.reason })
+    issues.push(buildIssue('DATABASE_URL', dbCheck.reason))
   }
   if (!jwtSecret || jwtSecret.length < 32) {
-    issues.push({ key: 'JWT_SECRET', reason: jwtSecret ? 'too_short' : 'missing' })
+    issues.push(buildIssue('JWT_SECRET', jwtSecret ? 'too_short' : 'missing'))
   } else if (!isStrongJwtSecret(jwtSecret)) {
-    issues.push({ key: 'JWT_SECRET', reason: 'too_weak' })
+    issues.push(buildIssue('JWT_SECRET', 'too_weak'))
   }
   if (!ownerEmail || !EMAIL_RE.test(ownerEmail)) {
-    issues.push({ key: 'OWNER_EMAIL', reason: ownerEmail ? 'invalid_email' : 'missing' })
+    issues.push(buildIssue('OWNER_EMAIL', ownerEmail ? 'invalid_email' : 'missing'))
   }
   if (!ownerPasswordHash || !BCRYPT_HASH_RE.test(ownerPasswordHash)) {
-    issues.push({
-      key: 'OWNER_PASSWORD_HASH',
-      reason: ownerPasswordHash ? 'invalid_bcrypt_format' : 'missing',
-    })
+    issues.push(
+      buildIssue(
+        'OWNER_PASSWORD_HASH',
+        ownerPasswordHash ? 'invalid_bcrypt_format' : 'missing'
+      )
+    )
   }
 
   const imagekitConfigured = Boolean(
@@ -132,6 +154,11 @@ export function getConfig() {
   }
 }
 
+export function formatStartupConfigSummary(config = getConfig()) {
+  if (!config || config.ok) return 'ok'
+  return config.issues.map((i) => `${i.key} (${i.reason})`).join(', ')
+}
+
 export function logIncompleteConfigOnce(config = getConfig()) {
   if (config.ok) {
     lastLoggedConfigKey = ''
@@ -140,11 +167,12 @@ export function logIncompleteConfigOnce(config = getConfig()) {
   const key = config.issues.map((i) => `${i.key}:${i.reason}`).join(',')
   if (key && key !== lastLoggedConfigKey) {
     lastLoggedConfigKey = key
-    // Never log env values — variable names and reasons only
+    // Never log env values — variable names, failure reasons, and safe format hints only
     console.error(
       JSON.stringify({
         level: 'error',
-        event: 'config_incomplete',
+        event: 'startup_config_error',
+        message: `Incomplete or invalid server configuration: ${formatStartupConfigSummary(config)}`,
         variables: config.issues,
       })
     )

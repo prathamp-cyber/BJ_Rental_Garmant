@@ -187,13 +187,23 @@ export async function hit(key, limit, windowMs, { failClosed = false } = {}) {
     }
   } catch (err) {
     const pgCode = extractErrorCode(err)
-    console.warn(
+    const isMissingTable = pgCode === '42P01'
+    console[isMissingTable || failClosed ? 'error' : 'warn'](
       JSON.stringify({
-        level: 'warn',
-        event: failClosed ? 'rate_limit_db_fail_closed' : 'rate_limit_db_fail_open',
+        level: isMissingTable || failClosed ? 'error' : 'warn',
+        event: isMissingTable
+          ? 'rate_limit_table_missing'
+          : failClosed
+            ? 'rate_limit_db_fail_closed'
+            : 'rate_limit_db_fail_open',
         keyPrefix: String(key).split(':').slice(0, 2).join(':'),
         pgCode: pgCode ? String(pgCode) : null,
         message: err?.message || 'Rate limit DB query failed',
+        ...(isMissingTable
+          ? {
+              hint: 'Table public.rate_limits does not exist on the connected database. Run `npm run db:setup` (or check DATABASE_URL).',
+            }
+          : {}),
       })
     )
     if (failClosed) {

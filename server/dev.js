@@ -11,6 +11,7 @@ try {
       level: 'error',
       event: 'startup_config_error',
       message: err.message,
+      ...(Array.isArray(err.issues) ? { variables: err.issues } : {}),
     })
   )
   process.exit(1)
