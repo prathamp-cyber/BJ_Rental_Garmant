@@ -155,16 +155,16 @@ export default function BookingsNewPage() {
       {error && (
         <div
           role="alert"
-          className="max-w-3xl bg-ivory-soft border border-maroon/40 text-ink p-4 rounded-xl flex items-center gap-3 text-sm font-medium"
+          className="max-w-3xl bg-beige/40 border border-brown/40 text-ink p-4 rounded-xl flex items-center gap-3 text-sm font-medium"
         >
-          <AlertCircle className="w-5 h-5 text-maroon flex-shrink-0" />
+          <AlertCircle className="w-5 h-5 text-brown flex-shrink-0" />
           <span>{error}</span>
         </div>
       )}
 
       {loading ? (
         <div className="py-16 text-center">
-          <RefreshCw className="w-8 h-8 animate-spin text-maroon mx-auto mb-3" />
+          <RefreshCw className="w-8 h-8 animate-spin text-brown mx-auto mb-3" />
           <p className="text-sm font-medium text-ink-muted">Loading available inventory pieces...</p>
         </div>
       ) : (

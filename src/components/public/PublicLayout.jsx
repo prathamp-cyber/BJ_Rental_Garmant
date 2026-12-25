@@ -314,17 +314,17 @@ export default function PublicLayout() {
     <PublicSiteContext.Provider value={{ settings, categories, pageBanners, loaded }}>
       <div
         onClickCapture={handleRootClickCapture}
-        className="min-h-[100dvh] bg-ivory text-ink flex flex-col overflow-x-clip"
+        className="min-h-[100dvh] bg-cream text-ink flex flex-col overflow-x-clip"
       >
         {/* Sticky Boutique Header: Logo, Navigation & WhatsApp CTA */}
         <header
           style={{ viewTransitionName: 'site-header' }}
-          className={`public-header sticky top-0 inset-x-0 z-40 border-b pt-[env(safe-area-inset-top)] transition-transform duration-300 ease-out bg-ivory/95 backdrop-blur-md ${
+          className={`public-header sticky top-0 inset-x-0 z-40 border-b pt-[env(safe-area-inset-top)] transition-transform duration-300 ease-out bg-cream/95 backdrop-blur-md ${
             navHidden ? '-translate-y-full pointer-events-none' : 'translate-y-0'
           } ${
             scrolled
-              ? 'border-sand shadow-[0_8px_24px_-16px_rgba(42,28,20,0.16)]'
-              : 'border-sand/85 shadow-none'
+              ? 'border-tan/50 shadow-[0_8px_24px_-16px_rgba(43,29,20,0.16)]'
+              : 'border-beige shadow-none'
           }`}
         >
           <div className="max-w-7xl mx-auto pl-[max(1rem,env(safe-area-inset-left))] pr-[max(1rem,env(safe-area-inset-right))] sm:px-6 lg:px-8">
@@ -332,7 +332,7 @@ export default function PublicLayout() {
               {/* Zone 1: Official Horizontal Brand Logo */}
               <Link
                 to="/"
-                className="flex-shrink-0 inline-flex items-center min-w-0 min-h-[44px] py-1 group rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2"
+                className="flex-shrink-0 inline-flex items-center min-w-0 min-h-[44px] py-1 group rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tan focus-visible:ring-offset-2"
               >
                 <BrandLogo
                   size="header"
@@ -358,10 +358,10 @@ export default function PublicLayout() {
                       key={item.label}
                       to={item.to}
                       aria-current={active ? 'page' : undefined}
-                      className={`nav-link-underline inline-flex items-center min-h-[44px] px-1 py-2 text-[13.5px] xl:text-[14px] tracking-[0.015em] whitespace-nowrap transition-colors duration-300 rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 ${
+                      className={`nav-link-underline inline-flex items-center min-h-[44px] px-1 py-2 text-[13.5px] xl:text-[14px] tracking-[0.015em] whitespace-nowrap transition-colors duration-300 rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tan focus-visible:ring-offset-2 ${
                         active
-                          ? 'text-maroon font-semibold'
-                          : 'text-ink/85 hover:text-maroon font-medium'
+                          ? 'text-brown font-semibold'
+                          : 'text-ink/85 hover:text-brown font-medium'
                       }`}
                     >
                       {item.label}
@@ -379,15 +379,15 @@ export default function PublicLayout() {
                     rel="noopener noreferrer"
                     onClick={() => trackWhatsAppClick('header', location.pathname)}
                     aria-label="Enquire on WhatsApp"
-                    className="btn-interactive inline-flex items-center justify-center gap-1.5 px-3 sm:px-4 lg:px-5 py-2 min-h-[40px] lg:min-h-[44px] rounded-full bg-maroon hover:bg-maroon-hover text-ivory text-xs sm:text-[13px] font-semibold tracking-[0.02em] whitespace-nowrap shadow-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2"
+                    className="btn-interactive inline-flex items-center justify-center gap-1.5 px-3 sm:px-4 lg:px-5 py-2 min-h-[40px] lg:min-h-[44px] rounded-full bg-brown hover:bg-brown-mid text-white text-xs sm:text-[13px] font-semibold tracking-[0.02em] whitespace-nowrap shadow-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tan focus-visible:ring-offset-2"
                   >
-                    <MessageCircle className="w-4 h-4 text-gold-light flex-shrink-0" />
+                    <MessageCircle className="w-4 h-4 text-beige flex-shrink-0" />
                     <span>WhatsApp</span>
                   </a>
                 ) : (
                   <Link
                     to="/contact"
-                    className="hidden lg:inline-flex items-center justify-center px-5 py-2 min-h-[44px] rounded-full bg-maroon hover:bg-maroon-hover text-ivory text-[13.5px] font-semibold tracking-[0.025em] whitespace-nowrap shadow-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2"
+                    className="hidden lg:inline-flex items-center justify-center px-5 py-2 min-h-[44px] rounded-full bg-brown hover:bg-brown-mid text-white text-[13.5px] font-semibold tracking-[0.025em] whitespace-nowrap shadow-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tan focus-visible:ring-offset-2"
                   >
                     Enquire
                   </Link>
@@ -400,7 +400,7 @@ export default function PublicLayout() {
                   aria-label={drawerOpen ? 'Close menu' : 'Open menu'}
                   aria-expanded={drawerOpen}
                   aria-controls="mobile-nav-drawer"
-                  className="lg:hidden w-11 h-11 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full transition-colors duration-300 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 text-ink bg-ivory-soft/75 border border-sand/85 hover:text-maroon hover:border-maroon/30 hover:bg-maroon-light/40"
+                  className="lg:hidden w-11 h-11 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full transition-colors duration-300 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tan focus-visible:ring-offset-2 text-ink bg-beige/40 border border-tan/50 hover:text-brown hover:border-brown hover:bg-beige/70"
                 >
                   {drawerOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
                 </button>
@@ -417,7 +417,7 @@ export default function PublicLayout() {
             role="dialog"
             aria-modal="true"
             aria-label="Mobile navigation menu"
-            className={`fixed inset-0 z-[60] lg:hidden h-[100dvh] w-full flex flex-col bg-ivory text-ink overflow-hidden ${
+            className={`fixed inset-0 z-[60] lg:hidden h-[100dvh] w-full flex flex-col bg-cream text-ink overflow-hidden ${
               reducedMotion
                 ? ''
                 : 'transition-[opacity,transform] duration-300 ease-[cubic-bezier(.22,.61,.36,1)]'
@@ -428,12 +428,12 @@ export default function PublicLayout() {
             }`}
           >
             {/* Compact Branded Drawer Header */}
-            <div className="shrink-0 pt-[env(safe-area-inset-top)] border-b border-gold/25 bg-ivory">
+            <div className="shrink-0 pt-[env(safe-area-inset-top)] border-b border-tan/35 bg-cream">
               <div className="max-w-7xl mx-auto pl-[max(1.25rem,env(safe-area-inset-left))] pr-[max(1.25rem,env(safe-area-inset-right))] sm:px-6 h-16 flex items-center justify-between gap-3">
                 <Link
                   to="/"
                   onClick={() => setDrawerOpen(false)}
-                  className="inline-flex items-center min-w-0 min-h-[44px] py-1 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+                  className="inline-flex items-center min-w-0 min-h-[44px] py-1 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tan"
                 >
                   <BrandLogo size="header" variant="horizontal" name={shopName} />
                   <span className="sr-only">
@@ -450,7 +450,7 @@ export default function PublicLayout() {
                     menuBtnRef.current?.focus()
                   }}
                   aria-label="Close navigation menu"
-                  className="w-11 h-11 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full border border-gold/30 bg-ivory-soft text-maroon hover:bg-maroon-light/45 hover:border-gold/60 active:scale-95 transition-all duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+                  className="w-11 h-11 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full border border-tan/50 bg-beige/40 text-brown hover:bg-beige hover:border-tan active:scale-95 transition-all duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tan"
                 >
                   <X className="w-[18px] h-[18px]" />
                 </button>
@@ -462,10 +462,10 @@ export default function PublicLayout() {
               className="flex-1 min-h-0 overflow-y-auto overscroll-contain pl-[max(1.25rem,env(safe-area-inset-left))] pr-[max(1.25rem,env(safe-area-inset-right))] sm:px-6 pt-5 pb-6"
               style={{ WebkitOverflowScrolling: 'touch' }}
             >
-              <p className="text-[10.5px] font-semibold uppercase tracking-[0.24em] text-gold-dark mb-2 px-1">
+              <p className="text-[10.5px] font-semibold uppercase tracking-[0.24em] text-brown-mid mb-2 px-1">
                 Navigation
               </p>
-              <nav aria-label="Mobile navigation" className="divide-y divide-sand/55">
+              <nav aria-label="Mobile navigation" className="divide-y divide-beige">
                 {navLinks.map((item, idx) => {
                   const active = isNavLinkActive(item)
                   return (
@@ -479,7 +479,7 @@ export default function PublicLayout() {
                           ? undefined
                           : { transitionDelay: drawerVisible ? `${idx * 30}ms` : '0ms' }
                       }
-                      className={`group flex items-center justify-between py-3.5 px-1 min-h-[50px] transition-[color,opacity,transform] duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold rounded-md active:opacity-75 ${
+                      className={`group flex items-center justify-between py-3.5 px-1 min-h-[50px] transition-[color,opacity,transform] duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tan rounded-md active:opacity-75 ${
                         drawerVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-1'
                       }`}
                     >
@@ -488,15 +488,15 @@ export default function PublicLayout() {
                           aria-hidden="true"
                           className={`w-1.5 h-1.5 rounded-full shrink-0 transition-all duration-200 ${
                             active
-                              ? 'bg-gold scale-100 opacity-100'
-                              : 'bg-gold/50 scale-75 opacity-0 group-hover:opacity-100'
+                              ? 'bg-brown scale-100 opacity-100'
+                              : 'bg-tan scale-75 opacity-0 group-hover:opacity-100'
                           }`}
                         />
                         <span
                           className={`font-sans text-[15.5px] sm:text-base tracking-[0.01em] transition-colors duration-200 ${
                             active
-                              ? 'text-maroon font-semibold'
-                              : 'text-ink/85 font-medium group-hover:text-maroon'
+                              ? 'text-brown font-semibold'
+                              : 'text-ink/85 font-medium group-hover:text-brown'
                           }`}
                         >
                           {item.label}
@@ -507,8 +507,8 @@ export default function PublicLayout() {
                         aria-hidden="true"
                         className={`text-xs transition-transform duration-200 ${
                           active
-                            ? 'text-gold-dark font-semibold'
-                            : 'text-ink-muted/45 group-hover:text-gold-dark group-hover:translate-x-0.5'
+                            ? 'text-brown-mid font-semibold'
+                            : 'text-ink-muted/45 group-hover:text-brown-mid group-hover:translate-x-0.5'
                         }`}
                       >
                         ›
@@ -518,8 +518,8 @@ export default function PublicLayout() {
                 })}
               </nav>
 
-              <div className="mt-5 pt-4 border-t border-gold/20 px-1 flex items-center justify-between text-[11px] text-ink-muted">
-                <span className="font-display italic text-maroon/80 text-xs">
+              <div className="mt-5 pt-4 border-t border-tan/30 px-1 flex items-center justify-between text-[11px] text-ink-muted">
+                <span className="font-display italic text-brown-mid text-xs">
                   Curated Bridal &amp; Occasion Couture
                 </span>
                 {city && <span className="uppercase tracking-[0.14em] text-[10px]">{city}</span>}
@@ -527,11 +527,11 @@ export default function PublicLayout() {
             </div>
 
             {/* Anchored Bottom Enquiry Section */}
-            <div className="shrink-0 pl-[max(1.25rem,env(safe-area-inset-left))] pr-[max(1.25rem,env(safe-area-inset-right))] sm:px-6 pt-3.5 pb-[calc(1.25rem+env(safe-area-inset-bottom))] border-t border-gold/25 bg-ivory-soft/90 space-y-2.5">
+            <div className="shrink-0 pl-[max(1.25rem,env(safe-area-inset-left))] pr-[max(1.25rem,env(safe-area-inset-right))] sm:px-6 pt-3.5 pb-[calc(1.25rem+env(safe-area-inset-bottom))] border-t border-tan/35 bg-beige/40 space-y-2.5">
               <Link
                 to="/contact"
                 onClick={() => setDrawerOpen(false)}
-                className="w-full inline-flex items-center justify-center px-5 py-3 min-h-[46px] rounded-full bg-maroon hover:bg-maroon-hover active:scale-[0.99] text-ivory text-[13px] font-semibold uppercase tracking-[0.14em] transition-all duration-200 shadow-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+                className="w-full inline-flex items-center justify-center px-5 py-3 min-h-[46px] rounded-full bg-brown hover:bg-brown-mid active:scale-[0.99] text-white text-[13px] font-semibold uppercase tracking-[0.14em] transition-all duration-200 shadow-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tan"
               >
                 Enquire
               </Link>
@@ -547,9 +547,9 @@ export default function PublicLayout() {
                         trackWhatsAppClick('mobile_menu', location.pathname)
                         setDrawerOpen(false)
                       }}
-                      className="btn-interactive flex-1 inline-flex items-center justify-center gap-2 px-3 py-2.5 min-h-[44px] rounded-full bg-surface border border-sand hover:border-gold/60 text-ink text-xs font-semibold tracking-wide"
+                      className="btn-interactive flex-1 inline-flex items-center justify-center gap-2 px-3 py-2.5 min-h-[44px] rounded-full bg-surface border border-tan/50 hover:border-tan text-ink text-xs font-semibold tracking-wide"
                     >
-                      <MessageCircle className="w-3.5 h-3.5 text-maroon" />
+                      <MessageCircle className="w-3.5 h-3.5 text-brown" />
                       <span>WhatsApp</span>
                     </a>
                   )}
@@ -560,9 +560,9 @@ export default function PublicLayout() {
                         trackPhoneClick('mobile_menu')
                         setDrawerOpen(false)
                       }}
-                      className="btn-interactive flex-1 inline-flex items-center justify-center gap-2 px-3 py-2.5 min-h-[44px] rounded-full border border-sand bg-surface hover:border-gold/60 text-ink text-xs font-semibold tracking-wide"
+                      className="btn-interactive flex-1 inline-flex items-center justify-center gap-2 px-3 py-2.5 min-h-[44px] rounded-full border border-tan/50 bg-surface hover:border-tan text-ink text-xs font-semibold tracking-wide"
                     >
-                      <Phone className="w-3.5 h-3.5 text-maroon" />
+                      <Phone className="w-3.5 h-3.5 text-brown" />
                       <span>Call Now</span>
                     </a>
                   )}
@@ -590,20 +590,19 @@ export default function PublicLayout() {
         </main>
 
         {/* Footer */}
-        <footer className="bg-maroon-deep text-ivory/90 border-t border-gold/30 mt-16">
+        <footer className="bg-brown text-cream border-t border-tan/40 mt-16">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-14 grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-8">
-            {/* Column 1 — Brand */}
             <div className="md:col-span-4 space-y-4">
               <div className="space-y-2">
                 <BrandLogo size="footer" variant="horizontal-dark" name={shopName} />
                 <h2 className="sr-only">{shopName}</h2>
                 {city && (
-                  <p className="text-[11px] uppercase tracking-[0.2em] text-gold-light">
+                  <p className="text-[11px] uppercase tracking-[0.2em] text-beige">
                     {city}
                   </p>
                 )}
               </div>
-              <p className="text-sm text-ivory/80 max-w-sm leading-relaxed">
+              <p className="text-sm text-cream/90 max-w-sm leading-relaxed">
                 {SHOP_CONFIG.shortDescription}
               </p>
               {instagramUrl && (
@@ -611,7 +610,7 @@ export default function PublicLayout() {
                   href={instagramUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 min-h-[44px] text-xs font-semibold text-gold-light hover:text-white transition-colors"
+                  className="inline-flex items-center gap-2 min-h-[44px] text-xs font-semibold text-beige hover:text-white transition-colors"
                 >
                   <Instagram className="w-4 h-4" />
                   <span>{instagramHandle || 'Instagram'}</span>
@@ -619,9 +618,8 @@ export default function PublicLayout() {
               )}
             </div>
 
-            {/* Column 2 — Quick Links */}
             <div className="md:col-span-2">
-              <h3 className="text-xs font-bold uppercase tracking-[0.2em] text-gold-light mb-3">
+              <h3 className="text-xs font-bold uppercase tracking-[0.2em] text-beige mb-3">
                 Quick Links
               </h3>
               <nav aria-label="Footer navigation">
@@ -633,10 +631,10 @@ export default function PublicLayout() {
                         <Link
                           to={item.to}
                           aria-current={active ? 'page' : undefined}
-                          className={`inline-flex items-center min-w-[44px] min-h-[40px] py-1 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold rounded ${
+                          className={`inline-flex items-center min-w-[44px] min-h-[40px] py-1 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tan rounded ${
                             active
-                              ? 'text-gold-light font-semibold underline underline-offset-4'
-                              : 'text-ivory/80 hover:text-white'
+                              ? 'text-beige font-semibold underline underline-offset-4'
+                              : 'text-cream/85 hover:text-white'
                           }`}
                         >
                           {item.label}
@@ -648,9 +646,8 @@ export default function PublicLayout() {
               </nav>
             </div>
 
-            {/* Column 3 — Shop by Category */}
             <div className="md:col-span-3">
-              <h3 className="text-xs font-bold uppercase tracking-[0.2em] text-gold-light mb-3">
+              <h3 className="text-xs font-bold uppercase tracking-[0.2em] text-beige mb-3">
                 Shop by Category
               </h3>
               <nav aria-label="Shop by category">
@@ -663,10 +660,10 @@ export default function PublicLayout() {
                         <Link
                           to={to}
                           aria-current={active ? 'page' : undefined}
-                          className={`inline-flex items-center min-w-[44px] min-h-[38px] py-0.5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold rounded ${
+                          className={`inline-flex items-center min-w-[44px] min-h-[38px] py-0.5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tan rounded ${
                             active
-                              ? 'text-gold-light font-semibold underline underline-offset-4'
-                              : 'text-ivory/80 hover:text-white'
+                              ? 'text-beige font-semibold underline underline-offset-4'
+                              : 'text-cream/85 hover:text-white'
                           }`}
                         >
                           {cat.name}
@@ -678,17 +675,16 @@ export default function PublicLayout() {
               </nav>
             </div>
 
-            {/* Column 4 — Visit & Enquire */}
             <div className="md:col-span-3 space-y-2.5 text-sm">
-              <h3 className="text-xs font-bold uppercase tracking-[0.2em] text-gold-light mb-3">
+              <h3 className="text-xs font-bold uppercase tracking-[0.2em] text-beige mb-3">
                 Visit &amp; Enquire
               </h3>
-              <p className="text-xs text-ivory/70">
+              <p className="text-xs text-beige/90">
                 Showroom visits &amp; personal styling enquiries.
               </p>
               {address && (
-                <div className="flex items-start gap-2.5 text-ivory/85 pt-0.5">
-                  <MapPin className="w-4 h-4 text-gold-light flex-shrink-0 mt-1" />
+                <div className="flex items-start gap-2.5 text-cream pt-0.5">
+                  <MapPin className="w-4 h-4 text-beige flex-shrink-0 mt-1" />
                   <div className="space-y-1">
                     <p className="leading-relaxed text-xs sm:text-sm">{address}</p>
                     {mapsUrl && (
@@ -697,7 +693,7 @@ export default function PublicLayout() {
                         target="_blank"
                         rel="noopener noreferrer"
                         onClick={() => trackDirectionsClick('footer')}
-                        className="inline-flex items-center gap-1 text-xs font-semibold text-gold-light hover:text-white transition-colors"
+                        className="inline-flex items-center gap-1 text-xs font-semibold text-beige hover:text-white transition-colors"
                       >
                         <span>View on Google Maps</span>
                         <ExternalLink className="w-3 h-3" />
@@ -711,9 +707,9 @@ export default function PublicLayout() {
                   <a
                     href={callHref}
                     onClick={() => trackPhoneClick('footer')}
-                    className="inline-flex items-center gap-2.5 min-h-[40px] text-ivory/90 hover:text-white font-medium transition-colors"
+                    className="inline-flex items-center gap-2.5 min-h-[40px] text-cream hover:text-white font-medium transition-colors"
                   >
-                    <Phone className="w-4 h-4 text-gold-light flex-shrink-0" />
+                    <Phone className="w-4 h-4 text-beige flex-shrink-0" />
                     <span>{phoneDisplay}</span>
                   </a>
                 </div>
@@ -724,7 +720,7 @@ export default function PublicLayout() {
                     href={instagramUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2.5 min-h-[40px] text-gold-light hover:text-white font-medium transition-colors"
+                    className="inline-flex items-center gap-2.5 min-h-[40px] text-beige hover:text-white font-medium transition-colors"
                   >
                     <Instagram className="w-4 h-4 flex-shrink-0" />
                     <span>{instagramHandle || 'Instagram'}</span>
@@ -737,9 +733,9 @@ export default function PublicLayout() {
                     <a
                       href={callHref}
                       onClick={() => trackPhoneClick('footer_cta')}
-                      className="btn-interactive inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[44px] rounded-xl border border-gold-light/45 bg-maroon/70 hover:bg-maroon text-white text-xs sm:text-sm font-semibold"
+                      className="btn-interactive inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[44px] rounded-xl border border-beige/55 bg-brown-mid hover:bg-brown-mid/80 text-white text-xs sm:text-sm font-semibold"
                     >
-                      <Phone className="w-4 h-4 text-gold-light" />
+                      <Phone className="w-4 h-4 text-beige" />
                       <span>Call Now</span>
                     </a>
                   )}
@@ -749,7 +745,7 @@ export default function PublicLayout() {
                       target="_blank"
                       rel="noopener noreferrer"
                       onClick={() => trackWhatsAppClick('footer_cta', location.pathname)}
-                      className="btn-interactive inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[44px] rounded-xl bg-gold-light hover:bg-ivory text-ink text-xs sm:text-sm font-bold"
+                      className="btn-interactive inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[44px] rounded-xl bg-beige hover:bg-cream text-ink text-xs sm:text-sm font-bold"
                     >
                       <MessageCircle className="w-4 h-4" />
                       <span>WhatsApp</span>
@@ -761,7 +757,7 @@ export default function PublicLayout() {
           </div>
 
           <div className="border-t border-white/10">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row items-center justify-between gap-1.5 text-xs text-ivory/65">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row items-center justify-between gap-1.5 text-xs text-beige/90">
               <span>
                 &copy; {new Date().getFullYear()} {shopName}. All rights reserved.
               </span>

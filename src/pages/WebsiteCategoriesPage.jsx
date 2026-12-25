@@ -316,7 +316,7 @@ export default function WebsiteCategoriesPage() {
           <button
             type="button"
             onClick={openCreateForm}
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 min-h-[44px] bg-maroon hover:bg-maroon-hover text-white font-semibold text-sm rounded-xl shadow-sm transition-colors cursor-pointer"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 min-h-[44px] bg-brown hover:bg-brown-mid text-white font-semibold text-sm rounded-xl shadow-sm transition-colors cursor-pointer"
           >
             <Plus className="w-4 h-4" /> Add Category
           </button>
@@ -324,13 +324,13 @@ export default function WebsiteCategoriesPage() {
       </div>
 
       {loadError && (
-        <div className="bg-ivory-soft border border-maroon/40 text-ink p-4 rounded-xl flex items-center gap-3 text-sm font-medium">
-          <AlertCircle className="w-5 h-5 text-maroon flex-shrink-0" />
+        <div className="bg-beige/40 border border-brown/40 text-ink p-4 rounded-xl flex items-center gap-3 text-sm font-medium">
+          <AlertCircle className="w-5 h-5 text-brown flex-shrink-0" />
           <span className="flex-1">{loadError}</span>
           <button
             type="button"
             onClick={loadCategories}
-            className="px-3.5 py-2 min-h-[44px] bg-surface border border-sand hover:bg-ivory rounded-lg text-xs font-semibold cursor-pointer"
+            className="px-3.5 py-2 min-h-[44px] bg-surface border border-beige hover:bg-cream rounded-lg text-xs font-semibold cursor-pointer"
           >
             Retry
           </button>
@@ -341,9 +341,9 @@ export default function WebsiteCategoriesPage() {
       {formOpen && (
         <form
           onSubmit={handleSubmit}
-          className="bg-surface rounded-xl border border-sand p-5 sm:p-7 shadow-sm space-y-6"
+          className="bg-surface rounded-xl border border-beige p-5 sm:p-7 shadow-sm space-y-6"
         >
-          <div className="flex items-center justify-between border-b border-sand pb-4">
+          <div className="flex items-center justify-between border-b border-beige pb-4">
             <div>
               <h2 className="font-display text-2xl font-bold text-ink">
                 {editingId ? 'Edit Category' : 'Add Category'}
@@ -355,7 +355,7 @@ export default function WebsiteCategoriesPage() {
             <button
               type="button"
               onClick={closeForm}
-              className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl text-ink-muted hover:text-maroon hover:bg-ivory-soft cursor-pointer"
+              className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl text-ink-muted hover:text-brown hover:bg-beige/40 cursor-pointer"
               aria-label="Close form"
             >
               <X className="w-5 h-5" />
@@ -363,8 +363,8 @@ export default function WebsiteCategoriesPage() {
           </div>
 
           {formError && (
-            <div className="bg-ivory-soft border border-maroon/40 text-ink p-3.5 rounded-xl flex items-center gap-2.5 text-sm font-medium">
-              <AlertCircle className="w-4 h-4 text-maroon flex-shrink-0" />
+            <div className="bg-beige/40 border border-brown/40 text-ink p-3.5 rounded-xl flex items-center gap-2.5 text-sm font-medium">
+              <AlertCircle className="w-4 h-4 text-brown flex-shrink-0" />
               <span>{formError}</span>
             </div>
           )}
@@ -375,27 +375,27 @@ export default function WebsiteCategoriesPage() {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label className="block text-sm font-semibold text-ink mb-1">
-                    Category Name <span className="text-maroon">*</span>
+                    Category Name <span className="text-brown">*</span>
                   </label>
                   <input
                     type="text"
                     value={formData.name}
                     onChange={handleNameChange}
                     placeholder="e.g. Bow Tie"
-                    className="w-full px-3.5 py-2.5 min-h-[44px] rounded-xl border border-sand text-base lg:text-sm text-ink focus:ring-2 focus:ring-maroon/25 focus:border-maroon focus:outline-none"
+                    className="w-full px-3.5 py-2.5 min-h-[44px] rounded-xl border border-beige text-base lg:text-sm text-ink focus:ring-2 focus:ring-brown/25 focus:border-brown focus:outline-none"
                   />
                 </div>
 
                 <div>
                   <label className="block text-sm font-semibold text-ink mb-1">
-                    URL Slug <span className="text-maroon">*</span>
+                    URL Slug <span className="text-brown">*</span>
                   </label>
                   <input
                     type="text"
                     value={formData.slug}
                     onChange={handleSlugChange}
                     placeholder="e.g. bow-tie"
-                    className="w-full px-3.5 py-2.5 min-h-[44px] rounded-xl border border-sand text-base lg:text-sm font-mono text-ink focus:ring-2 focus:ring-maroon/25 focus:border-maroon focus:outline-none"
+                    className="w-full px-3.5 py-2.5 min-h-[44px] rounded-xl border border-beige text-base lg:text-sm font-mono text-ink focus:ring-2 focus:ring-brown/25 focus:border-brown focus:outline-none"
                   />
                   <p className="text-[11px] text-ink-muted mt-1">
                     Route: <code>/collections/{formData.slug || 'category-slug'}</code>
@@ -413,7 +413,7 @@ export default function WebsiteCategoriesPage() {
                     onChange={(e) =>
                       setFormData((prev) => ({ ...prev, sort_order: e.target.value }))
                     }
-                    className="w-full px-3.5 py-2.5 min-h-[44px] rounded-xl border border-sand text-base lg:text-sm text-ink focus:ring-2 focus:ring-maroon/25 focus:border-maroon focus:outline-none"
+                    className="w-full px-3.5 py-2.5 min-h-[44px] rounded-xl border border-beige text-base lg:text-sm text-ink focus:ring-2 focus:ring-brown/25 focus:border-brown focus:outline-none"
                   />
                   <p className="text-[11px] text-ink-muted mt-1">
                     Lower numbers appear first across the storefront.
@@ -431,14 +431,14 @@ export default function WebsiteCategoriesPage() {
                     onClick={() =>
                       setFormData((prev) => ({ ...prev, is_active: !prev.is_active }))
                     }
-                    className="w-full px-3.5 py-2 min-h-[44px] rounded-xl border border-sand bg-ivory/70 flex items-center justify-between gap-3 cursor-pointer"
+                    className="w-full px-3.5 py-2 min-h-[44px] rounded-xl border border-beige bg-cream/70 flex items-center justify-between gap-3 cursor-pointer"
                   >
                     <span className="text-sm font-medium text-ink">
                       {formData.is_active ? 'Visible on website' : 'Hidden from website'}
                     </span>
                     <span
                       className={`relative inline-flex h-6 w-11 items-center rounded-full border transition-colors ${
-                        formData.is_active ? 'bg-maroon border-maroon' : 'bg-sand border-sand'
+                        formData.is_active ? 'bg-brown border-brown' : 'bg-beige border-beige'
                       }`}
                     >
                       <span
@@ -459,7 +459,7 @@ export default function WebsiteCategoriesPage() {
                   Upload a dedicated photograph for this category card, or leave blank to use a featured product photo or bespoke emblem.
                 </p>
                 <div className="flex flex-wrap items-center gap-2.5 pt-1">
-                  <label className="inline-flex items-center gap-2 px-4 py-2.5 min-h-[44px] rounded-xl bg-maroon-light hover:bg-maroon text-maroon hover:text-white border border-maroon-border text-sm font-semibold transition-colors cursor-pointer">
+                  <label className="inline-flex items-center gap-2 px-4 py-2.5 min-h-[44px] rounded-xl bg-cream hover:bg-brown text-brown hover:text-white border border-tan text-sm font-semibold transition-colors cursor-pointer">
                     {uploadingImage ? (
                       <Loader2 className="w-4 h-4 animate-spin" />
                     ) : (
@@ -487,7 +487,7 @@ export default function WebsiteCategoriesPage() {
                         setImageMeta(null)
                         handleRemoveImage()
                       }}
-                      className="inline-flex items-center gap-1.5 px-3.5 py-2.5 min-h-[44px] rounded-xl border border-sand bg-ivory hover:bg-ivory-soft hover:text-maroon hover:border-maroon/40 text-sm font-medium text-ink-muted transition-colors cursor-pointer"
+                      className="inline-flex items-center gap-1.5 px-3.5 py-2.5 min-h-[44px] rounded-xl border border-beige bg-cream hover:bg-beige/40 hover:text-brown hover:border-brown/40 text-sm font-medium text-ink-muted transition-colors cursor-pointer"
                     >
                       <Trash2 className="w-4 h-4" /> Remove Image
                     </button>
@@ -502,7 +502,7 @@ export default function WebsiteCategoriesPage() {
               <p className="text-xs font-bold uppercase tracking-wider text-ink-muted">
                 Collection Card Preview
               </p>
-              <div className="relative aspect-[4/5] max-w-[240px] rounded-2xl overflow-hidden border border-sand bg-maroon-deep shadow-xs">
+              <div className="relative aspect-[4/5] max-w-[240px] rounded-2xl overflow-hidden border border-beige bg-brown shadow-xs">
                 {previewImgUrl ? (
                   <img
                     src={previewImgUrl}
@@ -512,12 +512,12 @@ export default function WebsiteCategoriesPage() {
                 ) : (
                   <CategoryTileIcon slug={formData.slug} name={formData.name} />
                 )}
-                <div className="absolute inset-0 bg-gradient-to-t from-maroon-deep/90 via-maroon-deep/25 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#2B1D14]/90 via-[#4A2E1F]/25 to-transparent" />
                 <div className="absolute inset-x-0 bottom-0 p-4 text-white">
                   <h3 className="font-display text-xl font-bold leading-tight">
                     {formData.name.trim() || 'Category Name'}
                   </h3>
-                  <p className="text-xs text-gold-light font-medium mt-0.5">
+                  <p className="text-xs text-beige font-medium mt-0.5">
                     {formData.is_active ? 'Visible on storefront' : 'Hidden draft'}
                   </p>
                 </div>
@@ -525,18 +525,18 @@ export default function WebsiteCategoriesPage() {
             </div>
           </div>
 
-          <div className="pt-4 border-t border-sand flex flex-col sm:flex-row items-stretch sm:items-center justify-end gap-3">
+          <div className="pt-4 border-t border-beige flex flex-col sm:flex-row items-stretch sm:items-center justify-end gap-3">
             <button
               type="button"
               onClick={closeForm}
-              className="px-5 py-2.5 min-h-[44px] rounded-xl border border-sand bg-ivory-soft hover:bg-ivory text-ink font-semibold text-sm cursor-pointer"
+              className="px-5 py-2.5 min-h-[44px] rounded-xl border border-beige bg-beige/40 hover:bg-cream text-ink font-semibold text-sm cursor-pointer"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={saving || uploadingImage}
-              className="inline-flex items-center justify-center gap-2 px-6 py-2.5 min-h-[44px] rounded-xl bg-maroon hover:bg-maroon-hover text-white font-semibold text-sm shadow-sm disabled:opacity-50 cursor-pointer"
+              className="inline-flex items-center justify-center gap-2 px-6 py-2.5 min-h-[44px] rounded-xl bg-brown hover:bg-brown-mid text-white font-semibold text-sm shadow-sm disabled:opacity-50 cursor-pointer"
             >
               {saving && <Loader2 className="w-4 h-4 animate-spin" />}
               <span>{saving ? 'Saving...' : editingId ? 'Save Changes' : 'Create Category'}</span>
@@ -548,26 +548,26 @@ export default function WebsiteCategoriesPage() {
       {/* Categories List */}
       {loading ? (
         <div className="py-16 text-center">
-          <RefreshCw className="w-8 h-8 animate-spin text-maroon mx-auto mb-3" />
+          <RefreshCw className="w-8 h-8 animate-spin text-brown mx-auto mb-3" />
           <p className="text-sm text-ink-muted">Loading categories...</p>
         </div>
       ) : categories.length === 0 ? (
-        <div className="bg-surface border border-sand rounded-xl p-10 text-center space-y-3">
+        <div className="bg-surface border border-beige rounded-xl p-10 text-center space-y-3">
           <p className="font-display text-xl font-bold text-ink">No categories yet</p>
           <p className="text-sm text-ink-muted">Add your first storefront category to get started.</p>
         </div>
       ) : (
-        <div className="bg-surface rounded-xl border border-sand shadow-sm divide-y divide-sand overflow-hidden">
+        <div className="bg-surface rounded-xl border border-beige shadow-sm divide-y divide-beige overflow-hidden">
           {categories.map((cat, idx) => {
             const busy = actionBusyId === cat.id
             const thumbUrl = cat.image_url ? photoUrl(cat.image_url, 160) : resolveCategoryCoverUrl(cat) || ''
             return (
               <div
                 key={cat.id}
-                className="p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-ivory/40 transition-colors"
+                className="p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-cream/40 transition-colors"
               >
                 <div className="flex items-center gap-4 min-w-0">
-                  <div className="w-14 h-16 rounded-xl overflow-hidden border border-sand bg-maroon-deep flex-shrink-0">
+                  <div className="w-14 h-16 rounded-xl overflow-hidden border border-beige bg-brown flex-shrink-0">
                     {thumbUrl ? (
                       <img
                         src={thumbUrl}
@@ -587,8 +587,8 @@ export default function WebsiteCategoriesPage() {
                       <span
                         className={`px-2 py-0.5 rounded-full text-[11px] font-bold ${
                           cat.is_active !== false
-                            ? 'bg-emerald-50 text-emerald-800 border border-emerald-200'
-                            : 'bg-ivory-soft text-ink-muted border border-sand'
+                            ? 'bg-cream text-brown border border-tan'
+                            : 'bg-beige/40 text-ink-muted border border-beige'
                         }`}
                       >
                         {cat.is_active !== false ? 'Active' : 'Hidden'}
@@ -612,7 +612,7 @@ export default function WebsiteCategoriesPage() {
                     disabled={busy || idx === 0}
                     onClick={() => handleMove(idx, -1)}
                     aria-label={`Move ${cat.name} up`}
-                    className="p-2 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl border border-sand bg-ivory hover:border-maroon text-ink hover:text-maroon disabled:opacity-40 cursor-pointer"
+                    className="p-2 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl border border-beige bg-cream hover:border-brown text-ink hover:text-brown disabled:opacity-40 cursor-pointer"
                   >
                     <ArrowUp className="w-4 h-4" />
                   </button>
@@ -621,7 +621,7 @@ export default function WebsiteCategoriesPage() {
                     disabled={busy || idx === categories.length - 1}
                     onClick={() => handleMove(idx, 1)}
                     aria-label={`Move ${cat.name} down`}
-                    className="p-2 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl border border-sand bg-ivory hover:border-maroon text-ink hover:text-maroon disabled:opacity-40 cursor-pointer"
+                    className="p-2 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl border border-beige bg-cream hover:border-brown text-ink hover:text-brown disabled:opacity-40 cursor-pointer"
                   >
                     <ArrowDown className="w-4 h-4" />
                   </button>
@@ -629,7 +629,7 @@ export default function WebsiteCategoriesPage() {
                     type="button"
                     disabled={busy}
                     onClick={() => handleToggleActive(cat)}
-                    className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[44px] rounded-xl border border-sand bg-ivory hover:border-maroon text-xs font-semibold text-ink hover:text-maroon disabled:opacity-50 cursor-pointer"
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[44px] rounded-xl border border-beige bg-cream hover:border-brown text-xs font-semibold text-ink hover:text-brown disabled:opacity-50 cursor-pointer"
                   >
                     {cat.is_active !== false ? (
                       <>
@@ -645,7 +645,7 @@ export default function WebsiteCategoriesPage() {
                     type="button"
                     disabled={busy}
                     onClick={() => openEditForm(cat)}
-                    className="inline-flex items-center gap-1.5 px-4 py-2 min-h-[44px] rounded-xl bg-maroon-light hover:bg-maroon text-maroon hover:text-white border border-maroon-border text-xs font-semibold transition-colors disabled:opacity-50 cursor-pointer"
+                    className="inline-flex items-center gap-1.5 px-4 py-2 min-h-[44px] rounded-xl bg-cream hover:bg-brown text-brown hover:text-white border border-tan text-xs font-semibold transition-colors disabled:opacity-50 cursor-pointer"
                   >
                     <Edit3 className="w-4 h-4" /> Edit
                   </button>

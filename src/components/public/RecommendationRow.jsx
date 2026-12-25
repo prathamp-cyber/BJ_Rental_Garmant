@@ -29,7 +29,7 @@ export default function RecommendationRow({
   const showDesktopArrows = products.length > 4
 
   return (
-    <section className="pt-8 sm:pt-10 border-t border-sand space-y-5">
+    <section className="pt-8 sm:pt-10 border-t border-beige space-y-5">
       <Reveal>
         <div className="flex items-center justify-between gap-4">
           <div>
@@ -47,7 +47,7 @@ export default function RecommendationRow({
                 type="button"
                 onClick={() => scrollByStep(-1)}
                 aria-label={`Scroll ${title} left`}
-                className="w-9 h-9 rounded-full border border-sand bg-surface hover:border-maroon hover:text-maroon text-ink flex items-center justify-center transition-colors cursor-pointer"
+                className="w-9 h-9 rounded-full border border-beige bg-surface hover:border-brown hover:text-brown text-ink flex items-center justify-center transition-colors cursor-pointer"
               >
                 <ChevronLeft className="w-4 h-4" />
               </button>
@@ -55,7 +55,7 @@ export default function RecommendationRow({
                 type="button"
                 onClick={() => scrollByStep(1)}
                 aria-label={`Scroll ${title} right`}
-                className="w-9 h-9 rounded-full border border-sand bg-surface hover:border-maroon hover:text-maroon text-ink flex items-center justify-center transition-colors cursor-pointer"
+                className="w-9 h-9 rounded-full border border-beige bg-surface hover:border-brown hover:text-brown text-ink flex items-center justify-center transition-colors cursor-pointer"
               >
                 <ChevronRight className="w-4 h-4" />
               </button>

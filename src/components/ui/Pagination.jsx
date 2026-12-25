@@ -12,7 +12,7 @@ export default function Pagination({
   if (totalItems === 0 || totalPages <= 1) {
     if (totalItems > 0) {
       return (
-        <div className="flex items-center justify-between border border-sand bg-surface px-4 py-3 sm:px-6 rounded-xl shadow-sm text-xs sm:text-sm text-ink-muted">
+        <div className="flex items-center justify-between border border-beige bg-surface px-4 py-3 sm:px-6 rounded-xl shadow-sm text-xs sm:text-sm text-ink-muted">
           <span>
             Showing <strong className="font-semibold text-ink">1</strong> to{' '}
             <strong className="font-semibold text-ink">{totalItems}</strong> of{' '}
@@ -44,7 +44,7 @@ export default function Pagination({
   }
 
   return (
-    <div className="flex flex-col sm:flex-row items-center justify-between gap-4 border border-sand bg-surface px-4 py-3 sm:px-6 rounded-xl shadow-sm">
+    <div className="flex flex-col sm:flex-row items-center justify-between gap-4 border border-beige bg-surface px-4 py-3 sm:px-6 rounded-xl shadow-sm">
       {/* Items counter summary */}
       <div className="text-xs sm:text-sm text-ink-muted text-center sm:text-left">
         Showing <strong className="font-semibold text-ink">{startItem}</strong> to{' '}
@@ -58,7 +58,7 @@ export default function Pagination({
         <button
           onClick={() => onPageChange(currentPage - 1)}
           disabled={currentPage === 1 || loading}
-          className="inline-flex items-center justify-center min-h-[44px] min-w-[44px] px-3.5 py-2 text-xs sm:text-sm font-semibold text-ink bg-surface border border-sand rounded-xl hover:bg-ivory-soft disabled:opacity-50 disabled:cursor-not-allowed transition-colors cursor-pointer"
+          className="inline-flex items-center justify-center min-h-[44px] min-w-[44px] px-3.5 py-2 text-xs sm:text-sm font-semibold text-ink bg-surface border border-beige rounded-xl hover:bg-beige/40 disabled:opacity-50 disabled:cursor-not-allowed transition-colors cursor-pointer"
           aria-label="Previous Page"
         >
           <ChevronLeft className="w-4 h-4 mr-1" />
@@ -66,7 +66,7 @@ export default function Pagination({
         </button>
 
         {/* Mobile Current Page Indicator */}
-        <span className="flex sm:hidden text-xs font-semibold text-ink bg-ivory-soft px-3 py-2 rounded-lg border border-sand">
+        <span className="flex sm:hidden text-xs font-semibold text-ink bg-beige/40 px-3 py-2 rounded-lg border border-beige">
           Page {currentPage} of {totalPages}
         </span>
 
@@ -84,8 +84,8 @@ export default function Pagination({
                 disabled={loading}
                 className={`min-h-[44px] min-w-[44px] px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-xl transition-colors cursor-pointer ${
                   currentPage === page
-                    ? 'bg-maroon text-white shadow-sm'
-                    : 'text-ink bg-surface hover:bg-ivory-soft border border-sand'
+                    ? 'bg-brown text-white shadow-sm'
+                    : 'text-ink bg-surface hover:bg-beige/40 border border-beige'
                 }`}
               >
                 {page}
@@ -98,7 +98,7 @@ export default function Pagination({
         <button
           onClick={() => onPageChange(currentPage + 1)}
           disabled={currentPage === totalPages || loading}
-          className="inline-flex items-center justify-center min-h-[44px] min-w-[44px] px-3.5 py-2 text-xs sm:text-sm font-semibold text-ink bg-surface border border-sand rounded-xl hover:bg-ivory-soft disabled:opacity-50 disabled:cursor-not-allowed transition-colors cursor-pointer"
+          className="inline-flex items-center justify-center min-h-[44px] min-w-[44px] px-3.5 py-2 text-xs sm:text-sm font-semibold text-ink bg-surface border border-beige rounded-xl hover:bg-beige/40 disabled:opacity-50 disabled:cursor-not-allowed transition-colors cursor-pointer"
           aria-label="Next Page"
         >
           Next

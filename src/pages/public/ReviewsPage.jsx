@@ -33,7 +33,7 @@ function StarRow({ rating, sizeClass = 'w-4 h-4' }) {
         <Star
           key={star}
           className={`${sizeClass} ${
-            star <= rating ? 'fill-gold text-gold' : 'text-sand'
+            star <= rating ? 'fill-tan text-tan' : 'text-beige'
           }`}
           aria-hidden="true"
         />
@@ -211,7 +211,7 @@ export default function ReviewsPage() {
 
       {/* Page Heading */}
       <Reveal as="section" immediate className="text-center max-w-3xl mx-auto space-y-3">
-        <p className="text-[11px] font-bold uppercase tracking-[0.24em] text-gold-dark">
+        <p className="text-[11px] font-bold uppercase tracking-[0.24em] text-brown-mid">
           {shopName} · Testimonials
         </p>
         <h1 className="font-display text-3xl sm:text-5xl font-bold text-ink">
@@ -228,15 +228,15 @@ export default function ReviewsPage() {
       {hasApprovedReviews && (
         <Reveal
           as="section"
-          className="max-w-xl mx-auto bg-surface border border-sand rounded-2xl px-6 py-5 flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6 shadow-xs text-center sm:text-left"
+          className="max-w-xl mx-auto bg-surface border border-beige rounded-2xl px-6 py-5 flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6 shadow-xs text-center sm:text-left"
         >
           <div className="flex items-baseline gap-1.5">
-            <span className="font-display text-4xl font-bold text-maroon">
+            <span className="font-display text-4xl font-bold text-brown">
               {Number(summary.average_rating).toFixed(1)}
             </span>
             <span className="text-sm font-medium text-ink-muted">/ 5</span>
           </div>
-          <div className="hidden sm:block h-10 w-px bg-sand" aria-hidden="true" />
+          <div className="hidden sm:block h-10 w-px bg-beige" aria-hidden="true" />
           <div className="space-y-1">
             <StarRow rating={Math.round(Number(summary.average_rating))} sizeClass="w-5 h-5" />
             <p className="text-xs font-medium text-ink-muted">
@@ -254,33 +254,33 @@ export default function ReviewsPage() {
             {Array.from({ length: 3 }).map((_, i) => (
               <div
                 key={i}
-                className="bg-surface border border-sand rounded-2xl p-6 space-y-4 animate-pulse"
+                className="bg-surface border border-beige rounded-2xl p-6 space-y-4 animate-pulse"
               >
-                <div className="h-4 w-24 bg-ivory-soft rounded" />
+                <div className="h-4 w-24 bg-beige/40 rounded" />
                 <div className="space-y-2">
-                  <div className="h-3.5 w-full bg-ivory-soft rounded" />
-                  <div className="h-3.5 w-5/6 bg-ivory-soft rounded" />
+                  <div className="h-3.5 w-full bg-beige/40 rounded" />
+                  <div className="h-3.5 w-5/6 bg-beige/40 rounded" />
                 </div>
-                <div className="h-4 w-1/3 bg-ivory-soft rounded pt-2" />
+                <div className="h-4 w-1/3 bg-beige/40 rounded pt-2" />
               </div>
             ))}
           </div>
         ) : error ? (
-          <div className="max-w-lg mx-auto bg-ivory-soft border border-maroon/40 text-ink p-6 rounded-2xl text-center space-y-4">
-            <AlertCircle className="w-7 h-7 mx-auto text-maroon" />
+          <div className="max-w-lg mx-auto bg-beige/40 border border-brown/40 text-ink p-6 rounded-2xl text-center space-y-4">
+            <AlertCircle className="w-7 h-7 mx-auto text-brown" />
             <p className="text-sm font-medium">{error}</p>
             <button
               type="button"
               onClick={() => loadReviews(1, false)}
-              className="btn-interactive inline-flex items-center gap-2 px-5 py-2.5 min-h-[44px] rounded-xl bg-surface border border-sand hover:bg-ivory text-ink font-semibold text-sm cursor-pointer"
+              className="btn-interactive inline-flex items-center gap-2 px-5 py-2.5 min-h-[44px] rounded-xl bg-surface border border-beige hover:bg-cream text-ink font-semibold text-sm cursor-pointer"
             >
               <RefreshCw className="w-4 h-4" />
               Retry
             </button>
           </div>
         ) : reviews.length === 0 ? (
-          <div className="max-w-lg mx-auto bg-surface border border-sand rounded-2xl p-8 text-center space-y-3 shadow-xs">
-            <div className="w-12 h-12 rounded-full bg-maroon-light text-maroon flex items-center justify-center mx-auto">
+          <div className="max-w-lg mx-auto bg-surface border border-beige rounded-2xl p-8 text-center space-y-3 shadow-xs">
+            <div className="w-12 h-12 rounded-full bg-cream text-brown flex items-center justify-center mx-auto">
               <MessageSquareQuote className="w-6 h-6" />
             </div>
             <h2 className="font-display text-2xl font-bold text-ink">
@@ -297,7 +297,7 @@ export default function ReviewsPage() {
               {reviews.map((review) => (
                 <article
                   key={review.id}
-                  className="bg-surface border border-sand rounded-2xl p-6 shadow-xs flex flex-col justify-between gap-4"
+                  className="bg-surface border border-beige rounded-2xl p-6 shadow-xs flex flex-col justify-between gap-4"
                 >
                   <div className="space-y-3">
                     <StarRow rating={review.rating} />
@@ -305,7 +305,7 @@ export default function ReviewsPage() {
                       &ldquo;{review.review_text}&rdquo;
                     </p>
                   </div>
-                  <div className="pt-3 border-t border-sand/70 flex items-center justify-between gap-2">
+                  <div className="pt-3 border-t border-beige/70 flex items-center justify-between gap-2">
                     <span className="font-display text-base font-bold text-ink truncate">
                       {review.customer_name}
                     </span>
@@ -323,7 +323,7 @@ export default function ReviewsPage() {
                   type="button"
                   disabled={loadingMore}
                   onClick={() => loadReviews(page + 1, true)}
-                  className="btn-interactive inline-flex items-center justify-center px-6 py-2.5 min-h-[44px] rounded-xl border border-maroon text-maroon hover:bg-maroon hover:text-white text-sm font-semibold disabled:opacity-50 cursor-pointer"
+                  className="btn-interactive inline-flex items-center justify-center px-6 py-2.5 min-h-[44px] rounded-xl border border-brown text-brown hover:bg-brown hover:text-white text-sm font-semibold disabled:opacity-50 cursor-pointer"
                 >
                   {loadingMore ? 'Loading...' : 'Load more reviews'}
                 </button>
@@ -337,10 +337,10 @@ export default function ReviewsPage() {
       <Reveal
         as="section"
         aria-label="Write a review"
-        className="max-w-2xl mx-auto bg-surface border border-sand rounded-2xl p-6 sm:p-8 shadow-xs space-y-5"
+        className="max-w-2xl mx-auto bg-surface border border-beige rounded-2xl p-6 sm:p-8 shadow-xs space-y-5"
       >
         <div className="space-y-1">
-          <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-gold-dark">
+          <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-brown-mid">
             Share Your Feedback
           </p>
           <h2 className="font-display text-2xl sm:text-3xl font-bold text-ink">
@@ -354,9 +354,9 @@ export default function ReviewsPage() {
         {submitError && (
           <div
             role="alert"
-            className="bg-ivory-soft border border-maroon/40 text-ink p-3.5 rounded-xl flex items-center gap-2.5 text-sm font-medium"
+            className="bg-beige/40 border border-brown/40 text-ink p-3.5 rounded-xl flex items-center gap-2.5 text-sm font-medium"
           >
-            <AlertCircle className="w-4 h-4 text-maroon flex-shrink-0" />
+            <AlertCircle className="w-4 h-4 text-brown flex-shrink-0" />
             <span>{submitError}</span>
           </div>
         )}
@@ -381,7 +381,7 @@ export default function ReviewsPage() {
                 htmlFor="review-customer-name"
                 className="block text-sm font-semibold text-ink mb-1"
               >
-                Your Name <span className="text-maroon">*</span>
+                Your Name <span className="text-brown">*</span>
               </label>
               <input
                 id="review-customer-name"
@@ -392,13 +392,13 @@ export default function ReviewsPage() {
                 value={customerName}
                 onChange={(e) => setCustomerName(e.target.value)}
                 placeholder="e.g. Aarav Patel"
-                className="w-full px-3.5 py-2.5 min-h-[44px] rounded-lg border border-sand bg-ivory/40 text-base sm:text-sm text-ink focus:ring-2 focus:ring-maroon/15 focus:border-maroon focus:outline-none"
+                className="w-full px-3.5 py-2.5 min-h-[44px] rounded-lg border border-beige bg-cream/40 text-base sm:text-sm text-ink focus:ring-2 focus:ring-brown/15 focus:border-brown focus:outline-none"
               />
             </div>
 
             <div>
               <span className="block text-sm font-semibold text-ink mb-1">
-                Rating <span className="text-maroon">*</span>
+                Rating <span className="text-brown">*</span>
               </span>
               <div
                 role="radiogroup"
@@ -417,11 +417,11 @@ export default function ReviewsPage() {
                       onClick={() => setRating(star)}
                       onMouseEnter={() => setHoverRating(star)}
                       onMouseLeave={() => setHoverRating(0)}
-                      className="p-1.5 min-w-[40px] min-h-[40px] flex items-center justify-center rounded-lg hover:bg-ivory-soft cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+                      className="p-1.5 min-w-[40px] min-h-[40px] flex items-center justify-center rounded-lg hover:bg-beige/40 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tan"
                     >
                       <Star
                         className={`w-6 h-6 transition-colors ${
-                          active ? 'fill-gold text-gold' : 'text-sand'
+                          active ? 'fill-tan text-tan' : 'text-beige'
                         }`}
                       />
                     </button>
@@ -434,7 +434,7 @@ export default function ReviewsPage() {
 
           <div>
             <label htmlFor="review-text" className="block text-sm font-semibold text-ink mb-1">
-              Your Review <span className="text-maroon">*</span>
+              Your Review <span className="text-brown">*</span>
             </label>
             <textarea
               id="review-text"
@@ -445,7 +445,7 @@ export default function ReviewsPage() {
               value={reviewText}
               onChange={(e) => setReviewText(e.target.value)}
               placeholder="Tell us about your outfit, fitting experience, or showroom visit..."
-              className="w-full px-3.5 py-2.5 rounded-lg border border-sand bg-ivory/40 text-base sm:text-sm text-ink focus:ring-2 focus:ring-maroon/15 focus:border-maroon focus:outline-none"
+              className="w-full px-3.5 py-2.5 rounded-lg border border-beige bg-cream/40 text-base sm:text-sm text-ink focus:ring-2 focus:ring-brown/15 focus:border-brown focus:outline-none"
             />
             <p className="text-[11px] text-ink-muted mt-1 text-right tabular-nums">
               {reviewText.trim().length} / 1000
@@ -463,7 +463,7 @@ export default function ReviewsPage() {
               value={contactInfo}
               onChange={(e) => setContactInfo(e.target.value)}
               placeholder="Optional for showroom verification only"
-              className="w-full px-3.5 py-2.5 min-h-[44px] rounded-lg border border-sand bg-ivory/40 text-base sm:text-sm text-ink focus:ring-2 focus:ring-maroon/15 focus:border-maroon focus:outline-none"
+              className="w-full px-3.5 py-2.5 min-h-[44px] rounded-lg border border-beige bg-cream/40 text-base sm:text-sm text-ink focus:ring-2 focus:ring-brown/15 focus:border-brown focus:outline-none"
             />
           </div>
 
@@ -471,7 +471,7 @@ export default function ReviewsPage() {
             <button
               type="submit"
               disabled={submitting}
-              className="btn-interactive w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 min-h-[44px] rounded-xl bg-maroon hover:bg-maroon-hover text-white text-sm font-semibold shadow-xs disabled:opacity-50 cursor-pointer"
+              className="btn-interactive w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 min-h-[44px] rounded-xl bg-brown hover:bg-brown-mid text-white text-sm font-semibold shadow-xs disabled:opacity-50 cursor-pointer"
             >
               <Send className="w-4 h-4" />
               <span>{submitting ? 'Submitting...' : 'Submit Review'}</span>

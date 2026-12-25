@@ -530,14 +530,14 @@ export default function CollectionsPage() {
         onChange={(e) => setSearchInput(e.target.value)}
         placeholder="Search bridal outfits, cholis, gowns, Indo-Western sarees..."
         aria-label="Search garments and accessories"
-        className="w-full pl-10 pr-11 py-2 min-h-[44px] md:min-h-[40px] rounded-lg border border-sand bg-surface text-base md:text-sm text-ink transition-colors hover:border-maroon/40 focus:ring-2 focus:ring-maroon/15 focus:border-maroon focus:outline-none"
+        className="w-full pl-10 pr-11 py-2 min-h-[44px] md:min-h-[40px] rounded-lg border border-beige bg-surface text-base md:text-sm text-ink transition-colors hover:border-brown/40 focus:ring-2 focus:ring-brown/15 focus:border-brown focus:outline-none"
       />
       {searchInput && (
         <button
           type="button"
           onClick={() => setSearchInput('')}
           aria-label="Clear search"
-          className="btn-interactive absolute right-0.5 top-1/2 -translate-y-1/2 min-w-[44px] min-h-[44px] md:min-h-[40px] flex items-center justify-center text-ink-muted hover:text-maroon cursor-pointer"
+          className="btn-interactive absolute right-0.5 top-1/2 -translate-y-1/2 min-w-[44px] min-h-[44px] md:min-h-[40px] flex items-center justify-center text-ink-muted hover:text-brown cursor-pointer"
         >
           <X className="w-4 h-4" />
         </button>
@@ -565,7 +565,7 @@ export default function CollectionsPage() {
 
       {/* Page Heading */}
       <Reveal as="section" immediate className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-7 sm:pt-10 pb-4 sm:pb-6 text-center space-y-2.5">
-        <p className="text-[11px] font-bold uppercase tracking-[0.24em] text-gold-dark">
+        <p className="text-[11px] font-bold uppercase tracking-[0.24em] text-brown-mid">
           {shopName} · Buy or Rent
         </p>
         <h1 className="font-display text-3xl sm:text-5xl font-bold text-ink">
@@ -581,7 +581,7 @@ export default function CollectionsPage() {
           <div className="pt-1">
             <Link
               to={categorySeoMeta.guideTo}
-              className="cta-arrow-group inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-maroon hover:text-maroon-hover min-h-[44px]"
+              className="cta-arrow-group inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-brown hover:text-brown-mid min-h-[44px]"
             >
               <span>{categorySeoMeta.guideLabel}</span>
               <ArrowRight className="w-3.5 h-3.5 cta-arrow" />
@@ -602,7 +602,7 @@ export default function CollectionsPage() {
             renderHeader={({ navButtons }) => (
               <div className="flex items-center justify-between gap-3">
                 <div>
-                  <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-gold-dark">
+                  <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-brown-mid">
                     Explore by Category
                   </p>
                   <p className="text-xs text-ink-muted mt-0.5">
@@ -617,7 +617,7 @@ export default function CollectionsPage() {
       )}
 
       {/* Mobile Sticky Search Bar Only — other filters scroll naturally */}
-      <div className="md:hidden sticky top-[calc(var(--header-h)+env(safe-area-inset-top))] z-30 bg-ivory/95 backdrop-blur-md border-y border-sand shadow-[0_6px_16px_-12px_rgba(42,26,29,0.16)]">
+      <div className="md:hidden sticky top-[calc(var(--header-h)+env(safe-area-inset-top))] z-30 bg-cream/95 backdrop-blur-md border-y border-beige shadow-[0_6px_16px_-12px_rgba(43, 29, 20,0.16)]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-2.5">
           {renderSearchField()}
         </div>
@@ -626,7 +626,7 @@ export default function CollectionsPage() {
       {/* Filter Toolbar: scrolls normally on mobile; sticky compact bar preserved on desktop */}
       <div
         id="collections-catalogue"
-        className="bg-ivory border-b border-sand md:sticky md:top-[calc(var(--header-h)+env(safe-area-inset-top))] md:z-30 md:bg-ivory/95 md:backdrop-blur-md md:border-y transition-[top] duration-[350ms] ease-[cubic-bezier(.22,.61,.36,1)]"
+        className="bg-cream border-b border-beige md:sticky md:top-[calc(var(--header-h)+env(safe-area-inset-top))] md:z-30 md:bg-cream/95 md:backdrop-blur-md md:border-y transition-[top] duration-[350ms] ease-[cubic-bezier(.22,.61,.36,1)]"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-2.5 md:gap-3 items-center">
@@ -644,7 +644,7 @@ export default function CollectionsPage() {
                   aria-label="Category"
                   value={activeCategory}
                   onChange={(e) => handleCategorySelect(e.target.value)}
-                  className="w-full appearance-none pl-3.5 pr-9 py-2 min-h-[44px] md:min-h-[40px] rounded-lg border border-sand bg-surface text-base md:text-sm font-medium text-ink transition-colors hover:border-maroon/40 focus:ring-2 focus:ring-maroon/15 focus:border-maroon focus:outline-none cursor-pointer truncate"
+                  className="w-full appearance-none pl-3.5 pr-9 py-2 min-h-[44px] md:min-h-[40px] rounded-lg border border-beige bg-surface text-base md:text-sm font-medium text-ink transition-colors hover:border-brown/40 focus:ring-2 focus:ring-brown/15 focus:border-brown focus:outline-none cursor-pointer truncate"
                 >
                   <option value="ALL">All Categories</option>
                   {categories.map((cat) => (
@@ -665,7 +665,7 @@ export default function CollectionsPage() {
               <div
                 role="radiogroup"
                 aria-label="Filter collections by Buy or Rent"
-                className="grid grid-cols-3 w-full md:w-auto p-1 rounded-lg bg-ivory-soft border border-sand"
+                className="grid grid-cols-3 w-full md:w-auto p-1 rounded-lg bg-beige/40 border border-beige"
               >
                 {[
                   { value: 'all', label: 'All' },
@@ -696,9 +696,9 @@ export default function CollectionsPage() {
                       tabIndex={selected ? 0 : -1}
                       onClick={() => handleModeSelect(opt.value)}
                       onKeyDown={handleKeyDown}
-                      className={`inline-flex items-center justify-center gap-1.5 px-3 sm:px-4 py-2 min-h-[40px] md:min-h-[34px] rounded-md text-xs font-semibold tracking-wide transition-colors cursor-pointer whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-1 ${
+                      className={`inline-flex items-center justify-center gap-1.5 px-3 sm:px-4 py-2 min-h-[40px] md:min-h-[34px] rounded-md text-xs font-semibold tracking-wide transition-colors cursor-pointer whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tan focus-visible:ring-offset-1 ${
                         selected
-                          ? 'bg-maroon text-white'
+                          ? 'bg-brown text-white'
                           : 'text-ink-muted hover:text-ink'
                       }`}
                     >
@@ -706,7 +706,7 @@ export default function CollectionsPage() {
                       {count !== null && (
                         <span
                           className={`text-[11px] font-normal tabular-nums ${
-                            selected ? 'text-gold-light' : 'text-ink-muted/75'
+                            selected ? 'text-beige' : 'text-ink-muted/75'
                           }`}
                         >
                           {count}
@@ -743,10 +743,10 @@ export default function CollectionsPage() {
                     aria-expanded={desktopSizeOpen}
                     aria-label="Filter by garment size"
                     onClick={() => setDesktopSizeOpen((prev) => !prev)}
-                    className={`w-full flex items-center justify-between gap-2 pl-3 pr-2.5 py-2 min-h-[40px] rounded-lg border text-sm font-medium transition-colors cursor-pointer min-w-0 focus:outline-none focus:ring-2 focus:ring-maroon/15 ${
+                    className={`w-full flex items-center justify-between gap-2 pl-3 pr-2.5 py-2 min-h-[40px] rounded-lg border text-sm font-medium transition-colors cursor-pointer min-w-0 focus:outline-none focus:ring-2 focus:ring-brown/15 ${
                       selectedSizes.length > 0
-                        ? 'border-maroon/50 bg-maroon-light/40 text-maroon font-semibold'
-                        : 'border-sand bg-surface text-ink hover:border-maroon/40'
+                        ? 'border-brown/50 bg-beige/50 text-brown font-semibold'
+                        : 'border-beige bg-surface text-ink hover:border-brown/40'
                     }`}
                   >
                     <span className="truncate">
@@ -759,7 +759,7 @@ export default function CollectionsPage() {
                     <ChevronDown
                       aria-hidden="true"
                       className={`w-4 h-4 flex-shrink-0 transition-transform duration-200 ${
-                        desktopSizeOpen ? 'rotate-180 text-maroon' : 'text-ink-muted'
+                        desktopSizeOpen ? 'rotate-180 text-brown' : 'text-ink-muted'
                       }`}
                     />
                   </button>
@@ -769,7 +769,7 @@ export default function CollectionsPage() {
                   <div
                     role="region"
                     aria-label="Select available sizes"
-                    className="absolute right-0 mt-2 w-72 rounded-xl border border-sand bg-surface shadow-xl p-3.5 z-40 space-y-3"
+                    className="absolute right-0 mt-2 w-72 rounded-xl border border-beige bg-surface shadow-xl p-3.5 z-40 space-y-3"
                   >
                     <div className="flex items-center justify-between">
                       <span className="text-[11px] font-bold uppercase tracking-[0.16em] text-ink-muted">
@@ -779,7 +779,7 @@ export default function CollectionsPage() {
                         <button
                           type="button"
                           onClick={handleClearSizes}
-                          className="text-xs font-semibold text-maroon hover:underline cursor-pointer"
+                          className="text-xs font-semibold text-brown hover:underline cursor-pointer"
                         >
                           Clear
                         </button>
@@ -799,8 +799,8 @@ export default function CollectionsPage() {
                             onClick={() => handleSizeToggle(opt.value)}
                             className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 min-h-[34px] rounded-lg border text-xs font-medium transition-colors cursor-pointer ${
                               checked
-                                ? 'border-maroon bg-maroon text-ivory font-semibold shadow-xs'
-                                : 'border-sand bg-ivory-soft/50 text-ink hover:border-maroon/45 hover:text-maroon'
+                                ? 'border-brown bg-brown text-cream font-semibold shadow-xs'
+                                : 'border-beige bg-beige/40 text-ink hover:border-brown/45 hover:text-brown'
                             }`}
                           >
                             {checked && <Check className="w-3 h-3 flex-shrink-0" />}
@@ -808,7 +808,7 @@ export default function CollectionsPage() {
                             {typeof opt.count === 'number' && (
                               <span
                                 className={`text-[10px] tabular-nums ${
-                                  checked ? 'text-gold-light' : 'text-ink-muted'
+                                  checked ? 'text-beige' : 'text-ink-muted'
                                 }`}
                               >
                                 {opt.count}
@@ -819,12 +819,12 @@ export default function CollectionsPage() {
                       })}
                     </div>
 
-                    <div className="pt-2 border-t border-sand/70 flex items-center justify-between text-[11px] text-ink-muted">
+                    <div className="pt-2 border-t border-beige/70 flex items-center justify-between text-[11px] text-ink-muted">
                       <span>Matches any selected size</span>
                       <button
                         type="button"
                         onClick={() => setDesktopSizeOpen(false)}
-                        className="font-semibold text-maroon hover:underline cursor-pointer"
+                        className="font-semibold text-brown hover:underline cursor-pointer"
                       >
                         Done
                       </button>
@@ -845,8 +845,8 @@ export default function CollectionsPage() {
                     onClick={() => setMobileSizeOpen((prev) => !prev)}
                     className={`flex-1 flex items-center justify-between px-3.5 py-2 min-h-[44px] rounded-lg border text-sm font-medium transition-colors cursor-pointer ${
                       selectedSizes.length > 0
-                        ? 'border-maroon/50 bg-maroon-light/40 text-maroon font-semibold'
-                        : 'border-sand bg-surface text-ink'
+                        ? 'border-brown/50 bg-beige/50 text-brown font-semibold'
+                        : 'border-beige bg-surface text-ink'
                     }`}
                   >
                     <span className="inline-flex items-center gap-2 truncate">
@@ -868,7 +868,7 @@ export default function CollectionsPage() {
                     <button
                       type="button"
                       onClick={handleClearSizes}
-                      className="px-3 min-h-[44px] text-xs font-semibold text-maroon hover:underline cursor-pointer flex-shrink-0"
+                      className="px-3 min-h-[44px] text-xs font-semibold text-brown hover:underline cursor-pointer flex-shrink-0"
                     >
                       Clear
                     </button>
@@ -878,7 +878,7 @@ export default function CollectionsPage() {
                 {mobileSizeOpen && (
                   <div
                     id="mobile-size-filter-panel"
-                    className="mt-2 p-3 rounded-xl border border-sand bg-surface space-y-2"
+                    className="mt-2 p-3 rounded-xl border border-beige bg-surface space-y-2"
                   >
                     <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-ink-muted">
                       Available Sizes
@@ -896,8 +896,8 @@ export default function CollectionsPage() {
                             onClick={() => handleSizeToggle(opt.value)}
                             className={`inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[38px] rounded-lg border text-xs font-semibold transition-colors cursor-pointer ${
                               checked
-                                ? 'border-maroon bg-maroon text-ivory shadow-xs'
-                                : 'border-sand bg-ivory-soft/60 text-ink hover:border-maroon/45'
+                                ? 'border-brown bg-brown text-cream shadow-xs'
+                                : 'border-beige bg-beige/40 text-ink hover:border-brown/45'
                             }`}
                           >
                             {checked && <Check className="w-3 h-3 flex-shrink-0" />}
@@ -905,7 +905,7 @@ export default function CollectionsPage() {
                             {typeof opt.count === 'number' && (
                               <span
                                 className={`text-[10px] tabular-nums ${
-                                  checked ? 'text-gold-light' : 'text-ink-muted'
+                                  checked ? 'text-beige' : 'text-ink-muted'
                                 }`}
                               >
                                 ({opt.count})
@@ -939,7 +939,7 @@ export default function CollectionsPage() {
                     aria-label="Sort products"
                     value={activeSort}
                     onChange={(e) => updateQueryParam('sort', e.target.value)}
-                    className="appearance-none pl-3 pr-8 py-2 min-h-[44px] md:min-h-[40px] rounded-lg border border-sand bg-surface text-base md:text-sm font-medium text-ink transition-colors hover:border-maroon/40 focus:ring-2 focus:ring-maroon/15 focus:border-maroon focus:outline-none cursor-pointer"
+                    className="appearance-none pl-3 pr-8 py-2 min-h-[44px] md:min-h-[40px] rounded-lg border border-beige bg-surface text-base md:text-sm font-medium text-ink transition-colors hover:border-brown/40 focus:ring-2 focus:ring-brown/15 focus:border-brown focus:outline-none cursor-pointer"
                   >
                     <option value="featured">Curated Order</option>
                     <option value="newest">Latest</option>
@@ -960,14 +960,14 @@ export default function CollectionsPage() {
 
           {/* Active Size & Filter Chips */}
           {(selectedSizes.length > 0 || urlSearch || activeMode !== 'all') && (
-            <div className="mt-2.5 pt-2.5 border-t border-sand/60 flex flex-wrap items-center gap-1.5">
+            <div className="mt-2.5 pt-2.5 border-t border-beige/60 flex flex-wrap items-center gap-1.5">
               {selectedSizes.map((sz) => (
                 <button
                   key={sz}
                   type="button"
                   onClick={() => handleSizeToggle(sz)}
                   aria-label={`Remove size filter ${sz}`}
-                  className="inline-flex items-center gap-1.5 px-2.5 py-1 min-h-[30px] rounded-full bg-maroon-light text-maroon border border-maroon-border text-xs font-semibold hover:bg-maroon/15 transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-2.5 py-1 min-h-[30px] rounded-full bg-cream text-brown border border-tan text-xs font-semibold hover:bg-brown/15 transition-colors cursor-pointer"
                 >
                   <span>Size: {sz}</span>
                   <X className="w-3 h-3" />
@@ -976,7 +976,7 @@ export default function CollectionsPage() {
               <button
                 type="button"
                 onClick={handleClearFilters}
-                className="text-xs font-semibold text-ink-muted hover:text-maroon underline underline-offset-2 px-2 py-1 min-h-[30px] cursor-pointer"
+                className="text-xs font-semibold text-ink-muted hover:text-brown underline underline-offset-2 px-2 py-1 min-h-[30px] cursor-pointer"
               >
                 Clear all
               </button>
@@ -1000,37 +1000,37 @@ export default function CollectionsPage() {
             {Array.from({ length: skeletonCount }).map((_, i) => (
               <div
                 key={i}
-                className="rounded-2xl border border-sand bg-surface overflow-hidden animate-pulse"
+                className="rounded-2xl border border-beige bg-surface overflow-hidden animate-pulse"
               >
-                <div className="aspect-[4/5] bg-ivory-soft" />
+                <div className="aspect-[4/5] bg-beige/40" />
                 <div className="p-4 space-y-2">
-                  <div className="h-3 w-1/3 bg-ivory-soft rounded" />
-                  <div className="h-5 w-3/4 bg-ivory-soft rounded" />
+                  <div className="h-3 w-1/3 bg-beige/40 rounded" />
+                  <div className="h-5 w-3/4 bg-beige/40 rounded" />
                 </div>
               </div>
             ))}
           </div>
         ) : error ? (
-          <div className="collections-grid-enter max-w-lg mx-auto bg-ivory-soft border border-maroon/40 text-ink p-6 rounded-2xl text-center space-y-4">
-            <AlertCircle className="w-8 h-8 mx-auto text-maroon" />
+          <div className="collections-grid-enter max-w-lg mx-auto bg-beige/40 border border-brown/40 text-ink p-6 rounded-2xl text-center space-y-4">
+            <AlertCircle className="w-8 h-8 mx-auto text-brown" />
             <p className="text-sm font-medium">{error}</p>
             <button
               type="button"
               onClick={() => fetchProductsPage(1, false, { forceRevalidate: true })}
-              className="btn-interactive inline-flex items-center gap-2 px-5 py-2.5 min-h-[44px] rounded-xl bg-surface border border-sand hover:bg-ivory text-ink font-semibold text-sm cursor-pointer"
+              className="btn-interactive inline-flex items-center gap-2 px-5 py-2.5 min-h-[44px] rounded-xl bg-surface border border-beige hover:bg-cream text-ink font-semibold text-sm cursor-pointer"
             >
               <RefreshCw className="w-4 h-4" />
               Retry
             </button>
           </div>
         ) : products.length === 0 ? (
-          <div className="collections-grid-enter max-w-lg mx-auto bg-surface border border-sand rounded-2xl p-8 sm:p-10 text-center space-y-4 shadow-xs">
+          <div className="collections-grid-enter max-w-lg mx-auto bg-surface border border-beige rounded-2xl p-8 sm:p-10 text-center space-y-4 shadow-xs">
             {matchedCategory ? (
-              <div className="w-16 h-16 rounded-full overflow-hidden border border-gold/40 mx-auto shadow-xs">
+              <div className="w-16 h-16 rounded-full overflow-hidden border border-tan/40 mx-auto shadow-xs">
                 <CategoryTileIcon slug={matchedCategory.slug} name={matchedCategory.name} />
               </div>
             ) : (
-              <div className="w-12 h-12 rounded-full bg-maroon-light text-maroon flex items-center justify-center mx-auto">
+              <div className="w-12 h-12 rounded-full bg-cream text-brown flex items-center justify-center mx-auto">
                 <Shirt className="w-6 h-6" />
               </div>
             )}
@@ -1052,7 +1052,7 @@ export default function CollectionsPage() {
               <button
                 type="button"
                 onClick={handleClearFilters}
-                className="btn-interactive inline-flex items-center justify-center px-5 py-2.5 min-h-[44px] rounded-xl bg-maroon hover:bg-maroon-hover text-white text-sm font-semibold cursor-pointer"
+                className="btn-interactive inline-flex items-center justify-center px-5 py-2.5 min-h-[44px] rounded-xl bg-brown hover:bg-brown-mid text-white text-sm font-semibold cursor-pointer"
               >
                 View All Collections
               </button>
@@ -1061,9 +1061,9 @@ export default function CollectionsPage() {
                   href={waHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn-interactive inline-flex items-center justify-center gap-2 px-5 py-2.5 min-h-[44px] rounded-xl border border-sand bg-ivory hover:bg-ivory-soft text-ink text-sm font-semibold"
+                  className="btn-interactive inline-flex items-center justify-center gap-2 px-5 py-2.5 min-h-[44px] rounded-xl border border-beige bg-cream hover:bg-beige/40 text-ink text-sm font-semibold"
                 >
-                  <MessageCircle className="w-4 h-4 text-maroon" />
+                  <MessageCircle className="w-4 h-4 text-brown" />
                   <span>Enquire on WhatsApp</span>
                 </a>
               )}
@@ -1088,14 +1088,14 @@ export default function CollectionsPage() {
                 {loadMoreError && (
                   <div
                     role="alert"
-                    className="max-w-md mx-auto bg-ivory-soft border border-maroon/40 text-ink px-4 py-3 rounded-xl flex items-center justify-between gap-3 text-xs sm:text-sm"
+                    className="max-w-md mx-auto bg-beige/40 border border-brown/40 text-ink px-4 py-3 rounded-xl flex items-center justify-between gap-3 text-xs sm:text-sm"
                   >
                     <span className="text-left font-medium">{loadMoreError}</span>
                     <button
                       type="button"
                       onClick={() => fetchProductsPage(page + 1, true)}
                       disabled={loadingMore}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface border border-sand hover:bg-ivory text-ink font-semibold flex-shrink-0 cursor-pointer"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface border border-beige hover:bg-cream text-ink font-semibold flex-shrink-0 cursor-pointer"
                     >
                       <RefreshCw className="w-3.5 h-3.5" />
                       Retry
@@ -1107,7 +1107,7 @@ export default function CollectionsPage() {
                     type="button"
                     disabled={loadingMore}
                     onClick={() => fetchProductsPage(page + 1, true)}
-                    className="btn-interactive inline-flex items-center justify-center gap-2 px-7 py-3 min-h-[44px] rounded-full border border-maroon text-maroon hover:bg-maroon hover:text-white font-semibold text-sm disabled:opacity-50 cursor-pointer"
+                    className="btn-interactive inline-flex items-center justify-center gap-2 px-7 py-3 min-h-[44px] rounded-full border border-brown text-brown hover:bg-brown hover:text-white font-semibold text-sm disabled:opacity-50 cursor-pointer"
                   >
                     {loadingMore ? 'Loading more...' : `Load more (${totalCount - products.length} left)`}
                   </button>

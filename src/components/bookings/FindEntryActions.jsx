@@ -98,11 +98,11 @@ export function PaymentActionDrawer({ booking, onUpdated, onClose }) {
   return (
     <form
       onSubmit={handleSubmit}
-      className="mt-3 pt-3 border-t border-sand bg-ivory/70 rounded-xl p-3.5 sm:p-4 space-y-3"
+      className="mt-3 pt-3 border-t border-beige bg-cream/70 rounded-xl p-3.5 sm:p-4 space-y-3"
     >
       <div className="flex items-center justify-between gap-2">
         <div className="flex items-center gap-1.5 text-sm font-bold text-ink">
-          <IndianRupee className="w-4 h-4 text-maroon" />
+          <IndianRupee className="w-4 h-4 text-brown" />
           Record Payment
         </div>
         <button
@@ -122,8 +122,8 @@ export function PaymentActionDrawer({ booking, onUpdated, onClose }) {
             onClick={() => setTarget('charges')}
             className={`px-3 py-2 rounded-lg text-xs font-semibold border text-left cursor-pointer transition-colors ${
               target === 'charges'
-                ? 'bg-maroon text-white border-maroon'
-                : 'bg-surface text-ink border-sand hover:bg-ivory-soft'
+                ? 'bg-brown text-white border-brown'
+                : 'bg-surface text-ink border-beige hover:bg-beige/40'
             }`}
           >
             Bill Balance ({formatBillInr(balanceDue)})
@@ -133,8 +133,8 @@ export function PaymentActionDrawer({ booking, onUpdated, onClose }) {
             onClick={() => setTarget('deposit')}
             className={`px-3 py-2 rounded-lg text-xs font-semibold border text-left cursor-pointer transition-colors ${
               target === 'deposit'
-                ? 'bg-maroon text-white border-maroon'
-                : 'bg-surface text-ink border-sand hover:bg-ivory-soft'
+                ? 'bg-brown text-white border-brown'
+                : 'bg-surface text-ink border-beige hover:bg-beige/40'
             }`}
           >
             Deposit ({formatBillInr(pendingDeposit)})
@@ -145,9 +145,9 @@ export function PaymentActionDrawer({ booking, onUpdated, onClose }) {
       {errorMsg && (
         <div
           role="alert"
-          className="flex items-start gap-2 rounded-lg bg-ivory-soft border border-maroon/40 px-3 py-2 text-xs font-semibold text-ink"
+          className="flex items-start gap-2 rounded-lg bg-beige/40 border border-brown/40 px-3 py-2 text-xs font-semibold text-ink"
         >
-          <AlertCircle className="w-4 h-4 text-maroon shrink-0 mt-0.5" />
+          <AlertCircle className="w-4 h-4 text-brown shrink-0 mt-0.5" />
           <span>{errorMsg}</span>
         </div>
       )}
@@ -168,7 +168,7 @@ export function PaymentActionDrawer({ booking, onUpdated, onClose }) {
               setAmount(e.target.value)
               setErrorMsg(null)
             }}
-            className="w-full px-3 py-2 min-h-[42px] rounded-xl border border-sand bg-surface text-base lg:text-sm font-semibold text-ink focus:outline-none focus:ring-2 focus:ring-maroon/20"
+            className="w-full px-3 py-2 min-h-[42px] rounded-xl border border-beige bg-surface text-base lg:text-sm font-semibold text-ink focus:outline-none focus:ring-2 focus:ring-brown/20"
             autoFocus
           />
           {maxAmount > 1 && (
@@ -176,14 +176,14 @@ export function PaymentActionDrawer({ booking, onUpdated, onClose }) {
               <button
                 type="button"
                 onClick={() => setAmount(String(maxAmount))}
-                className="px-2 py-1 rounded-md bg-surface border border-sand text-[11px] font-semibold text-ink hover:bg-ivory-soft cursor-pointer"
+                className="px-2 py-1 rounded-md bg-surface border border-beige text-[11px] font-semibold text-ink hover:bg-beige/40 cursor-pointer"
               >
                 Full {formatBillInr(maxAmount)}
               </button>
               <button
                 type="button"
                 onClick={() => setAmount(String(Math.round(maxAmount / 2)))}
-                className="px-2 py-1 rounded-md bg-surface border border-sand text-[11px] font-semibold text-ink hover:bg-ivory-soft cursor-pointer"
+                className="px-2 py-1 rounded-md bg-surface border border-beige text-[11px] font-semibold text-ink hover:bg-beige/40 cursor-pointer"
               >
                 50% ({formatBillInr(Math.round(maxAmount / 2))})
               </button>
@@ -201,8 +201,8 @@ export function PaymentActionDrawer({ booking, onUpdated, onClose }) {
                 onClick={() => setMethod(m.value)}
                 className={`px-2.5 py-2 min-h-[40px] rounded-lg text-xs font-semibold border cursor-pointer transition-colors ${
                   method === m.value
-                    ? 'bg-maroon text-white border-maroon'
-                    : 'bg-surface text-ink border-sand hover:bg-ivory-soft'
+                    ? 'bg-brown text-white border-brown'
+                    : 'bg-surface text-ink border-beige hover:bg-beige/40'
                 }`}
               >
                 {m.label}
@@ -218,7 +218,7 @@ export function PaymentActionDrawer({ booking, onUpdated, onClose }) {
             value={note}
             onChange={(e) => setNote(e.target.value)}
             placeholder="Optional"
-            className="w-full px-3 py-2 min-h-[42px] rounded-xl border border-sand bg-surface text-base lg:text-sm text-ink"
+            className="w-full px-3 py-2 min-h-[42px] rounded-xl border border-beige bg-surface text-base lg:text-sm text-ink"
           />
         </div>
       </div>
@@ -227,14 +227,14 @@ export function PaymentActionDrawer({ booking, onUpdated, onClose }) {
         <button
           type="button"
           onClick={onClose}
-          className="px-3.5 py-2 min-h-[40px] rounded-xl border border-sand bg-surface text-xs font-semibold text-ink hover:bg-ivory-soft cursor-pointer"
+          className="px-3.5 py-2 min-h-[40px] rounded-xl border border-beige bg-surface text-xs font-semibold text-ink hover:bg-beige/40 cursor-pointer"
         >
           Cancel
         </button>
         <button
           type="submit"
           disabled={submitting || !isValidAmount}
-          className="inline-flex items-center gap-1.5 px-4 py-2 min-h-[40px] rounded-xl bg-maroon hover:bg-maroon-hover text-white text-xs font-semibold cursor-pointer disabled:opacity-50"
+          className="inline-flex items-center gap-1.5 px-4 py-2 min-h-[40px] rounded-xl bg-brown hover:bg-brown-mid text-white text-xs font-semibold cursor-pointer disabled:opacity-50"
         >
           {submitting ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Check className="w-3.5 h-3.5" />}
           Save Payment
@@ -360,11 +360,11 @@ export function ReturnActionDrawer({ booking, shopSettings, onUpdated, onClose }
   return (
     <form
       onSubmit={handleSubmit}
-      className="mt-3 pt-3 border-t border-gold/40 bg-ivory/70 rounded-xl p-3.5 sm:p-4 space-y-3.5"
+      className="mt-3 pt-3 border-t border-tan/40 bg-cream/70 rounded-xl p-3.5 sm:p-4 space-y-3.5"
     >
       <div className="flex items-center justify-between gap-2">
         <div className="flex items-center gap-1.5 text-sm font-bold text-ink">
-          <RotateCcw className="w-4 h-4 text-maroon" />
+          <RotateCcw className="w-4 h-4 text-brown" />
           Mark Returned {openItems.length > 1 ? `(${selectedItems.length}/${openItems.length} items)` : ''}
         </div>
         <button
@@ -378,7 +378,7 @@ export function ReturnActionDrawer({ booking, shopSettings, onUpdated, onClose }
       </div>
 
       {previousReturned.length > 0 && (
-        <div className="text-xs text-ink-muted bg-surface border border-sand rounded-lg px-3 py-2">
+        <div className="text-xs text-ink-muted bg-surface border border-beige rounded-lg px-3 py-2">
           Already returned: {previousReturned.map((it) => it.piece?.name || it.piece_name).join(', ')}
         </div>
       )}
@@ -386,9 +386,9 @@ export function ReturnActionDrawer({ booking, shopSettings, onUpdated, onClose }
       {errorMsg && (
         <div
           role="alert"
-          className="flex items-start gap-2 rounded-lg bg-ivory-soft border border-maroon/40 px-3 py-2 text-xs font-semibold text-ink"
+          className="flex items-start gap-2 rounded-lg bg-beige/40 border border-brown/40 px-3 py-2 text-xs font-semibold text-ink"
         >
-          <AlertCircle className="w-4 h-4 text-maroon shrink-0 mt-0.5" />
+          <AlertCircle className="w-4 h-4 text-brown shrink-0 mt-0.5" />
           <span>{errorMsg}</span>
         </div>
       )}
@@ -398,7 +398,7 @@ export function ReturnActionDrawer({ booking, shopSettings, onUpdated, onClose }
           <div
             key={it.piece_id}
             className={`rounded-xl border p-3 space-y-2.5 transition-colors ${
-              it.returned ? 'bg-surface border-sand' : 'bg-ivory-soft/50 border-sand/60 opacity-75'
+              it.returned ? 'bg-surface border-beige' : 'bg-beige/40 border-beige/60 opacity-75'
             }`}
           >
             <label className="flex items-center justify-between gap-2 cursor-pointer">
@@ -412,7 +412,7 @@ export function ReturnActionDrawer({ booking, shopSettings, onUpdated, onClose }
                       prev.map((row, i) => (i === idx ? { ...row, returned: checked } : row))
                     )
                   }}
-                  className="w-4 h-4 accent-maroon rounded cursor-pointer"
+                  className="w-4 h-4 accent-brown rounded cursor-pointer"
                 />
                 <span className="font-bold text-sm text-ink truncate">{it.name}</span>
                 {it.sku && (
@@ -442,7 +442,7 @@ export function ReturnActionDrawer({ booking, shopSettings, onUpdated, onClose }
                       )
                     }}
                     placeholder="Clean / minor stain"
-                    className="w-full px-3 py-2 min-h-[40px] rounded-lg border border-sand bg-surface text-base lg:text-xs text-ink"
+                    className="w-full px-3 py-2 min-h-[40px] rounded-lg border border-beige bg-surface text-base lg:text-xs text-ink"
                   />
                 </div>
                 <div>
@@ -460,7 +460,7 @@ export function ReturnActionDrawer({ booking, shopSettings, onUpdated, onClose }
                         prev.map((row, i) => (i === idx ? { ...row, damage_charge: val } : row))
                       )
                     }}
-                    className="w-full px-3 py-2 min-h-[40px] rounded-lg border border-sand bg-surface text-base lg:text-xs font-semibold text-ink"
+                    className="w-full px-3 py-2 min-h-[40px] rounded-lg border border-beige bg-surface text-base lg:text-xs font-semibold text-ink"
                   />
                 </div>
                 <div>
@@ -477,7 +477,7 @@ export function ReturnActionDrawer({ booking, shopSettings, onUpdated, onClose }
                       )
                     }}
                     placeholder="Optional detail"
-                    className="w-full px-3 py-2 min-h-[40px] rounded-lg border border-sand bg-surface text-base lg:text-xs text-ink"
+                    className="w-full px-3 py-2 min-h-[40px] rounded-lg border border-beige bg-surface text-base lg:text-xs text-ink"
                   />
                 </div>
               </div>
@@ -498,7 +498,7 @@ export function ReturnActionDrawer({ booking, shopSettings, onUpdated, onClose }
             step="50"
             value={lateFeeInput}
             onChange={(e) => setLateFeeInput(e.target.value)}
-            className="w-full px-3 py-2 min-h-[42px] rounded-xl border border-sand bg-surface text-base lg:text-sm font-semibold text-ink"
+            className="w-full px-3 py-2 min-h-[42px] rounded-xl border border-beige bg-surface text-base lg:text-sm font-semibold text-ink"
           />
         </div>
 
@@ -517,7 +517,7 @@ export function ReturnActionDrawer({ booking, shopSettings, onUpdated, onClose }
               setRefundEdited(true)
               setRefundAmount(e.target.value)
             }}
-            className="w-full px-3 py-2 min-h-[42px] rounded-xl border border-sand bg-surface text-base lg:text-sm font-semibold text-ink"
+            className="w-full px-3 py-2 min-h-[42px] rounded-xl border border-beige bg-surface text-base lg:text-sm font-semibold text-ink"
           />
           {depositHeld > 0 && (
             <div className="flex flex-wrap gap-1.5 mt-1">
@@ -527,7 +527,7 @@ export function ReturnActionDrawer({ booking, shopSettings, onUpdated, onClose }
                   setRefundEdited(false)
                   setRefundAmount(String(suggestedRefund))
                 }}
-                className="px-2 py-0.5 rounded bg-surface border border-sand text-[11px] font-semibold text-ink hover:bg-ivory-soft cursor-pointer"
+                className="px-2 py-0.5 rounded bg-surface border border-beige text-[11px] font-semibold text-ink hover:bg-beige/40 cursor-pointer"
               >
                 Net ({formatBillInr(suggestedRefund)})
               </button>
@@ -537,7 +537,7 @@ export function ReturnActionDrawer({ booking, shopSettings, onUpdated, onClose }
                   setRefundEdited(true)
                   setRefundAmount(String(depositHeld))
                 }}
-                className="px-2 py-0.5 rounded bg-surface border border-sand text-[11px] font-semibold text-ink hover:bg-ivory-soft cursor-pointer"
+                className="px-2 py-0.5 rounded bg-surface border border-beige text-[11px] font-semibold text-ink hover:bg-beige/40 cursor-pointer"
               >
                 Full ({formatBillInr(depositHeld)})
               </button>
@@ -550,7 +550,7 @@ export function ReturnActionDrawer({ booking, shopSettings, onUpdated, onClose }
           <select
             value={refundMethod}
             onChange={(e) => setRefundMethod(e.target.value)}
-            className="w-full px-3 py-2 min-h-[42px] rounded-xl border border-sand bg-surface text-base lg:text-sm text-ink"
+            className="w-full px-3 py-2 min-h-[42px] rounded-xl border border-beige bg-surface text-base lg:text-sm text-ink"
           >
             <option value="cash">Cash</option>
             <option value="upi">UPI</option>
@@ -561,7 +561,7 @@ export function ReturnActionDrawer({ booking, shopSettings, onUpdated, onClose }
       </div>
 
       {/* Clear Deposit & Charges Settlement Preview */}
-      <div className="rounded-xl bg-surface border border-sand px-3.5 py-2.5 text-xs flex flex-wrap items-center justify-between gap-2">
+      <div className="rounded-xl bg-surface border border-beige px-3.5 py-2.5 text-xs flex flex-wrap items-center justify-between gap-2">
         <div className="space-x-3 text-ink-muted">
           <span>
             New charges (Late + Damage):{' '}
@@ -579,7 +579,7 @@ export function ReturnActionDrawer({ booking, shopSettings, onUpdated, onClose }
             type="checkbox"
             checked={sendToCleaning}
             onChange={(e) => setSendToCleaning(e.target.checked)}
-            className="w-4 h-4 accent-maroon rounded cursor-pointer"
+            className="w-4 h-4 accent-brown rounded cursor-pointer"
           />
           Send returned piece(s) to In Cleaning
         </label>
@@ -589,14 +589,14 @@ export function ReturnActionDrawer({ booking, shopSettings, onUpdated, onClose }
         <button
           type="button"
           onClick={onClose}
-          className="px-3.5 py-2 min-h-[40px] rounded-xl border border-sand bg-surface text-xs font-semibold text-ink hover:bg-ivory-soft cursor-pointer"
+          className="px-3.5 py-2 min-h-[40px] rounded-xl border border-beige bg-surface text-xs font-semibold text-ink hover:bg-beige/40 cursor-pointer"
         >
           Cancel
         </button>
         <button
           type="submit"
           disabled={submitting || selectedItems.length === 0}
-          className="inline-flex items-center gap-1.5 px-4 py-2 min-h-[40px] rounded-xl bg-maroon hover:bg-maroon-hover text-white text-xs font-semibold cursor-pointer disabled:opacity-50"
+          className="inline-flex items-center gap-1.5 px-4 py-2 min-h-[40px] rounded-xl bg-brown hover:bg-brown-mid text-white text-xs font-semibold cursor-pointer disabled:opacity-50"
         >
           {submitting ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <RotateCcw className="w-3.5 h-3.5" />}
           {selectedItems.length < openItems.length ? 'Return Selected Item(s)' : 'Complete Return'}
@@ -757,11 +757,11 @@ export function EditBookingDrawer({ booking, onUpdated, onClose }) {
   return (
     <form
       onSubmit={handleSubmit}
-      className="mt-3 pt-3 border-t border-sand bg-ivory/70 rounded-xl p-3.5 sm:p-4 space-y-3.5"
+      className="mt-3 pt-3 border-t border-beige bg-cream/70 rounded-xl p-3.5 sm:p-4 space-y-3.5"
     >
       <div className="flex items-center justify-between gap-2">
         <div className="flex items-center gap-1.5 text-sm font-bold text-ink">
-          <Pencil className="w-4 h-4 text-maroon" />
+          <Pencil className="w-4 h-4 text-brown" />
           Edit Entry & Recheck Availability
         </div>
         <button
@@ -777,9 +777,9 @@ export function EditBookingDrawer({ booking, onUpdated, onClose }) {
       {errorMsg && (
         <div
           role="alert"
-          className="flex items-start gap-2 rounded-lg bg-ivory-soft border border-maroon/40 px-3 py-2 text-xs font-semibold text-ink"
+          className="flex items-start gap-2 rounded-lg bg-beige/40 border border-brown/40 px-3 py-2 text-xs font-semibold text-ink"
         >
-          <AlertCircle className="w-4 h-4 text-maroon shrink-0 mt-0.5" />
+          <AlertCircle className="w-4 h-4 text-brown shrink-0 mt-0.5" />
           <span>{errorMsg}</span>
         </div>
       )}
@@ -795,7 +795,7 @@ export function EditBookingDrawer({ booking, onUpdated, onClose }) {
                 setRentDate(e.target.value)
                 setErrorMsg(null)
               }}
-              className="w-full px-3 py-2 min-h-[42px] rounded-xl border border-sand bg-surface text-base lg:text-sm text-ink"
+              className="w-full px-3 py-2 min-h-[42px] rounded-xl border border-beige bg-surface text-base lg:text-sm text-ink"
             />
           </div>
           <div>
@@ -808,7 +808,7 @@ export function EditBookingDrawer({ booking, onUpdated, onClose }) {
                 setDueDate(e.target.value)
                 setErrorMsg(null)
               }}
-              className="w-full px-3 py-2 min-h-[42px] rounded-xl border border-sand bg-surface text-base lg:text-sm text-ink"
+              className="w-full px-3 py-2 min-h-[42px] rounded-xl border border-beige bg-surface text-base lg:text-sm text-ink"
             />
           </div>
         </div>
@@ -823,7 +823,7 @@ export function EditBookingDrawer({ booking, onUpdated, onClose }) {
           return (
             <div
               key={it.piece_id}
-              className="bg-surface border border-sand rounded-xl p-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2"
+              className="bg-surface border border-beige rounded-xl p-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2"
             >
               <div className="min-w-0">
                 <div className="font-semibold text-sm text-ink truncate">
@@ -831,7 +831,7 @@ export function EditBookingDrawer({ booking, onUpdated, onClose }) {
                 </div>
                 <div className="flex flex-wrap items-center gap-1.5 mt-1">
                   {canToggleKind ? (
-                    <div className="inline-flex rounded-lg border border-sand overflow-hidden text-[11px] font-semibold">
+                    <div className="inline-flex rounded-lg border border-beige overflow-hidden text-[11px] font-semibold">
                       <button
                         type="button"
                         disabled={!it.available_for_rent}
@@ -841,7 +841,7 @@ export function EditBookingDrawer({ booking, onUpdated, onClose }) {
                           )
                         }
                         className={`px-2 py-1 cursor-pointer disabled:opacity-40 ${
-                          it.item_kind === 'rent' ? 'bg-maroon text-white' : 'bg-ivory text-ink'
+                          it.item_kind === 'rent' ? 'bg-brown text-white' : 'bg-cream text-ink'
                         }`}
                       >
                         Rent
@@ -855,7 +855,7 @@ export function EditBookingDrawer({ booking, onUpdated, onClose }) {
                           )
                         }
                         className={`px-2 py-1 cursor-pointer disabled:opacity-40 ${
-                          it.item_kind === 'sale' ? 'bg-maroon text-white' : 'bg-ivory text-ink'
+                          it.item_kind === 'sale' ? 'bg-brown text-white' : 'bg-cream text-ink'
                         }`}
                       >
                         Buy
@@ -883,7 +883,7 @@ export function EditBookingDrawer({ booking, onUpdated, onClose }) {
                         prev.map((row, i) => (i === idx ? { ...row, rent_price: val } : row))
                       )
                     }}
-                    className="w-full px-2.5 py-1.5 min-h-[38px] rounded-lg border border-sand bg-ivory/60 text-sm font-semibold text-ink text-right"
+                    className="w-full px-2.5 py-1.5 min-h-[38px] rounded-lg border border-beige bg-cream/60 text-sm font-semibold text-ink text-right"
                   />
                 </div>
                 {editItems.length > 1 && !isReturned && (
@@ -891,7 +891,7 @@ export function EditBookingDrawer({ booking, onUpdated, onClose }) {
                     type="button"
                     onClick={() => setEditItems((prev) => prev.filter((_, i) => i !== idx))}
                     aria-label={`Remove ${it.name}`}
-                    className="p-2 rounded-lg border border-sand text-ink-muted hover:text-maroon hover:bg-ivory-soft cursor-pointer"
+                    className="p-2 rounded-lg border border-beige text-ink-muted hover:text-brown hover:bg-beige/40 cursor-pointer"
                   >
                     <Trash2 className="w-3.5 h-3.5" />
                   </button>
@@ -909,21 +909,21 @@ export function EditBookingDrawer({ booking, onUpdated, onClose }) {
             value={pieceQuery}
             onChange={(e) => setPieceQuery(e.target.value)}
             placeholder="Add another item by SKU or name..."
-            className="w-full pl-8 pr-3 py-2 min-h-[38px] rounded-xl border border-sand bg-surface text-xs text-ink"
+            className="w-full pl-8 pr-3 py-2 min-h-[38px] rounded-xl border border-beige bg-surface text-xs text-ink"
           />
           {filteredAddPieces.length > 0 && (
-            <div className="mt-1 rounded-xl border border-sand bg-surface shadow-md divide-y divide-sand max-h-48 overflow-y-auto">
+            <div className="mt-1 rounded-xl border border-beige bg-surface shadow-md divide-y divide-beige max-h-48 overflow-y-auto">
               {filteredAddPieces.map((p) => (
                 <button
                   key={p.id}
                   type="button"
                   onClick={() => handleAddPiece(p)}
-                  className="w-full px-3 py-2 text-left text-xs hover:bg-ivory-soft flex items-center justify-between gap-2 cursor-pointer"
+                  className="w-full px-3 py-2 text-left text-xs hover:bg-beige/40 flex items-center justify-between gap-2 cursor-pointer"
                 >
                   <span className="font-semibold text-ink truncate">
                     {p.sku} · {p.name}
                   </span>
-                  <span className="inline-flex items-center gap-1 text-maroon font-bold shrink-0">
+                  <span className="inline-flex items-center gap-1 text-brown font-bold shrink-0">
                     <Plus className="w-3 h-3" /> Add
                   </span>
                 </button>
@@ -942,7 +942,7 @@ export function EditBookingDrawer({ booking, onUpdated, onClose }) {
             step="50"
             value={discount}
             onChange={(e) => setDiscount(e.target.value)}
-            className="w-full px-3 py-2 min-h-[42px] rounded-xl border border-sand bg-surface text-base lg:text-sm font-semibold text-ink"
+            className="w-full px-3 py-2 min-h-[42px] rounded-xl border border-beige bg-surface text-base lg:text-sm font-semibold text-ink"
           />
         </div>
         {hasRentItems && (
@@ -959,7 +959,7 @@ export function EditBookingDrawer({ booking, onUpdated, onClose }) {
               step="100"
               value={depositAmount}
               onChange={(e) => setDepositAmount(e.target.value)}
-              className="w-full px-3 py-2 min-h-[42px] rounded-xl border border-sand bg-surface text-base lg:text-sm font-semibold text-ink"
+              className="w-full px-3 py-2 min-h-[42px] rounded-xl border border-beige bg-surface text-base lg:text-sm font-semibold text-ink"
             />
           </div>
         )}
@@ -970,12 +970,12 @@ export function EditBookingDrawer({ booking, onUpdated, onClose }) {
             value={notes}
             onChange={(e) => setNotes(e.target.value)}
             placeholder="Alteration or fitting notes"
-            className="w-full px-3 py-2 min-h-[42px] rounded-xl border border-sand bg-surface text-base lg:text-sm text-ink"
+            className="w-full px-3 py-2 min-h-[42px] rounded-xl border border-beige bg-surface text-base lg:text-sm text-ink"
           />
         </div>
       </div>
 
-      <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-sand text-xs">
+      <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-beige text-xs">
         <div className="space-x-3 text-ink-muted">
           <span>
             New Total: <strong className="text-ink">{formatBillInr(netTotal)}</strong>
@@ -991,14 +991,14 @@ export function EditBookingDrawer({ booking, onUpdated, onClose }) {
           <button
             type="button"
             onClick={onClose}
-            className="px-3.5 py-2 min-h-[40px] rounded-xl border border-sand bg-surface text-xs font-semibold text-ink hover:bg-ivory-soft cursor-pointer"
+            className="px-3.5 py-2 min-h-[40px] rounded-xl border border-beige bg-surface text-xs font-semibold text-ink hover:bg-beige/40 cursor-pointer"
           >
             Discard
           </button>
           <button
             type="submit"
             disabled={submitting}
-            className="inline-flex items-center gap-1.5 px-4 py-2 min-h-[40px] rounded-xl bg-maroon hover:bg-maroon-hover text-white text-xs font-semibold cursor-pointer disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 px-4 py-2 min-h-[40px] rounded-xl bg-brown hover:bg-brown-mid text-white text-xs font-semibold cursor-pointer disabled:opacity-50"
           >
             {submitting ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Check className="w-3.5 h-3.5" />}
             Save Changes
@@ -1040,11 +1040,11 @@ export function CancelActionDrawer({ booking, onUpdated, onClose }) {
   return (
     <form
       onSubmit={handleConfirm}
-      className="mt-3 pt-3 border-t border-maroon/30 bg-ivory-soft rounded-xl p-3.5 sm:p-4 space-y-3"
+      className="mt-3 pt-3 border-t border-brown/30 bg-beige/40 rounded-xl p-3.5 sm:p-4 space-y-3"
     >
       <div className="flex items-start justify-between gap-2">
         <div className="flex items-center gap-2 text-sm font-bold text-ink">
-          <AlertTriangle className="w-4 h-4 text-maroon shrink-0" />
+          <AlertTriangle className="w-4 h-4 text-brown shrink-0" />
           Cancel Bill #{booking.booking_no}?
         </div>
         <button
@@ -1060,7 +1060,7 @@ export function CancelActionDrawer({ booking, onUpdated, onClose }) {
         The bill will stay in history as <strong>Cancelled</strong> and booked/sold pieces will immediately be freed back to stock.
       </p>
       {errorMsg && (
-        <div role="alert" className="text-xs font-semibold text-ink bg-surface border border-maroon/40 rounded-lg px-3 py-2">
+        <div role="alert" className="text-xs font-semibold text-ink bg-surface border border-brown/40 rounded-lg px-3 py-2">
           {errorMsg}
         </div>
       )}
@@ -1069,21 +1069,21 @@ export function CancelActionDrawer({ booking, onUpdated, onClose }) {
         value={reason}
         onChange={(e) => setReason(e.target.value)}
         placeholder="Reason for cancellation (e.g. Date postponed, customer request)"
-        className="w-full px-3 py-2 min-h-[40px] rounded-xl border border-sand bg-surface text-base lg:text-xs text-ink"
+        className="w-full px-3 py-2 min-h-[40px] rounded-xl border border-beige bg-surface text-base lg:text-xs text-ink"
         autoFocus
       />
       <div className="flex flex-wrap justify-end gap-2">
         <button
           type="button"
           onClick={onClose}
-          className="px-3.5 py-2 min-h-[40px] rounded-xl border border-sand bg-surface text-xs font-semibold text-ink hover:bg-ivory cursor-pointer"
+          className="px-3.5 py-2 min-h-[40px] rounded-xl border border-beige bg-surface text-xs font-semibold text-ink hover:bg-cream cursor-pointer"
         >
           Keep Bill
         </button>
         <button
           type="submit"
           disabled={submitting}
-          className="inline-flex items-center gap-1.5 px-4 py-2 min-h-[40px] rounded-xl bg-maroon-deep hover:bg-maroon text-white text-xs font-semibold cursor-pointer disabled:opacity-50"
+          className="inline-flex items-center gap-1.5 px-4 py-2 min-h-[40px] rounded-xl bg-brown hover:bg-brown text-white text-xs font-semibold cursor-pointer disabled:opacity-50"
         >
           {submitting ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Ban className="w-3.5 h-3.5" />}
           Confirm Cancel

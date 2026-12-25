@@ -59,7 +59,7 @@ export default function ContactPage() {
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-16 space-y-8 sm:space-y-10">
 
       <Reveal immediate className="text-center space-y-3">
-        <p className="text-[11px] font-bold uppercase tracking-[0.24em] text-gold-dark">
+        <p className="text-[11px] font-bold uppercase tracking-[0.24em] text-brown-mid">
           Showroom &amp; Appointments
         </p>
         <h1 className="font-display text-3xl sm:text-5xl font-bold text-ink">
@@ -70,7 +70,7 @@ export default function ContactPage() {
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         <Reveal immediate className={hasContactDetails ? 'lg:col-span-6' : 'lg:col-span-8 lg:col-start-3'}>
-          <div className="bg-surface rounded-2xl border border-sand p-6 sm:p-8 shadow-sm space-y-5">
+          <div className="bg-surface rounded-2xl border border-beige p-6 sm:p-8 shadow-sm space-y-5">
             <div>
               <h2 className="font-display text-2xl font-bold text-ink">Request a Callback</h2>
               <p className="text-sm text-ink-muted mt-1">
@@ -83,13 +83,13 @@ export default function ContactPage() {
 
         {hasContactDetails && (
           <Reveal index={1} stepMs={60} className="lg:col-span-6 space-y-4">
-            <div className="bg-surface rounded-2xl border border-sand p-6 sm:p-8 shadow-sm space-y-5">
+            <div className="bg-surface rounded-2xl border border-beige p-6 sm:p-8 shadow-sm space-y-5">
               <h2 className="font-display text-2xl font-bold text-ink">Showroom Details</h2>
 
               <div className="space-y-4 text-sm text-ink">
                 {address && (
                   <div className="flex items-start gap-3">
-                    <MapPin className="w-5 h-5 text-maroon flex-shrink-0 mt-0.5" />
+                    <MapPin className="w-5 h-5 text-brown flex-shrink-0 mt-0.5" />
                     <div>
                       <p className="font-semibold text-ink">Address</p>
                       <p className="text-ink-muted mt-0.5">{address}</p>
@@ -99,7 +99,7 @@ export default function ContactPage() {
 
                 {settings?.opening_hours && (
                   <div className="flex items-start gap-3">
-                    <Clock className="w-5 h-5 text-maroon flex-shrink-0 mt-0.5" />
+                    <Clock className="w-5 h-5 text-brown flex-shrink-0 mt-0.5" />
                     <div>
                       <p className="font-semibold text-ink">Opening Hours</p>
                       <p className="text-ink-muted mt-0.5">{settings.opening_hours}</p>
@@ -109,13 +109,13 @@ export default function ContactPage() {
 
                 {callHref && phoneDisplay && (
                   <div className="flex items-start gap-3">
-                    <Phone className="w-5 h-5 text-maroon flex-shrink-0 mt-2.5" />
+                    <Phone className="w-5 h-5 text-brown flex-shrink-0 mt-2.5" />
                     <div>
                       <p className="font-semibold text-ink">Phone</p>
                       <a
                         href={callHref}
                         onClick={() => trackPhoneClick('contact')}
-                        className="text-maroon font-semibold hover:underline min-h-[44px] inline-flex items-center"
+                        className="text-brown font-semibold hover:underline min-h-[44px] inline-flex items-center"
                       >
                         {phoneDisplay}
                       </a>
@@ -125,12 +125,12 @@ export default function ContactPage() {
 
                 {settings?.email && (
                   <div className="flex items-start gap-3">
-                    <Mail className="w-5 h-5 text-maroon flex-shrink-0 mt-2.5" />
+                    <Mail className="w-5 h-5 text-brown flex-shrink-0 mt-2.5" />
                     <div>
                       <p className="font-semibold text-ink">Email</p>
                       <a
                         href={`mailto:${settings.email}`}
-                        className="text-maroon font-semibold hover:underline min-h-[44px] inline-flex items-center break-all"
+                        className="text-brown font-semibold hover:underline min-h-[44px] inline-flex items-center break-all"
                       >
                         {settings.email}
                       </a>
@@ -146,7 +146,7 @@ export default function ContactPage() {
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={() => trackWhatsAppClick('contact', 'general')}
-                    className="btn-interactive inline-flex items-center justify-center gap-2 px-5 py-2.5 min-h-[44px] rounded-xl bg-maroon hover:bg-maroon-hover text-white text-sm font-semibold"
+                    className="btn-interactive inline-flex items-center justify-center gap-2 px-5 py-2.5 min-h-[44px] rounded-xl bg-brown hover:bg-brown-mid text-white text-sm font-semibold"
                   >
                     <MessageCircle className="w-4 h-4" />
                     WhatsApp
@@ -158,9 +158,9 @@ export default function ContactPage() {
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={() => trackDirectionsClick('contact')}
-                    className="btn-interactive inline-flex items-center justify-center gap-2 px-5 py-2.5 min-h-[44px] rounded-xl border border-sand bg-ivory hover:bg-ivory-soft text-ink text-sm font-semibold"
+                    className="btn-interactive inline-flex items-center justify-center gap-2 px-5 py-2.5 min-h-[44px] rounded-xl border border-beige bg-cream hover:bg-beige/40 text-ink text-sm font-semibold"
                   >
-                    <MapPin className="w-4 h-4 text-maroon" />
+                    <MapPin className="w-4 h-4 text-brown" />
                     Google Maps
                   </a>
                 )}
@@ -169,9 +169,9 @@ export default function ContactPage() {
                     href={instagramUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="btn-interactive inline-flex items-center justify-center gap-2 px-5 py-2.5 min-h-[44px] rounded-xl border border-sand bg-ivory hover:bg-ivory-soft text-ink text-sm font-semibold"
+                    className="btn-interactive inline-flex items-center justify-center gap-2 px-5 py-2.5 min-h-[44px] rounded-xl border border-beige bg-cream hover:bg-beige/40 text-ink text-sm font-semibold"
                   >
-                    <Instagram className="w-4 h-4 text-maroon" />
+                    <Instagram className="w-4 h-4 text-brown" />
                     Instagram
                   </a>
                 )}

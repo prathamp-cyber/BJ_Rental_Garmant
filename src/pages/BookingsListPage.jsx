@@ -179,21 +179,21 @@ export default function BookingsListPage() {
         </div>
         <Link
           to="/admin/new-entry"
-          className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 min-h-[44px] bg-maroon hover:bg-maroon-hover text-white font-semibold text-sm rounded-xl shadow-sm transition-colors cursor-pointer"
+          className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 min-h-[44px] bg-brown hover:bg-brown-mid text-white font-semibold text-sm rounded-xl shadow-sm transition-colors cursor-pointer"
         >
           <Plus className="w-4 h-4" /> New Entry
         </Link>
       </div>
 
       {/* View Switcher: Bookings & Sales vs Online QR Orders */}
-      <div className="flex items-center gap-2 border-b border-sand pb-1 overflow-x-auto">
+      <div className="flex items-center gap-2 border-b border-beige pb-1 overflow-x-auto">
         <button
           type="button"
           onClick={() => handlePanelChange('bookings')}
           className={`px-4 py-2 rounded-t-xl text-sm font-semibold transition-colors whitespace-nowrap cursor-pointer ${
             activePanel === 'bookings'
-              ? 'bg-maroon text-white shadow-xs'
-              : 'text-ink-muted hover:text-ink hover:bg-ivory-soft'
+              ? 'bg-brown text-white shadow-xs'
+              : 'text-ink-muted hover:text-ink hover:bg-beige/40'
           }`}
         >
           Bookings &amp; Sales
@@ -203,8 +203,8 @@ export default function BookingsListPage() {
           onClick={() => handlePanelChange('online_orders')}
           className={`inline-flex items-center gap-2 px-4 py-2 rounded-t-xl text-sm font-semibold transition-colors whitespace-nowrap cursor-pointer ${
             activePanel === 'online_orders'
-              ? 'bg-maroon text-white shadow-xs'
-              : 'text-ink-muted hover:text-ink hover:bg-ivory-soft'
+              ? 'bg-brown text-white shadow-xs'
+              : 'text-ink-muted hover:text-ink hover:bg-beige/40'
           }`}
         >
           <span>Online QR Orders</span>
@@ -212,8 +212,8 @@ export default function BookingsListPage() {
             <span
               className={`inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full text-xs font-bold ${
                 activePanel === 'online_orders'
-                  ? 'bg-white text-maroon'
-                  : 'bg-amber-100 text-amber-800 border border-amber-300'
+                  ? 'bg-white text-brown'
+                  : 'bg-beige/60 text-ink border border-tan'
               }`}
             >
               {pendingOrdersCount}
@@ -227,7 +227,7 @@ export default function BookingsListPage() {
       ) : (
         <>
           {/* Filters Bar */}
-      <div className="bg-surface p-4 rounded-xl border border-sand shadow-sm space-y-3">
+      <div className="bg-surface p-4 rounded-xl border border-beige shadow-sm space-y-3">
         <div className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4">
           <div className="relative flex-1 w-full">
             <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-ink-muted pointer-events-none" />
@@ -236,7 +236,7 @@ export default function BookingsListPage() {
               placeholder="Search by customer name, phone, or order #..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-10 pr-4 py-2.5 min-h-[44px] text-base lg:text-sm text-ink border border-sand rounded-xl focus:ring-2 focus:ring-maroon/25 focus:border-maroon focus:outline-none"
+              className="w-full pl-10 pr-4 py-2.5 min-h-[44px] text-base lg:text-sm text-ink border border-beige rounded-xl focus:ring-2 focus:ring-brown/25 focus:border-brown focus:outline-none"
             />
           </div>
 
@@ -245,7 +245,7 @@ export default function BookingsListPage() {
               value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value)}
               aria-label="Filter transactions by status"
-              className="w-full px-3.5 py-2.5 min-h-[44px] text-base lg:text-sm border border-sand rounded-xl focus:ring-2 focus:ring-maroon/25 focus:border-maroon focus:outline-none bg-surface text-ink font-medium"
+              className="w-full px-3.5 py-2.5 min-h-[44px] text-base lg:text-sm border border-beige rounded-xl focus:ring-2 focus:ring-brown/25 focus:border-brown focus:outline-none bg-surface text-ink font-medium"
             >
               <option value="ALL">All Statuses</option>
               <option value="RESERVED">Reserved (Rental)</option>
@@ -259,7 +259,7 @@ export default function BookingsListPage() {
         </div>
 
         {/* Kind Filter Chips: All | Rentals | Sales */}
-        <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-sand/60">
+        <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-beige/60">
           <span className="text-xs font-semibold text-ink-muted mr-1">Show:</span>
           {[
             { value: 'ALL', label: 'All' },
@@ -275,8 +275,8 @@ export default function BookingsListPage() {
                 onClick={() => setKindFilter(chip.value)}
                 className={`px-3.5 py-1.5 min-h-[36px] rounded-full text-xs font-semibold border transition-colors cursor-pointer ${
                   active
-                    ? 'bg-maroon text-white border-maroon shadow-xs'
-                    : 'bg-ivory-soft text-ink border-sand hover:border-maroon/40'
+                    ? 'bg-brown text-white border-brown shadow-xs'
+                    : 'bg-beige/40 text-ink border-beige hover:border-brown/40'
                 }`}
               >
                 {chip.label}
@@ -290,10 +290,10 @@ export default function BookingsListPage() {
       {!loading && !error && periodFilter === 'this_month' && kindFilter === 'sale' && (
         <div
           data-testid="sales-month-summary"
-          className="bg-surface border border-sand rounded-xl px-5 py-4 shadow-xs flex flex-wrap items-center justify-between gap-3"
+          className="bg-surface border border-beige rounded-xl px-5 py-4 shadow-xs flex flex-wrap items-center justify-between gap-3"
         >
           <div className="flex items-center gap-3">
-            <div className="p-2.5 rounded-xl bg-maroon-light text-maroon border border-maroon-border">
+            <div className="p-2.5 rounded-xl bg-cream text-brown border border-tan">
               <IndianRupee className="w-5 h-5" />
             </div>
             <div>
@@ -310,10 +310,10 @@ export default function BookingsListPage() {
       {!loading && !error && depositFilter === 'held' && (
         <div
           data-testid="deposits-held-summary"
-          className="bg-surface border border-gold/50 rounded-xl px-5 py-4 shadow-xs flex flex-wrap items-center justify-between gap-3"
+          className="bg-surface border border-tan/50 rounded-xl px-5 py-4 shadow-xs flex flex-wrap items-center justify-between gap-3"
         >
           <div className="flex items-center gap-3">
-            <div className="p-2.5 rounded-xl bg-gold-light text-ink border border-gold/50">
+            <div className="p-2.5 rounded-xl bg-beige text-ink border border-tan/50">
               <ShieldCheck className="w-5 h-5" />
             </div>
             <div>
@@ -330,16 +330,16 @@ export default function BookingsListPage() {
       {/* Main Content Area */}
       {loading ? (
         <div className="py-16 text-center">
-          <RefreshCw className="w-8 h-8 animate-spin text-maroon mx-auto mb-3" />
+          <RefreshCw className="w-8 h-8 animate-spin text-brown mx-auto mb-3" />
           <p className="text-sm font-medium text-ink-muted">Loading transactions...</p>
         </div>
       ) : error ? (
-        <div className="bg-ivory-soft border border-maroon/40 text-ink p-4 rounded-xl flex items-center gap-3">
-          <AlertCircle className="w-5 h-5 text-maroon flex-shrink-0" />
+        <div className="bg-beige/40 border border-brown/40 text-ink p-4 rounded-xl flex items-center gap-3">
+          <AlertCircle className="w-5 h-5 text-brown flex-shrink-0" />
           <div className="flex-1 text-sm font-medium">{error}</div>
           <button
             onClick={fetchBookings}
-            className="px-4 py-2 min-h-[44px] bg-surface border border-sand hover:bg-ivory text-ink font-semibold text-xs rounded-lg transition-colors cursor-pointer"
+            className="px-4 py-2 min-h-[44px] bg-surface border border-beige hover:bg-cream text-ink font-semibold text-xs rounded-lg transition-colors cursor-pointer"
           >
             Retry
           </button>

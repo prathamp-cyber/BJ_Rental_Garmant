@@ -185,11 +185,11 @@ export default function BuyNowModal({
         if (e.target === e.currentTarget && !submitting) onClose()
       }}
     >
-      <div className="bg-surface w-full sm:max-w-2xl max-h-[92dvh] sm:max-h-[88dvh] rounded-2xl border border-sand shadow-2xl flex flex-col overflow-hidden min-h-0">
+      <div className="bg-surface w-full sm:max-w-2xl max-h-[92dvh] sm:max-h-[88dvh] rounded-2xl border border-beige shadow-2xl flex flex-col overflow-hidden min-h-0">
         {/* Pinned Header */}
-        <div className="shrink-0 px-4 sm:px-5 py-3.5 sm:py-4 border-b border-sand bg-ivory flex items-center justify-between gap-3">
+        <div className="shrink-0 px-4 sm:px-5 py-3.5 sm:py-4 border-b border-beige bg-cream flex items-center justify-between gap-3">
           <div className="min-w-0">
-            <p className="text-xs font-medium text-gold-dark">
+            <p className="text-xs font-medium text-brown-mid">
               {settings?.shop_name || SHOP_CONFIG.name}
             </p>
             <h2
@@ -205,7 +205,7 @@ export default function BuyNowModal({
             onClick={onClose}
             disabled={submitting}
             aria-label="Close checkout"
-            className="shrink-0 w-10 h-10 rounded-full bg-surface border border-sand hover:bg-ivory-soft text-ink flex items-center justify-center cursor-pointer disabled:opacity-50"
+            className="shrink-0 w-10 h-10 rounded-full bg-surface border border-beige hover:bg-beige/40 text-ink flex items-center justify-center cursor-pointer disabled:opacity-50"
           >
             <X className="w-5 h-5" />
           </button>
@@ -217,18 +217,18 @@ export default function BuyNowModal({
           style={{ WebkitOverflowScrolling: 'touch' }}
         >
           {/* Product Summary */}
-          <div className="flex items-center gap-4 p-3.5 rounded-xl bg-ivory-soft border border-sand">
+          <div className="flex items-center gap-4 p-3.5 rounded-xl bg-beige/40 border border-beige">
             {thumbUrl && (
               <img
                 src={thumbUrl}
                 alt={product.name}
-                className="w-16 h-20 rounded-lg object-cover border border-sand shrink-0"
+                className="w-16 h-20 rounded-lg object-cover border border-beige shrink-0"
               />
             )}
             <div className="min-w-0 flex-1">
               <p className="font-sans text-sm sm:text-base font-semibold text-ink truncate">{product.name}</p>
               <div className="flex flex-wrap items-center gap-2 mt-1">
-                <span className="inline-flex items-center px-2.5 py-0.5 rounded-md bg-surface border border-sand text-xs font-semibold text-ink">
+                <span className="inline-flex items-center px-2.5 py-0.5 rounded-md bg-surface border border-beige text-xs font-semibold text-ink">
                   Size: {selectedSize || product.size || 'Standard'}
                 </span>
                 {product.category && (
@@ -240,17 +240,17 @@ export default function BuyNowModal({
               <p className="text-xs font-medium text-ink-muted">
                 Total Payable
               </p>
-              <p className="font-sans text-lg font-bold text-maroon">{formatINR(unitPrice)}</p>
+              <p className="font-sans text-lg font-bold text-brown">{formatINR(unitPrice)}</p>
             </div>
           </div>
 
           {submittedOrder ? (
-            <div className="rounded-2xl border border-gold/40 bg-ivory p-6 text-center space-y-4">
-              <div className="w-12 h-12 rounded-full bg-amber-100 text-amber-800 border border-amber-300 flex items-center justify-center mx-auto">
+            <div className="rounded-2xl border border-tan/40 bg-cream p-6 text-center space-y-4">
+              <div className="w-12 h-12 rounded-full bg-beige/60 text-ink border border-tan flex items-center justify-center mx-auto">
                 <Clock className="w-6 h-6" />
               </div>
               <div className="space-y-1.5">
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-100 text-amber-900 border border-amber-300 text-xs font-bold uppercase tracking-wider">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-beige/60 text-ink border border-tan text-xs font-bold uppercase tracking-wider">
                   Pending Verification
                 </span>
                 <h3 className="font-sans text-xl sm:text-2xl font-bold text-ink pt-1">
@@ -266,16 +266,16 @@ export default function BuyNowModal({
                 {callHref && (
                   <a
                     href={callHref}
-                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 min-h-[44px] rounded-xl border border-sand bg-surface hover:bg-ivory-soft text-ink font-semibold text-sm"
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 min-h-[44px] rounded-xl border border-beige bg-surface hover:bg-beige/40 text-ink font-semibold text-sm"
                   >
-                    <Phone className="w-4 h-4 text-maroon" />
+                    <Phone className="w-4 h-4 text-brown" />
                     Call Showroom ({phoneDisplay})
                   </a>
                 )}
                 <button
                   type="button"
                   onClick={onClose}
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-2.5 min-h-[44px] rounded-xl bg-maroon hover:bg-maroon-hover text-white font-semibold text-sm cursor-pointer"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-2.5 min-h-[44px] rounded-xl bg-brown hover:bg-brown-mid text-white font-semibold text-sm cursor-pointer"
                 >
                   <CheckCircle2 className="w-4 h-4" />
                   Done
@@ -283,8 +283,8 @@ export default function BuyNowModal({
               </div>
             </div>
           ) : !qrUrl ? (
-            <div className="rounded-2xl border border-sand bg-ivory p-6 text-center space-y-4">
-              <div className="w-12 h-12 rounded-full bg-maroon-light text-maroon flex items-center justify-center mx-auto">
+            <div className="rounded-2xl border border-beige bg-cream p-6 text-center space-y-4">
+              <div className="w-12 h-12 rounded-full bg-cream text-brown flex items-center justify-center mx-auto">
                 <QrCode className="w-6 h-6" />
               </div>
               <div className="space-y-1.5">
@@ -300,7 +300,7 @@ export default function BuyNowModal({
                 {callHref && (
                   <a
                     href={callHref}
-                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 min-h-[46px] rounded-xl bg-maroon hover:bg-maroon-hover text-white font-semibold text-sm"
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 min-h-[46px] rounded-xl bg-brown hover:bg-brown-mid text-white font-semibold text-sm"
                   >
                     <Phone className="w-4 h-4" />
                     Call Showroom{phoneDisplay ? ` (${phoneDisplay})` : ''}
@@ -311,7 +311,7 @@ export default function BuyNowModal({
                     href={waHref}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 min-h-[46px] rounded-xl border border-maroon text-maroon bg-surface hover:bg-maroon-light font-semibold text-sm"
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 min-h-[46px] rounded-xl border border-brown text-brown bg-surface hover:bg-cream font-semibold text-sm"
                   >
                     <MessageCircle className="w-4 h-4" />
                     Message on WhatsApp
@@ -324,17 +324,17 @@ export default function BuyNowModal({
               {error && (
                 <div
                   role="alert"
-                  className="p-3.5 rounded-xl bg-ivory-soft border border-maroon/40 text-ink text-sm font-medium flex items-start gap-2.5"
+                  className="p-3.5 rounded-xl bg-beige/40 border border-brown/40 text-ink text-sm font-medium flex items-start gap-2.5"
                 >
-                  <AlertCircle className="w-4 h-4 text-maroon shrink-0 mt-0.5" />
+                  <AlertCircle className="w-4 h-4 text-brown shrink-0 mt-0.5" />
                   <span>{error}</span>
                 </div>
               )}
 
               {/* Step 1: QR & Instructions */}
-              <div className="rounded-2xl border border-gold/40 bg-ivory p-4 sm:p-5">
+              <div className="rounded-2xl border border-tan/40 bg-cream p-4 sm:p-5">
                 <div className="flex flex-col sm:flex-row items-center gap-5">
-                  <div className="bg-white p-3 rounded-xl border border-sand shadow-xs shrink-0">
+                  <div className="bg-white p-3 rounded-xl border border-beige shadow-xs shrink-0">
                     <img
                       src={qrUrl}
                       alt={`${settings?.shop_name || SHOP_CONFIG.name} UPI Payment QR Code`}
@@ -342,7 +342,7 @@ export default function BuyNowModal({
                     />
                   </div>
                   <div className="space-y-2 text-center sm:text-left">
-                    <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-gold-light text-ink border border-gold/50 text-[11px] font-bold uppercase tracking-wider">
+                    <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-beige text-ink border border-tan/50 text-[11px] font-bold uppercase tracking-wider">
                       <ShieldCheck className="w-3.5 h-3.5" />
                       Step 1 · Scan &amp; Pay {formatINR(unitPrice)}
                     </div>
@@ -352,7 +352,7 @@ export default function BuyNowModal({
                     {phoneDisplay && (
                       <p className="text-xs text-ink-muted">
                         Need help? Call showroom:{' '}
-                        <a href={callHref} className="font-semibold text-maroon underline">
+                        <a href={callHref} className="font-semibold text-brown underline">
                           {phoneDisplay}
                         </a>
                       </p>
@@ -373,7 +373,7 @@ export default function BuyNowModal({
                       htmlFor="buy-now-name"
                       className="block text-xs font-semibold text-ink mb-1"
                     >
-                      Full Name <span className="text-maroon">*</span>
+                      Full Name <span className="text-brown">*</span>
                     </label>
                     <input
                       id="buy-now-name"
@@ -382,7 +382,7 @@ export default function BuyNowModal({
                       value={customerName}
                       onChange={(e) => setCustomerName(e.target.value)}
                       placeholder="Enter your full name"
-                      className="w-full px-3.5 py-2.5 min-h-[44px] rounded-xl border border-sand bg-surface text-sm text-ink focus:outline-none focus:border-maroon"
+                      className="w-full px-3.5 py-2.5 min-h-[44px] rounded-xl border border-beige bg-surface text-sm text-ink focus:outline-none focus:border-brown"
                     />
                   </div>
                   <div>
@@ -390,7 +390,7 @@ export default function BuyNowModal({
                       htmlFor="buy-now-phone"
                       className="block text-xs font-semibold text-ink mb-1"
                     >
-                      Mobile Number <span className="text-maroon">*</span>
+                      Mobile Number <span className="text-brown">*</span>
                     </label>
                     <input
                       id="buy-now-phone"
@@ -399,7 +399,7 @@ export default function BuyNowModal({
                       value={customerPhone}
                       onChange={(e) => setCustomerPhone(e.target.value)}
                       placeholder="10-digit mobile number"
-                      className="w-full px-3.5 py-2.5 min-h-[44px] rounded-xl border border-sand bg-surface text-sm text-ink focus:outline-none focus:border-maroon"
+                      className="w-full px-3.5 py-2.5 min-h-[44px] rounded-xl border border-beige bg-surface text-sm text-ink focus:outline-none focus:border-brown"
                     />
                   </div>
                 </div>
@@ -409,7 +409,7 @@ export default function BuyNowModal({
                     htmlFor="buy-now-upi"
                     className="block text-xs font-semibold text-ink mb-1"
                   >
-                    UPI Transaction / Reference ID <span className="text-maroon">*</span>
+                    UPI Transaction / Reference ID <span className="text-brown">*</span>
                   </label>
                   <input
                     id="buy-now-upi"
@@ -418,7 +418,7 @@ export default function BuyNowModal({
                     value={upiReferenceId}
                     onChange={(e) => setUpiReferenceId(e.target.value)}
                     placeholder="e.g. 432198765432 or UTR reference"
-                    className="w-full px-3.5 py-2.5 min-h-[44px] rounded-xl border border-sand bg-surface text-sm text-ink font-mono focus:outline-none focus:border-maroon"
+                    className="w-full px-3.5 py-2.5 min-h-[44px] rounded-xl border border-beige bg-surface text-sm text-ink font-mono focus:outline-none focus:border-brown"
                   />
                 </div>
 
@@ -436,7 +436,7 @@ export default function BuyNowModal({
                       value={customerAddress}
                       onChange={(e) => setCustomerAddress(e.target.value)}
                       placeholder="City / full delivery address"
-                      className="w-full px-3.5 py-2.5 min-h-[44px] rounded-xl border border-sand bg-surface text-sm text-ink focus:outline-none focus:border-maroon"
+                      className="w-full px-3.5 py-2.5 min-h-[44px] rounded-xl border border-beige bg-surface text-sm text-ink focus:outline-none focus:border-brown"
                     />
                   </div>
                   <div>
@@ -452,7 +452,7 @@ export default function BuyNowModal({
                       value={customerNotes}
                       onChange={(e) => setCustomerNotes(e.target.value)}
                       placeholder="Alteration or delivery note"
-                      className="w-full px-3.5 py-2.5 min-h-[44px] rounded-xl border border-sand bg-surface text-sm text-ink focus:outline-none focus:border-maroon"
+                      className="w-full px-3.5 py-2.5 min-h-[44px] rounded-xl border border-beige bg-surface text-sm text-ink focus:outline-none focus:border-brown"
                     />
                   </div>
                 </div>
@@ -463,11 +463,11 @@ export default function BuyNowModal({
                     Payment Screenshot (Optional)
                   </label>
                   <div className="flex flex-wrap items-center gap-3">
-                    <label className="inline-flex items-center gap-2 px-4 py-2.5 min-h-[44px] rounded-xl border border-sand bg-ivory-soft hover:bg-ivory text-sm font-semibold text-ink cursor-pointer">
+                    <label className="inline-flex items-center gap-2 px-4 py-2.5 min-h-[44px] rounded-xl border border-beige bg-beige/40 hover:bg-cream text-sm font-semibold text-ink cursor-pointer">
                       {uploadingProof ? (
-                        <Loader2 className="w-4 h-4 animate-spin text-maroon" />
+                        <Loader2 className="w-4 h-4 animate-spin text-brown" />
                       ) : (
-                        <Upload className="w-4 h-4 text-maroon" />
+                        <Upload className="w-4 h-4 text-brown" />
                       )}
                       <span>
                         {uploadingProof
@@ -489,7 +489,7 @@ export default function BuyNowModal({
                         <img
                           src={screenshotPreview}
                           alt="Uploaded payment proof"
-                          className="w-11 h-11 rounded-lg object-cover border border-sand"
+                          className="w-11 h-11 rounded-lg object-cover border border-beige"
                         />
                         <button
                           type="button"
@@ -497,7 +497,7 @@ export default function BuyNowModal({
                             setScreenshotUrl('')
                             setScreenshotPreview('')
                           }}
-                          className="text-xs font-semibold text-maroon hover:underline cursor-pointer"
+                          className="text-xs font-semibold text-brown hover:underline cursor-pointer"
                         >
                           Remove
                         </button>
@@ -513,7 +513,7 @@ export default function BuyNowModal({
 
         {/* Pinned Footer for Checkout Submission */}
         {!submittedOrder && qrUrl && (
-          <div className="shrink-0 px-4 sm:px-6 py-3.5 border-t border-sand bg-ivory flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+          <div className="shrink-0 px-4 sm:px-6 py-3.5 border-t border-beige bg-cream flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
             <p className="text-xs text-ink-muted">
               Marked <strong className="text-ink">Pending Verification</strong> until our team confirms your payment.
             </p>
@@ -521,7 +521,7 @@ export default function BuyNowModal({
               type="submit"
               form="buy-now-checkout-form"
               disabled={submitting || uploadingProof}
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 min-h-[46px] rounded-xl bg-maroon hover:bg-maroon-hover text-white font-semibold text-sm shadow-sm cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed shrink-0"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 min-h-[46px] rounded-xl bg-brown hover:bg-brown-mid text-white font-semibold text-sm shadow-sm cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed shrink-0"
             >
               {submitting ? (
                 <>

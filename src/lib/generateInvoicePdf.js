@@ -95,10 +95,10 @@ export function buildInvoicePdfDoc(
   // Official BJ Rental Cream, Brown & White palette
   const inkColor = [43, 29, 20]        // #2B1D14 ink
   const mutedColor = [107, 74, 47]     // #6B4A2F mid brown
-  const maroonColor = [74, 46, 31]     // #4A2E1F brown primary
-  const goldColor = [160, 124, 84]     // #A07C54 tan accent
+  const brownColor = [74, 46, 31]     // #4A2E1F brown primary
+  const tanColor = [160, 124, 84]     // #A07C54 tan accent
   const tintBg = [250, 244, 234]       // #FAF4EA cream
-  const zebraBg = [253, 249, 243]      // Soft cream alternating row fill
+  const zebraBg = [250, 244, 234]      // #FAF4EA cream alternating row fill
   const borderColor = [230, 211, 179]  // #E6D3B3 beige border
 
   const LEFT = 16
@@ -125,7 +125,7 @@ export function buildInvoicePdfDoc(
 
   doc.setFont('times', 'bold')
   doc.setFontSize(18)
-  doc.setTextColor(...maroonColor)
+  doc.setTextColor(...brownColor)
   const nameLines = doc.splitTextToSize(String(shopName), leftMaxWidth)
   doc.text(nameLines, headerTextX, 19.5)
   let leftY = 19.5 + nameLines.length * 6
@@ -152,7 +152,7 @@ export function buildInvoicePdfDoc(
   let rightY = 19
   doc.setFont('helvetica', 'bold')
   doc.setFontSize(14)
-  doc.setTextColor(...maroonColor)
+  doc.setTextColor(...brownColor)
   doc.text(
     isMixed ? 'SALE & RENTAL INVOICE' : isRental ? 'RENTAL INVOICE' : 'SALE INVOICE',
     RIGHT,
@@ -181,11 +181,11 @@ export function buildInvoicePdfDoc(
 
   const dividerY = Math.max(leftY, rightY, logoDataUrl ? 30 : 30) + 2.5
 
-  // Burgundy & Gold double divider
-  doc.setDrawColor(...maroonColor)
+  // Brown & Tan double divider
+  doc.setDrawColor(...brownColor)
   doc.setLineWidth(0.75)
   doc.line(LEFT, dividerY, RIGHT, dividerY)
-  doc.setDrawColor(...goldColor)
+  doc.setDrawColor(...tanColor)
   doc.setLineWidth(0.35)
   doc.line(LEFT, dividerY + 1.3, RIGHT, dividerY + 1.3)
 
@@ -199,7 +199,7 @@ export function buildInvoicePdfDoc(
   let custY = y
   doc.setFont('helvetica', 'bold')
   doc.setFontSize(8.5)
-  doc.setTextColor(...maroonColor)
+  doc.setTextColor(...brownColor)
   doc.text('BILLED TO', LEFT, custY)
   custY += 5
 
@@ -226,7 +226,7 @@ export function buildInvoicePdfDoc(
   let metaY = y
   doc.setFont('helvetica', 'bold')
   doc.setFontSize(8.5)
-  doc.setTextColor(...maroonColor)
+  doc.setTextColor(...brownColor)
   doc.text(isRental ? 'RENTAL DETAILS' : 'SALE DETAILS', RIGHT, metaY, { align: 'right' })
   metaY += 5
 
@@ -278,13 +278,13 @@ export function buildInvoicePdfDoc(
     doc.setDrawColor(...borderColor)
     doc.setLineWidth(0.35)
     doc.rect(LEFT, headerY, CONTENT_W, 8.5, 'S')
-    doc.setDrawColor(...goldColor)
+    doc.setDrawColor(...tanColor)
     doc.setLineWidth(0.5)
     doc.line(LEFT, headerY + 8.5, RIGHT, headerY + 8.5)
 
     doc.setFont('helvetica', 'bold')
     doc.setFontSize(8.2)
-    doc.setTextColor(...maroonColor)
+    doc.setTextColor(...brownColor)
     doc.text('ITEM', COL_ITEM_X, headerY + 5.7)
     doc.text('CATEGORY', COL_CAT_X, headerY + 5.7)
     doc.text('SIZE', COL_SIZE_X, headerY + 5.7)
@@ -390,7 +390,7 @@ export function buildInvoicePdfDoc(
     sy += 6.2
   })
 
-  doc.setDrawColor(...goldColor)
+  doc.setDrawColor(...tanColor)
   doc.setLineWidth(0.45)
   doc.line(boxX + 3, sy - 1.5, RIGHT - 3, sy - 1.5)
 
@@ -400,7 +400,7 @@ export function buildInvoicePdfDoc(
   doc.text('BILL TOTAL (CHARGES)', boxX + 4, sy + 4.2)
 
   doc.setFontSize(11.2)
-  doc.setTextColor(...maroonColor)
+  doc.setTextColor(...brownColor)
   doc.text(formatInr(netCharges ?? totalAmount), RIGHT - 4, sy + 4.2, { align: 'right' })
 
   if (isRental && depositAmount > 0) {
@@ -433,13 +433,13 @@ export function buildInvoicePdfDoc(
     doc.setPage(p)
     const footerY = 274
 
-    doc.setDrawColor(...goldColor)
+    doc.setDrawColor(...tanColor)
     doc.setLineWidth(0.35)
     doc.line(LEFT, footerY, RIGHT, footerY)
 
     doc.setFont('times', 'bold')
     doc.setFontSize(9.5)
-    doc.setTextColor(...maroonColor)
+    doc.setTextColor(...brownColor)
     doc.text(
       isRental
         ? `Thank you for renting with ${shopName}`

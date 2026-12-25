@@ -47,15 +47,15 @@ function renderSilhouetteIcon(name, category) {
 
 function resolveCardTheme(name, category) {
   const key = `${String(name || '')} ${String(category || '')}`.toLowerCase()
-  if (/wine|maroon|crimson|velvet|espresso|bronze/.test(key)) {
+  if (/espresso|bronze|cocoa|coffee|walnut|dark/.test(key)) {
     return {
       bg: 'radial-gradient(circle at 50% 34%, #4A2E1F 0%, #2B1D14 100%)',
       border: '#E6D3B3',
       archStroke: '#E6D3B3',
       ringBg: 'rgba(250, 244, 234, 0.08)',
       iconStroke: '#E6D3B3',
-      titleCls: 'text-ivory/90',
-      subCls: 'text-gold-light/85',
+      titleCls: 'text-cream',
+      subCls: 'text-beige',
     }
   }
   return {
@@ -65,7 +65,7 @@ function resolveCardTheme(name, category) {
     ringBg: 'rgba(74, 46, 31, 0.06)',
     iconStroke: '#4A2E1F',
     titleCls: 'text-ink',
-    subCls: 'text-gold-dark',
+    subCls: 'text-brown-mid',
   }
 }
 
@@ -111,12 +111,12 @@ export default function ProductPlaceholder({
           strokeOpacity="0.22"
           strokeWidth="1.2"
         />
-        <polygon points="120,38 124,44 120,50 116,44" fill="#B8862F" fillOpacity="0.7" />
+        <polygon points="120,38 124,44 120,50 116,44" fill="#A07C54" fillOpacity="0.7" />
       </svg>
 
       <div className="flex flex-col items-center justify-center gap-3 relative z-10 px-2">
         <div
-          className={`rounded-full flex items-center justify-center border border-gold/55 shadow-xs ${
+          className={`rounded-full flex items-center justify-center border border-tan/55 shadow-xs ${
             isDetail ? 'w-24 h-24 sm:w-28 sm:h-28' : 'w-16 h-16 sm:w-20 sm:h-20'
           }`}
           style={{ background: theme.ringBg }}

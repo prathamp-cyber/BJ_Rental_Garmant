@@ -76,10 +76,10 @@ const RentOrBuySection = memo(function RentOrBuySection({
         aria-labelledby="rent-or-buy-heading"
         className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6 sm:space-y-8"
       >
-        <div className="bg-surface border border-sand rounded-2xl p-5 sm:p-8 lg:p-10 shadow-xs space-y-6 sm:space-y-8">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-5 border-b border-sand pb-6">
+        <div className="bg-surface border border-tan/50 rounded-2xl p-5 sm:p-8 lg:p-10 shadow-xs space-y-6 sm:space-y-8">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-5 border-b border-tan/40 pb-6">
             <div className="space-y-2 max-w-xl">
-              <p className="text-[11px] font-brand font-bold uppercase tracking-[0.22em] text-gold-dark">
+              <p className="text-[11px] font-brand font-bold uppercase tracking-[0.22em] text-brown-mid">
                 Two Ways To Celebrate
               </p>
               <h2
@@ -126,7 +126,7 @@ const RentOrBuySection = memo(function RentOrBuySection({
           <div className="flex justify-center sm:justify-end pt-1">
             <Link
               to={`/collections?mode=${activeMode}`}
-              className="cta-arrow-group btn-interactive inline-flex items-center justify-center gap-2 px-6 py-3 min-h-[44px] rounded-full bg-maroon hover:bg-maroon-hover text-ivory text-sm font-semibold shadow-xs w-full sm:w-auto"
+              className="cta-arrow-group btn-interactive inline-flex items-center justify-center gap-2 px-6 py-3 min-h-[44px] rounded-full bg-brown hover:bg-brown-mid text-white text-sm font-semibold shadow-xs w-full sm:w-auto"
             >
               <span>
                 {activeMode === 'rent' ? 'Explore Rent Collection' : 'Explore Buy Collection'}
@@ -231,28 +231,13 @@ export default function HomePage() {
         jsonLd={homeSchemas}
       />
 
-      {/* 2. Hero: Headline around "Wear Your Dream", short line, 2 CTAs & bespoke visual composition */}
+      {/* 2. Hero: Always render immediately in light cream/beige even before API settles */}
       <SectionErrorBoundary
         name="hero"
         title="the hero showcase"
         onRetry={() => fetchHome({ forceRevalidate: true })}
       >
-        {loading && !homeData ? (
-          <section
-            aria-label="Loading showcase banner"
-            className="bg-gradient-to-br from-[#2B1D14] via-[#4A2E1F] to-[#6B4A2F] text-ivory py-16 sm:py-24"
-          >
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-              <div className="max-w-xl space-y-4 animate-pulse">
-                <div className="h-3 w-36 bg-ivory/20 rounded" />
-                <div className="h-12 w-3/4 bg-ivory/20 rounded" />
-                <div className="h-4 w-2/3 bg-ivory/15 rounded" />
-              </div>
-            </div>
-          </section>
-        ) : (
-          <HeroCarousel slides={heroSlides} settings={settings} waHref={waHref} />
-        )}
+        <HeroCarousel slides={heroSlides} settings={settings} waHref={waHref} />
       </SectionErrorBoundary>
 
       {/* 3. Shop by Category */}
@@ -264,7 +249,7 @@ export default function HomePage() {
         >
           <Reveal className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
             <div className="space-y-1.5">
-              <p className="text-[11px] font-brand font-bold uppercase tracking-[0.22em] text-gold-dark">
+              <p className="text-[11px] font-brand font-bold uppercase tracking-[0.22em] text-brown-mid">
                 Curated Silhouettes
               </p>
               <h2
@@ -276,7 +261,7 @@ export default function HomePage() {
             </div>
             <Link
               to="/collections"
-              className="cta-arrow-group btn-interactive inline-flex items-center gap-1.5 text-sm font-semibold text-maroon hover:text-maroon-hover min-h-[44px]"
+              className="cta-arrow-group btn-interactive inline-flex items-center gap-1.5 text-sm font-semibold text-brown-mid hover:text-brown min-h-[44px]"
             >
               <span>Browse all categories</span>
               <ArrowRight className="w-4 h-4 cta-arrow" />
@@ -291,7 +276,7 @@ export default function HomePage() {
                 <Reveal key={cat.id || cat.slug} index={idx} stepMs={45} maxDelayMs={240}>
                   <Link
                     to={`/collections/${encodeURIComponent(cat.slug)}`}
-                    className="group product-card-interactive cta-arrow-group aspect-square sm:aspect-[4/3] relative block rounded-2xl overflow-hidden border border-sand bg-ivory shadow-xs hover:border-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2"
+                    className="group product-card-interactive cta-arrow-group aspect-square sm:aspect-[4/3] relative block rounded-2xl overflow-hidden border border-tan/50 bg-white shadow-xs hover:border-brown focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tan focus-visible:ring-offset-2"
                   >
                     <OptimizedImage
                       src={coverSrc}
@@ -305,13 +290,13 @@ export default function HomePage() {
                     />
                     <div
                       aria-hidden="true"
-                      className="absolute inset-0 z-10 bg-gradient-to-t from-[#2B1D14]/95 via-[#4A2E1F]/35 to-transparent pointer-events-none"
+                      className="absolute inset-0 z-10 bg-gradient-to-t from-[#2B1D14]/90 via-[#4A2E1F]/35 to-transparent pointer-events-none"
                     />
                     <div className="absolute inset-x-0 bottom-0 z-20 p-3 sm:p-5 text-white">
                       <h3 className="font-display text-sm sm:text-xl font-bold leading-snug">
                         {cat.name}
                       </h3>
-                      <p className="mt-0.5 sm:mt-1 inline-flex items-center gap-1.5 text-[10px] sm:text-xs font-semibold uppercase tracking-[0.12em] sm:tracking-[0.14em] text-gold-light whitespace-nowrap">
+                      <p className="mt-0.5 sm:mt-1 inline-flex items-center gap-1.5 text-[10px] sm:text-xs font-semibold uppercase tracking-[0.12em] sm:tracking-[0.14em] text-beige whitespace-nowrap">
                         <span className="sm:hidden">Explore</span>
                         <span className="hidden sm:inline">Explore Collection</span>
                         <ArrowRight className="w-3 h-3 sm:w-3.5 sm:h-3.5 cta-arrow flex-shrink-0" />
@@ -335,10 +320,10 @@ export default function HomePage() {
           <Reveal className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
             <div>
               <div className="flex flex-wrap items-center gap-2 mb-1">
-                <p className="text-[11px] font-brand font-bold uppercase tracking-[0.22em] text-gold-dark">
+                <p className="text-[11px] font-brand font-bold uppercase tracking-[0.22em] text-brown-mid">
                   Fresh From The Atelier
                 </p>
-                <span className="px-2.5 py-0.5 rounded-full bg-gold-light text-ink border border-gold/50 text-[10px] font-bold uppercase tracking-wider">
+                <span className="px-2.5 py-0.5 rounded-full bg-beige text-ink border border-tan/50 text-[10px] font-bold uppercase tracking-wider">
                   Rent or Buy
                 </span>
               </div>
@@ -351,7 +336,7 @@ export default function HomePage() {
             </div>
             <Link
               to="/new-arrivals"
-              className="cta-arrow-group btn-interactive inline-flex items-center gap-1.5 text-sm font-semibold text-maroon hover:text-maroon-hover min-h-[44px]"
+              className="cta-arrow-group btn-interactive inline-flex items-center gap-1.5 text-sm font-semibold text-brown-mid hover:text-brown min-h-[44px]"
             >
               <span>View all arrivals</span>
               <ArrowRight className="w-4 h-4 cta-arrow" />
@@ -378,7 +363,7 @@ export default function HomePage() {
         className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6 sm:space-y-8"
       >
         <Reveal className="text-center max-w-2xl mx-auto space-y-2.5">
-          <p className="text-[11px] font-brand font-bold uppercase tracking-[0.24em] text-gold-dark">
+          <p className="text-[11px] font-brand font-bold uppercase tracking-[0.24em] text-brown-mid">
             Effortless Rental Experience
           </p>
           <h2
@@ -398,18 +383,18 @@ export default function HomePage() {
             const StepIcon = STEP_ICONS[idx] || Sparkles
             return (
               <Reveal key={item.step} index={idx} stepMs={45} maxDelayMs={200}>
-                <div className="h-full bg-surface border border-sand rounded-2xl p-5 sm:p-6 shadow-xs flex flex-col justify-between gap-4 hover:border-gold/70 transition-colors">
+                <div className="h-full bg-surface border border-tan/50 rounded-2xl p-5 sm:p-6 shadow-xs flex flex-col justify-between gap-4 hover:border-tan transition-colors">
                   <div className="space-y-3">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="inline-flex items-center justify-center w-10 h-10 rounded-full bg-maroon text-gold-light font-brand font-bold text-sm shadow-xs">
+                      <span className="inline-flex items-center justify-center w-10 h-10 rounded-full bg-brown text-beige font-brand font-bold text-sm shadow-xs">
                         {item.step}
                       </span>
-                      <StepIcon aria-hidden="true" className="w-4 h-4 text-gold" />
+                      <StepIcon aria-hidden="true" className="w-4 h-4 text-tan" />
                     </div>
                     <h3 className="font-display text-xl font-bold text-ink">{item.title}</h3>
                     <p className="text-sm text-ink-muted leading-relaxed">{item.description}</p>
                   </div>
-                  <div className="h-0.5 w-12 rounded-full bg-gold/45" aria-hidden="true" />
+                  <div className="h-0.5 w-12 rounded-full bg-tan/50" aria-hidden="true" />
                 </div>
               </Reveal>
             )
@@ -419,7 +404,7 @@ export default function HomePage() {
         <div className="text-center">
           <Link
             to="/collections?mode=rent"
-            className="cta-arrow-group btn-interactive inline-flex items-center gap-2 text-sm font-semibold text-maroon hover:text-maroon-hover min-h-[44px]"
+            className="cta-arrow-group btn-interactive inline-flex items-center gap-2 text-sm font-semibold text-brown-mid hover:text-brown min-h-[44px]"
           >
             <span>Browse outfits available to rent</span>
             <ArrowRight className="w-4 h-4 cta-arrow" />
@@ -434,7 +419,7 @@ export default function HomePage() {
         className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6 sm:space-y-8"
       >
         <Reveal className="text-center max-w-2xl mx-auto space-y-2.5">
-          <p className="text-[11px] font-brand font-bold uppercase tracking-[0.24em] text-gold-dark">
+          <p className="text-[11px] font-brand font-bold uppercase tracking-[0.24em] text-brown-mid">
             {shopName} · {SHOP_CONFIG.tagline}
           </p>
           <h2
@@ -451,8 +436,8 @@ export default function HomePage() {
             const Icon = WHY_ICONS[pillar.key] || CheckCircle2
             return (
               <Reveal key={pillar.key} index={idx} stepMs={45} maxDelayMs={200}>
-                <div className="h-full bg-ivory-soft/65 border border-sand rounded-2xl p-5 sm:p-6 space-y-3 shadow-xs">
-                  <div className="w-10 h-10 rounded-xl bg-maroon-light text-maroon border border-maroon-border flex items-center justify-center">
+                <div className="h-full bg-beige/40 border border-tan/50 rounded-2xl p-5 sm:p-6 space-y-3 shadow-xs">
+                  <div className="w-10 h-10 rounded-xl bg-white text-brown border border-tan/50 flex items-center justify-center">
                     <Icon className="w-5 h-5" />
                   </div>
                   <h3 className="font-display text-lg font-bold text-ink">{pillar.title}</h3>
@@ -472,9 +457,9 @@ export default function HomePage() {
           aria-labelledby="visit-heading"
           className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"
         >
-          <div className="bg-maroon-deep text-ivory rounded-2xl p-6 sm:p-10 lg:p-12 grid grid-cols-1 md:grid-cols-12 gap-6 sm:gap-8 items-center heritage-pattern border border-gold/30 shadow-sm">
+          <div className="bg-brown text-cream rounded-2xl p-6 sm:p-10 lg:p-12 grid grid-cols-1 md:grid-cols-12 gap-6 sm:gap-8 items-center heritage-pattern border border-tan/50 shadow-sm">
             <div className="md:col-span-7 space-y-4">
-              <p className="text-[11px] font-brand font-bold uppercase tracking-[0.24em] text-gold-light">
+              <p className="text-[11px] font-brand font-bold uppercase tracking-[0.24em] text-beige">
                 Showroom Visits &amp; Styling Enquiries
               </p>
               <h2
@@ -484,24 +469,24 @@ export default function HomePage() {
                 Visit or Contact {shopName}
               </h2>
               {address && (
-                <p className="text-sm sm:text-base text-ivory/90 flex items-start gap-2.5">
-                  <MapPin className="w-5 h-5 text-gold-light flex-shrink-0 mt-0.5" />
+                <p className="text-sm sm:text-base text-cream flex items-start gap-2.5">
+                  <MapPin className="w-5 h-5 text-beige flex-shrink-0 mt-0.5" />
                   <span>{address}</span>
                 </p>
               )}
               {openingHours && (
-                <p className="text-sm text-ivory/85 flex items-center gap-2.5">
-                  <Clock className="w-4 h-4 text-gold-light flex-shrink-0" />
+                <p className="text-sm text-beige flex items-center gap-2.5">
+                  <Clock className="w-4 h-4 text-beige flex-shrink-0" />
                   <span>{openingHours}</span>
                 </p>
               )}
               {callHref && phoneDisplay && (
-                <p className="text-sm text-ivory/90 flex items-center gap-2.5">
-                  <Phone className="w-4 h-4 text-gold-light flex-shrink-0" />
+                <p className="text-sm text-cream flex items-center gap-2.5">
+                  <Phone className="w-4 h-4 text-beige flex-shrink-0" />
                   <a
                     href={callHref}
                     onClick={() => trackPhoneClick('home_visit')}
-                    className="hover:text-gold-light font-semibold underline-offset-4 hover:underline"
+                    className="hover:text-beige font-semibold underline-offset-4 hover:underline"
                   >
                     {phoneDisplay}
                   </a>
@@ -516,7 +501,7 @@ export default function HomePage() {
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => trackWhatsAppClick('home_visit', 'general')}
-                  className="btn-interactive inline-flex items-center justify-center gap-2 px-5 py-3 min-h-[44px] rounded-xl bg-gold-light hover:bg-ivory text-ink font-bold text-sm shadow"
+                  className="btn-interactive inline-flex items-center justify-center gap-2 px-5 py-3 min-h-[44px] rounded-xl bg-white hover:bg-cream text-ink font-bold text-sm shadow"
                 >
                   <MessageCircle className="w-4 h-4" />
                   <span>Enquire on WhatsApp</span>
@@ -524,7 +509,7 @@ export default function HomePage() {
               )}
               <Link
                 to="/contact"
-                className="btn-interactive inline-flex items-center justify-center gap-2 px-5 py-3 min-h-[44px] rounded-xl border border-gold-light/50 bg-maroon/70 hover:bg-maroon text-white font-semibold text-sm"
+                className="btn-interactive inline-flex items-center justify-center gap-2 px-5 py-3 min-h-[44px] rounded-xl border border-beige/60 bg-brown-mid hover:bg-brown-mid/80 text-white font-semibold text-sm"
               >
                 <span>Request Callback / Visit</span>
                 <ArrowRight className="w-4 h-4" />
@@ -535,9 +520,9 @@ export default function HomePage() {
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => trackDirectionsClick('home_visit')}
-                  className="btn-interactive inline-flex items-center justify-center gap-2 px-5 py-3 min-h-[44px] rounded-xl border border-white/25 hover:bg-white/10 text-ivory font-semibold text-sm"
+                  className="btn-interactive inline-flex items-center justify-center gap-2 px-5 py-3 min-h-[44px] rounded-xl border border-beige/40 hover:bg-white/10 text-cream font-semibold text-sm"
                 >
-                  <MapPin className="w-4 h-4 text-gold-light" />
+                  <MapPin className="w-4 h-4 text-beige" />
                   <span>Get Directions</span>
                 </a>
               )}

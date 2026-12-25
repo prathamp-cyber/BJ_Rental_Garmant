@@ -288,7 +288,7 @@ export default function BookingsDetailPage() {
   if (loading) {
     return (
       <div className="py-16 text-center">
-        <RefreshCw className="w-8 h-8 animate-spin text-maroon mx-auto mb-3" />
+        <RefreshCw className="w-8 h-8 animate-spin text-brown mx-auto mb-3" />
         <p className="text-sm font-medium text-ink-muted">Loading transaction details...</p>
       </div>
     )
@@ -297,13 +297,13 @@ export default function BookingsDetailPage() {
   if (error || !booking) {
     return (
       <div className="space-y-6 max-w-xl mx-auto mt-8">
-        <div className="bg-ivory-soft border border-maroon/40 text-ink p-4 rounded-xl flex items-center gap-3 text-sm">
+        <div className="bg-beige/40 border border-brown/40 text-ink p-4 rounded-xl flex items-center gap-3 text-sm">
           <AlertCircle className="w-5 h-5 flex-shrink-0" />
           <span>{error || 'Transaction not found'}</span>
         </div>
         <Link
           to="/admin/bookings"
-          className="inline-flex items-center gap-2 min-h-[44px] text-sm font-semibold text-ink hover:text-maroon"
+          className="inline-flex items-center gap-2 min-h-[44px] text-sm font-semibold text-ink hover:text-brown"
         >
           <ArrowLeft className="w-4 h-4" /> Back to Sales &amp; Rentals
         </Link>
@@ -336,7 +336,7 @@ export default function BookingsDetailPage() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <Link
           to="/admin/bookings"
-          className="inline-flex items-center gap-1.5 min-h-[44px] text-sm font-semibold text-ink-muted hover:text-maroon transition-colors self-start"
+          className="inline-flex items-center gap-1.5 min-h-[44px] text-sm font-semibold text-ink-muted hover:text-brown transition-colors self-start"
         >
           <ArrowLeft className="w-4 h-4" /> Back to Sales &amp; Rentals
         </Link>
@@ -344,21 +344,21 @@ export default function BookingsDetailPage() {
           <button
             onClick={handleInvoiceAction}
             disabled={generatingInvoice || loadingInvoice}
-            className="inline-flex items-center justify-center gap-2 px-3.5 py-2 min-h-[44px] bg-surface hover:bg-ivory-soft border border-sand text-ink font-semibold text-xs sm:text-sm rounded-xl shadow-xs transition-colors disabled:opacity-50 cursor-pointer"
+            className="inline-flex items-center justify-center gap-2 px-3.5 py-2 min-h-[44px] bg-surface hover:bg-beige/40 border border-beige text-ink font-semibold text-xs sm:text-sm rounded-xl shadow-xs transition-colors disabled:opacity-50 cursor-pointer"
           >
             {generatingInvoice ? (
               <>
-                <RefreshCw className="w-4 h-4 animate-spin text-maroon" />
+                <RefreshCw className="w-4 h-4 animate-spin text-brown" />
                 <span>Generating...</span>
               </>
             ) : invoice?.invoice_number ? (
               <>
-                <Download className="w-4 h-4 text-maroon" />
+                <Download className="w-4 h-4 text-brown" />
                 <span>Download Invoice ({invoice.invoice_number})</span>
               </>
             ) : (
               <>
-                <FileText className="w-4 h-4 text-maroon" />
+                <FileText className="w-4 h-4 text-brown" />
                 <span>{isRental ? 'Generate Rental Invoice' : 'Generate Sale Invoice'}</span>
               </>
             )}
@@ -371,10 +371,10 @@ export default function BookingsDetailPage() {
 
       {/* Overdue Alert Banner (Rentals) */}
       {isRental && booking.status === 'active' && overdueDays > 0 && (
-        <div className="bg-ivory-soft border border-maroon/40 text-ink p-4 rounded-xl flex items-center gap-3 text-sm">
-          <AlertTriangle className="w-5 h-5 text-maroon flex-shrink-0" />
+        <div className="bg-beige/40 border border-brown/40 text-ink p-4 rounded-xl flex items-center gap-3 text-sm">
+          <AlertTriangle className="w-5 h-5 text-brown flex-shrink-0" />
           <div>
-            <strong className="font-bold text-maroon-deep">Rental Overdue by {overdueDays} {overdueDays === 1 ? 'day' : 'days'}</strong>
+            <strong className="font-bold text-ink">Rental Overdue by {overdueDays} {overdueDays === 1 ? 'day' : 'days'}</strong>
             <span className="block text-xs text-ink-muted mt-0.5">
               Due return date was {booking.due_date}. Record return or contact the customer.
             </span>
@@ -383,16 +383,16 @@ export default function BookingsDetailPage() {
       )}
 
       {fallbackPdfUrl && (
-        <div role="alert" className="bg-amber-50 border border-amber-200 text-amber-950 p-4 rounded-xl space-y-2.5 text-sm">
+        <div role="alert" className="bg-beige/60 border border-tan text-ink p-4 rounded-xl space-y-2.5 text-sm">
           <div className="flex items-start gap-3">
-            <AlertTriangle className="w-5 h-5 flex-shrink-0 mt-0.5 text-amber-700" />
+            <AlertTriangle className="w-5 h-5 flex-shrink-0 mt-0.5 text-ink" />
             <span>{invoiceBlockedMsg || 'Automatic PDF download was blocked. Use the link below.'}</span>
           </div>
           <div className="pl-8 flex flex-wrap gap-2">
             <a
               href={fallbackPdfUrl.url}
               download={fallbackPdfUrl.filename}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-950 font-semibold text-xs"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-beige/60 hover:bg-beige/60 text-ink font-semibold text-xs"
             >
               <Download className="w-3.5 h-3.5" /> Save PDF
             </a>
@@ -400,7 +400,7 @@ export default function BookingsDetailPage() {
               href={fallbackPdfUrl.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-amber-300 bg-white hover:bg-amber-50 text-amber-900 font-semibold text-xs"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-tan bg-white hover:bg-beige/60 text-ink font-semibold text-xs"
             >
               <ExternalLink className="w-3.5 h-3.5" /> Open in new tab
             </a>
@@ -411,14 +411,14 @@ export default function BookingsDetailPage() {
       {/* Lifecycle Action Buttons */}
       {((isRental && (booking.status === 'reserved' || booking.status === 'active')) ||
         (!isRental && booking.status === 'completed')) && (
-        <div className="bg-surface rounded-xl border border-sand p-4 flex flex-wrap items-center gap-3">
+        <div className="bg-surface rounded-xl border border-beige p-4 flex flex-wrap items-center gap-3">
           {isRental && booking.status === 'reserved' && (
             <>
               <button
                 type="button"
                 onClick={handlePickup}
                 disabled={actionBusy}
-                className="inline-flex items-center gap-2 px-4 py-2.5 min-h-[44px] rounded-xl bg-maroon hover:bg-maroon-hover text-white text-sm font-semibold cursor-pointer disabled:opacity-50"
+                className="inline-flex items-center gap-2 px-4 py-2.5 min-h-[44px] rounded-xl bg-brown hover:bg-brown-mid text-white text-sm font-semibold cursor-pointer disabled:opacity-50"
               >
                 <PackageCheck className="w-4 h-4" /> Mark Picked Up
               </button>
@@ -426,9 +426,9 @@ export default function BookingsDetailPage() {
                 type="button"
                 onClick={() => setShowCancelPanel((v) => !v)}
                 disabled={actionBusy}
-                className="inline-flex items-center gap-2 px-4 py-2.5 min-h-[44px] rounded-xl border border-maroon/40 bg-ivory-soft hover:bg-sand/60 text-ink text-sm font-semibold cursor-pointer"
+                className="inline-flex items-center gap-2 px-4 py-2.5 min-h-[44px] rounded-xl border border-brown/40 bg-beige/40 hover:bg-beige/60 text-ink text-sm font-semibold cursor-pointer"
               >
-                <Ban className="w-4 h-4 text-maroon" /> Cancel Reservation
+                <Ban className="w-4 h-4 text-brown" /> Cancel Reservation
               </button>
             </>
           )}
@@ -438,7 +438,7 @@ export default function BookingsDetailPage() {
               type="button"
               onClick={() => setShowReturnPanel((v) => !v)}
               disabled={actionBusy}
-              className="inline-flex items-center gap-2 px-4 py-2.5 min-h-[44px] rounded-xl bg-maroon hover:bg-maroon-hover text-white text-sm font-semibold cursor-pointer"
+              className="inline-flex items-center gap-2 px-4 py-2.5 min-h-[44px] rounded-xl bg-brown hover:bg-brown-mid text-white text-sm font-semibold cursor-pointer"
             >
               <RotateCcw className="w-4 h-4" />
               {showReturnPanel ? 'Hide Return Form' : 'Record Return'}
@@ -450,9 +450,9 @@ export default function BookingsDetailPage() {
               type="button"
               onClick={() => setShowCancelPanel((v) => !v)}
               disabled={actionBusy}
-              className="inline-flex items-center gap-2 px-4 py-2.5 min-h-[44px] rounded-xl border border-maroon/40 bg-ivory-soft hover:bg-sand/60 text-ink text-sm font-semibold cursor-pointer"
+              className="inline-flex items-center gap-2 px-4 py-2.5 min-h-[44px] rounded-xl border border-brown/40 bg-beige/40 hover:bg-beige/60 text-ink text-sm font-semibold cursor-pointer"
             >
-              <Ban className="w-4 h-4 text-maroon" /> Cancel Sale
+              <Ban className="w-4 h-4 text-brown" /> Cancel Sale
             </button>
           )}
         </div>
@@ -462,7 +462,7 @@ export default function BookingsDetailPage() {
       {showCancelPanel && (
         <form
           onSubmit={handleCancelSubmit}
-          className="bg-ivory-soft border border-maroon/35 rounded-xl p-5 space-y-3"
+          className="bg-beige/40 border border-brown/35 rounded-xl p-5 space-y-3"
         >
           <h3 className="font-bold text-ink text-base">
             {isRental ? 'Confirm Rental Cancellation' : 'Confirm Sale Cancellation'}
@@ -477,20 +477,20 @@ export default function BookingsDetailPage() {
             value={cancelReason}
             onChange={(e) => setCancelReason(e.target.value)}
             placeholder="Reason for cancellation (optional)"
-            className="w-full px-3.5 py-2.5 min-h-[44px] rounded-xl border border-sand bg-surface text-base lg:text-sm text-ink"
+            className="w-full px-3.5 py-2.5 min-h-[44px] rounded-xl border border-beige bg-surface text-base lg:text-sm text-ink"
           />
           <div className="flex flex-wrap gap-2 justify-end">
             <button
               type="button"
               onClick={() => setShowCancelPanel(false)}
-              className="px-4 py-2 min-h-[44px] rounded-xl border border-sand bg-surface text-ink text-xs font-semibold cursor-pointer"
+              className="px-4 py-2 min-h-[44px] rounded-xl border border-beige bg-surface text-ink text-xs font-semibold cursor-pointer"
             >
               Keep Order
             </button>
             <button
               type="submit"
               disabled={actionBusy}
-              className="px-4 py-2 min-h-[44px] rounded-xl bg-maroon-deep hover:bg-maroon text-white text-xs font-semibold cursor-pointer disabled:opacity-50"
+              className="px-4 py-2 min-h-[44px] rounded-xl bg-brown hover:bg-brown text-white text-xs font-semibold cursor-pointer disabled:opacity-50"
             >
               {actionBusy ? 'Cancelling...' : isRental ? 'Confirm Cancel Rental' : 'Confirm Cancel Sale'}
             </button>
@@ -502,9 +502,9 @@ export default function BookingsDetailPage() {
       {isRental && booking.status === 'active' && showReturnPanel && (
         <form
           onSubmit={handleReturnSubmit}
-          className="bg-surface border border-gold/50 rounded-xl p-5 sm:p-6 shadow-sm space-y-5"
+          className="bg-surface border border-tan/50 rounded-xl p-5 sm:p-6 shadow-sm space-y-5"
         >
-          <div className="border-b border-sand pb-3">
+          <div className="border-b border-beige pb-3">
             <h2 className="font-display text-xl font-bold text-ink">Record Rental Return</h2>
             <p className="text-xs text-ink-muted">
               Check garment condition, record any damage or late fee, and settle security deposit refund.
@@ -513,7 +513,7 @@ export default function BookingsDetailPage() {
 
           <div className="space-y-4">
             {returnItems.map((it, idx) => (
-              <div key={it.piece_id} className="p-4 rounded-xl bg-ivory border border-sand space-y-3">
+              <div key={it.piece_id} className="p-4 rounded-xl bg-cream border border-beige space-y-3">
                 <div className="font-bold text-sm text-ink">{it.name}</div>
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                   <div>
@@ -528,7 +528,7 @@ export default function BookingsDetailPage() {
                         )
                       }}
                       placeholder="e.g. Good / minor stain"
-                      className="w-full px-3 py-2 min-h-[40px] rounded-lg border border-sand bg-surface text-base lg:text-xs text-ink"
+                      className="w-full px-3 py-2 min-h-[40px] rounded-lg border border-beige bg-surface text-base lg:text-xs text-ink"
                     />
                   </div>
                   <div>
@@ -544,7 +544,7 @@ export default function BookingsDetailPage() {
                           prev.map((row, i) => (i === idx ? { ...row, damage_charge: val } : row))
                         )
                       }}
-                      className="w-full px-3 py-2 min-h-[40px] rounded-lg border border-sand bg-surface text-base lg:text-xs text-ink"
+                      className="w-full px-3 py-2 min-h-[40px] rounded-lg border border-beige bg-surface text-base lg:text-xs text-ink"
                     />
                   </div>
                   <div>
@@ -559,7 +559,7 @@ export default function BookingsDetailPage() {
                         )
                       }}
                       placeholder="Optional note"
-                      className="w-full px-3 py-2 min-h-[40px] rounded-lg border border-sand bg-surface text-base lg:text-xs text-ink"
+                      className="w-full px-3 py-2 min-h-[40px] rounded-lg border border-beige bg-surface text-base lg:text-xs text-ink"
                     />
                   </div>
                 </div>
@@ -578,7 +578,7 @@ export default function BookingsDetailPage() {
                 step="50"
                 value={lateFeeOverride}
                 onChange={(e) => setLateFeeOverride(e.target.value)}
-                className="w-full px-3 py-2.5 min-h-[44px] rounded-xl border border-sand bg-surface text-base lg:text-sm text-ink"
+                className="w-full px-3 py-2.5 min-h-[44px] rounded-xl border border-beige bg-surface text-base lg:text-sm text-ink"
               />
             </div>
 
@@ -592,7 +592,7 @@ export default function BookingsDetailPage() {
                 step="50"
                 value={depositRefundAmount}
                 onChange={(e) => setDepositRefundAmount(e.target.value)}
-                className="w-full px-3 py-2.5 min-h-[44px] rounded-xl border border-sand bg-surface text-base lg:text-sm text-ink"
+                className="w-full px-3 py-2.5 min-h-[44px] rounded-xl border border-beige bg-surface text-base lg:text-sm text-ink"
               />
               <span className="text-[11px] text-ink-muted">
                 Held deposit: ₹{Number(financials.deposit_held || 0).toLocaleString('en-IN')}
@@ -604,7 +604,7 @@ export default function BookingsDetailPage() {
               <select
                 value={depositRefundMethod}
                 onChange={(e) => setDepositRefundMethod(e.target.value)}
-                className="w-full px-3 py-2.5 min-h-[44px] rounded-xl border border-sand bg-surface text-base lg:text-sm text-ink"
+                className="w-full px-3 py-2.5 min-h-[44px] rounded-xl border border-beige bg-surface text-base lg:text-sm text-ink"
               >
                 <option value="cash">Cash</option>
                 <option value="upi">UPI</option>
@@ -620,23 +620,23 @@ export default function BookingsDetailPage() {
               type="checkbox"
               checked={sendToCleaning}
               onChange={(e) => setSendToCleaning(e.target.checked)}
-              className="w-4 h-4 accent-maroon rounded cursor-pointer"
+              className="w-4 h-4 accent-brown rounded cursor-pointer"
             />
             <span>Send returned piece(s) to In Cleaning</span>
           </label>
 
-          <div className="flex justify-end gap-2 pt-2 border-t border-sand">
+          <div className="flex justify-end gap-2 pt-2 border-t border-beige">
             <button
               type="button"
               onClick={() => setShowReturnPanel(false)}
-              className="px-4 py-2.5 min-h-[44px] rounded-xl border border-sand text-ink text-sm font-semibold cursor-pointer"
+              className="px-4 py-2.5 min-h-[44px] rounded-xl border border-beige text-ink text-sm font-semibold cursor-pointer"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={actionBusy}
-              className="px-5 py-2.5 min-h-[44px] rounded-xl bg-maroon hover:bg-maroon-hover text-white text-sm font-semibold cursor-pointer disabled:opacity-50"
+              className="px-5 py-2.5 min-h-[44px] rounded-xl bg-brown hover:bg-brown-mid text-white text-sm font-semibold cursor-pointer disabled:opacity-50"
             >
               {actionBusy ? 'Saving Return...' : 'Complete Return'}
             </button>
@@ -645,8 +645,8 @@ export default function BookingsDetailPage() {
       )}
 
       {/* Main Summary Card */}
-      <div className="bg-surface rounded-xl border border-sand p-5 sm:p-8 shadow-sm space-y-6">
-        <div className="border-b border-sand pb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+      <div className="bg-surface rounded-xl border border-beige p-5 sm:p-8 shadow-sm space-y-6">
+        <div className="border-b border-beige pb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div>
             <h1 className="font-display text-2xl font-bold text-ink">
               {isMixed ? 'Sale & Rental Bill' : isRental ? 'Rental Summary' : 'Sale Summary'} ({booking.booking_no})
@@ -658,7 +658,7 @@ export default function BookingsDetailPage() {
               Created: {new Date(booking.created_at).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}
             </span>
             {invoice?.invoice_number && (
-              <span className="text-xs font-semibold text-maroon block mt-0.5">
+              <span className="text-xs font-semibold text-brown block mt-0.5">
                 Invoice: {invoice.invoice_number}
               </span>
             )}
@@ -668,9 +668,9 @@ export default function BookingsDetailPage() {
         {/* Customer Section */}
         <div className="space-y-3">
           <h3 className="text-xs font-bold uppercase tracking-wider text-ink-muted flex items-center gap-1.5">
-            <User className="w-3.5 h-3.5 text-maroon" /> Customer Details
+            <User className="w-3.5 h-3.5 text-brown" /> Customer Details
           </h3>
-          <div className="bg-ivory p-4 rounded-xl space-y-2 border border-sand">
+          <div className="bg-cream p-4 rounded-xl space-y-2 border border-beige">
             <div className="font-bold text-ink text-base">{booking.customer_name}</div>
             <div className="text-xs text-ink-muted flex items-center gap-2">
               <Phone className="w-3.5 h-3.5 text-ink-muted" />
@@ -697,10 +697,10 @@ export default function BookingsDetailPage() {
               return (
                 <div
                   key={item.id || item.piece_id}
-                  className="bg-ivory p-4 rounded-xl flex items-center justify-between gap-3 border border-sand"
+                  className="bg-cream p-4 rounded-xl flex items-center justify-between gap-3 border border-beige"
                 >
                   <div className="flex items-center gap-3 min-w-0">
-                    <div className="w-12 h-12 rounded-lg bg-ivory-soft overflow-hidden flex items-center justify-center flex-shrink-0 border border-sand">
+                    <div className="w-12 h-12 rounded-lg bg-beige/40 overflow-hidden flex items-center justify-center flex-shrink-0 border border-beige">
                       {p.photo_url ? (
                         <img
                           src={photoUrl(p.photo_url, 480)}
@@ -715,15 +715,15 @@ export default function BookingsDetailPage() {
                       <div className="flex flex-wrap items-center gap-2">
                         <Link
                           to={`/admin/inventory/${p.id}`}
-                          className="font-bold text-ink hover:text-maroon transition-colors truncate"
+                          className="font-bold text-ink hover:text-brown transition-colors truncate"
                         >
                           {p.name || 'Unknown Piece'}
                         </Link>
                         <span
                           className={`px-2 py-0.5 rounded-full text-[10px] font-bold uppercase border ${
                             itemKind === 'sale'
-                              ? 'bg-maroon-light text-maroon border-maroon-border'
-                              : 'bg-gold-light text-ink border-gold/50'
+                              ? 'bg-cream text-brown border-tan'
+                              : 'bg-beige text-ink border-tan/50'
                           }`}
                         >
                           {itemKind === 'sale' ? 'Buy' : 'Rent'}
@@ -744,7 +744,7 @@ export default function BookingsDetailPage() {
                     <span className="text-xs text-ink-muted block">
                       {itemKind === 'sale' ? 'Sale Price' : 'Rent'}
                     </span>
-                    <span className="font-extrabold text-maroon text-base">
+                    <span className="font-extrabold text-brown text-base">
                       ₹{Number(item.rent_price || p.rent_price || 0).toLocaleString('en-IN')}
                     </span>
                   </div>
@@ -756,9 +756,9 @@ export default function BookingsDetailPage() {
 
         {/* Dates & Billing Summary */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 pt-2">
-          <div className="p-4 bg-ivory border border-sand rounded-xl space-y-2">
+          <div className="p-4 bg-cream border border-beige rounded-xl space-y-2">
             <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-ink-muted">
-              <Calendar className="w-3.5 h-3.5 text-maroon" />
+              <Calendar className="w-3.5 h-3.5 text-brown" />
               <span>{isRental ? 'Rental Schedule' : 'Sale Date'}</span>
             </div>
             {isRental ? (
@@ -784,16 +784,16 @@ export default function BookingsDetailPage() {
               <div className="text-sm font-bold text-ink">{booking.rent_date}</div>
             )}
             {booking.notes && (
-              <p className="text-xs text-ink-muted pt-1 border-t border-sand">{booking.notes}</p>
+              <p className="text-xs text-ink-muted pt-1 border-t border-beige">{booking.notes}</p>
             )}
             {booking.cancel_reason && (
-              <p className="text-xs text-ink pt-1 border-t border-sand font-medium">
+              <p className="text-xs text-ink pt-1 border-t border-beige font-medium">
                 Cancel reason: {booking.cancel_reason}
               </p>
             )}
           </div>
 
-          <div className="p-4 bg-ivory border border-sand rounded-xl space-y-1.5 text-sm">
+          <div className="p-4 bg-cream border border-beige rounded-xl space-y-1.5 text-sm">
             <div className="flex items-center justify-between text-xs text-ink-muted">
               <span>Subtotal</span>
               <span className="font-semibold text-ink">₹{subtotal.toLocaleString('en-IN')}</span>
@@ -816,13 +816,13 @@ export default function BookingsDetailPage() {
                 <span className="font-semibold text-ink">₹{damageCharge.toLocaleString('en-IN')}</span>
               </div>
             )}
-            <div className="flex items-center justify-between pt-1.5 border-t border-sand font-bold text-ink">
+            <div className="flex items-center justify-between pt-1.5 border-t border-beige font-bold text-ink">
               <span>Bill Total (Charges)</span>
-              <span className="text-maroon">₹{netCharges.toLocaleString('en-IN')}</span>
+              <span className="text-brown">₹{netCharges.toLocaleString('en-IN')}</span>
             </div>
             <div className="flex items-center justify-between text-xs text-ink-muted pt-1">
               <span>Paid Towards Charges</span>
-              <span className="font-semibold text-emerald-800">
+              <span className="font-semibold text-brown">
                 ₹{Number(financials.paid_in_charges || 0).toLocaleString('en-IN')}
               </span>
             </div>
@@ -833,14 +833,14 @@ export default function BookingsDetailPage() {
               </span>
             </div>
             {isRental && (depositAmount > 0 || Number(financials.deposit_held || 0) > 0) && (
-              <div className="mt-2 pt-2 border-t border-dashed border-gold/50 space-y-1">
+              <div className="mt-2 pt-2 border-t border-dashed border-tan/50 space-y-1">
                 <div className="flex items-center justify-between text-xs text-ink-muted">
                   <span>Security Deposit (Refundable · Separate)</span>
                   <span className="font-semibold text-ink">₹{depositAmount.toLocaleString('en-IN')}</span>
                 </div>
                 <div className="flex items-center justify-between text-xs text-ink-muted">
                   <span>Deposit Currently Held</span>
-                  <span className="font-semibold text-gold-dark">
+                  <span className="font-semibold text-brown-mid">
                     ₹{Number(financials.deposit_held || 0).toLocaleString('en-IN')}
                   </span>
                 </div>
@@ -851,17 +851,17 @@ export default function BookingsDetailPage() {
       </div>
 
       {/* Payments Panel */}
-      <div className="bg-surface rounded-xl border border-sand p-5 sm:p-8 shadow-sm space-y-5">
-        <div className="flex items-center justify-between border-b border-sand pb-3">
+      <div className="bg-surface rounded-xl border border-beige p-5 sm:p-8 shadow-sm space-y-5">
+        <div className="flex items-center justify-between border-b border-beige pb-3">
           <div>
             <h2 className="font-display text-xl font-bold text-ink flex items-center gap-2">
-              <IndianRupee className="w-5 h-5 text-maroon" /> Payments Ledger
+              <IndianRupee className="w-5 h-5 text-brown" /> Payments Ledger
             </h2>
             <p className="text-xs text-ink-muted">
               Record incoming payments or deposit refunds for this {isRental ? 'rental' : 'sale'}.
             </p>
           </div>
-          <span className="px-2.5 py-1 rounded-full text-xs font-bold uppercase bg-ivory-soft border border-sand text-ink">
+          <span className="px-2.5 py-1 rounded-full text-xs font-bold uppercase bg-beige/40 border border-beige text-ink">
             {financials.payment_status || 'unpaid'}
           </span>
         </div>
@@ -869,11 +869,11 @@ export default function BookingsDetailPage() {
         {(booking.payments || []).length === 0 ? (
           <p className="text-xs text-ink-muted italic">No payments recorded yet.</p>
         ) : (
-          <div className="divide-y divide-sand border border-sand rounded-xl overflow-hidden">
+          <div className="divide-y divide-beige border border-beige rounded-xl overflow-hidden">
             {booking.payments.map((pmt) => (
               <div
                 key={pmt.id}
-                className="p-3.5 bg-ivory/40 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm"
+                className="p-3.5 bg-cream/40 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm"
               >
                 <div>
                   <span className="font-bold text-ink capitalize">
@@ -892,7 +892,7 @@ export default function BookingsDetailPage() {
                 </div>
                 <span
                   className={`font-extrabold ${
-                    pmt.direction === 'out' ? 'text-maroon' : 'text-emerald-800'
+                    pmt.direction === 'out' ? 'text-brown' : 'text-brown'
                   }`}
                 >
                   {pmt.direction === 'out' ? '- ' : '+ '}₹{Number(pmt.amount).toLocaleString('en-IN')}
@@ -911,7 +911,7 @@ export default function BookingsDetailPage() {
               value={paymentAmount}
               onChange={(e) => setPaymentAmount(e.target.value)}
               placeholder="0"
-              className="w-full px-3 py-2 min-h-[42px] rounded-xl border border-sand bg-surface text-base lg:text-sm text-ink"
+              className="w-full px-3 py-2 min-h-[42px] rounded-xl border border-beige bg-surface text-base lg:text-sm text-ink"
             />
           </div>
           <div className="sm:col-span-2">
@@ -919,7 +919,7 @@ export default function BookingsDetailPage() {
             <select
               value={paymentMethod}
               onChange={(e) => setPaymentMethod(e.target.value)}
-              className="w-full px-3 py-2 min-h-[42px] rounded-xl border border-sand bg-surface text-base lg:text-sm text-ink"
+              className="w-full px-3 py-2 min-h-[42px] rounded-xl border border-beige bg-surface text-base lg:text-sm text-ink"
             >
               <option value="cash">Cash</option>
               <option value="upi">UPI</option>
@@ -935,7 +935,7 @@ export default function BookingsDetailPage() {
                 <select
                   value={paymentDirection}
                   onChange={(e) => setPaymentDirection(e.target.value)}
-                  className="w-full px-3 py-2 min-h-[42px] rounded-xl border border-sand bg-surface text-base lg:text-sm text-ink"
+                  className="w-full px-3 py-2 min-h-[42px] rounded-xl border border-beige bg-surface text-base lg:text-sm text-ink"
                 >
                   <option value="in">In</option>
                   <option value="out">Out (Refund)</option>
@@ -946,7 +946,7 @@ export default function BookingsDetailPage() {
                 <select
                   value={paymentPurpose}
                   onChange={(e) => setPaymentPurpose(e.target.value)}
-                  className="w-full px-3 py-2 min-h-[42px] rounded-xl border border-sand bg-surface text-base lg:text-sm text-ink"
+                  className="w-full px-3 py-2 min-h-[42px] rounded-xl border border-beige bg-surface text-base lg:text-sm text-ink"
                 >
                   <option value="rent">Rent</option>
                   <option value="deposit">Deposit</option>
@@ -964,14 +964,14 @@ export default function BookingsDetailPage() {
               value={paymentNote}
               onChange={(e) => setPaymentNote(e.target.value)}
               placeholder="Reference or note"
-              className="w-full px-3 py-2 min-h-[42px] rounded-xl border border-sand bg-surface text-base lg:text-sm text-ink"
+              className="w-full px-3 py-2 min-h-[42px] rounded-xl border border-beige bg-surface text-base lg:text-sm text-ink"
             />
           </div>
           <div className={isRental ? 'sm:col-span-12 flex justify-end' : 'sm:col-span-2 flex items-end'}>
             <button
               type="submit"
               disabled={actionBusy || !paymentAmount}
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-4 py-2 min-h-[42px] rounded-xl bg-maroon hover:bg-maroon-hover text-white text-xs font-semibold cursor-pointer disabled:opacity-50"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-4 py-2 min-h-[42px] rounded-xl bg-brown hover:bg-brown-mid text-white text-xs font-semibold cursor-pointer disabled:opacity-50"
             >
               {actionBusy ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : 'Add Payment'}
             </button>

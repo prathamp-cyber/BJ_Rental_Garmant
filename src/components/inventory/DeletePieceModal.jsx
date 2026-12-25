@@ -35,10 +35,10 @@ export default function DeletePieceModal({
       aria-labelledby="delete-piece-title"
       data-testid="delete-piece-modal"
     >
-      <div className="w-full max-w-md bg-surface rounded-2xl border border-sand shadow-2xl overflow-hidden my-auto">
-        <div className="px-5 py-4 border-b border-sand flex items-start justify-between gap-3 bg-ivory-soft">
+      <div className="w-full max-w-md bg-surface rounded-2xl border border-beige shadow-2xl overflow-hidden my-auto">
+        <div className="px-5 py-4 border-b border-beige flex items-start justify-between gap-3 bg-beige/40">
           <div className="flex items-start gap-3">
-            <div className="w-10 h-10 rounded-full bg-surface text-maroon border border-maroon/35 flex items-center justify-center flex-shrink-0">
+            <div className="w-10 h-10 rounded-full bg-surface text-brown border border-brown/35 flex items-center justify-center flex-shrink-0">
               <AlertTriangle className="w-5 h-5" />
             </div>
             <div>
@@ -63,8 +63,8 @@ export default function DeletePieceModal({
 
         <div className="p-5 space-y-4">
           {/* Product Preview Card */}
-          <div className="flex items-center gap-3.5 p-3 rounded-xl border border-sand bg-ivory/70">
-            <div className="w-16 h-16 rounded-lg overflow-hidden bg-maroon-deep border border-sand flex items-center justify-center flex-shrink-0">
+          <div className="flex items-center gap-3.5 p-3 rounded-xl border border-beige bg-cream/70">
+            <div className="w-16 h-16 rounded-lg overflow-hidden bg-brown border border-beige flex items-center justify-center flex-shrink-0">
               {piece.photo_url ? (
                 <img
                   src={photoUrl(piece.photo_url, 240)}
@@ -87,9 +87,9 @@ export default function DeletePieceModal({
           </div>
 
           {/* Inventory & Transaction Impact Warning */}
-          <div className="rounded-xl border border-sand bg-ivory p-3.5 text-xs text-ink space-y-1.5 leading-relaxed">
+          <div className="rounded-xl border border-beige bg-cream p-3.5 text-xs text-ink space-y-1.5 leading-relaxed">
             {requiresForce ? (
-              <p className="text-maroon-deep font-semibold">
+              <p className="text-ink font-semibold">
                 {piece.name} is currently on rent / has pending bookings
                 {activeRefs.length > 0 ? ` (${activeRefs.slice(0, 3).join(', ')})` : ''}. If you
                 delete it, it will be removed from inventory and from the website. Existing booking
@@ -124,7 +124,7 @@ export default function DeletePieceModal({
               type="button"
               onClick={onCancel}
               disabled={isDeleting}
-              className="px-4 py-2.5 min-h-[44px] rounded-xl border border-sand text-sm font-semibold text-ink hover:bg-ivory-soft transition-colors cursor-pointer disabled:opacity-50"
+              className="px-4 py-2.5 min-h-[44px] rounded-xl border border-beige text-sm font-semibold text-ink hover:bg-beige/40 transition-colors cursor-pointer disabled:opacity-50"
             >
               Cancel
             </button>
@@ -133,7 +133,7 @@ export default function DeletePieceModal({
               onClick={() => onConfirm?.(piece, { force: requiresForce })}
               disabled={isDeleting}
               data-testid="confirm-delete-piece-btn"
-              className="inline-flex items-center justify-center gap-2 px-5 py-2.5 min-h-[44px] rounded-xl bg-maroon-deep hover:bg-maroon text-white text-sm font-semibold shadow-xs transition-colors cursor-pointer disabled:opacity-50"
+              className="inline-flex items-center justify-center gap-2 px-5 py-2.5 min-h-[44px] rounded-xl bg-brown hover:bg-brown text-white text-sm font-semibold shadow-xs transition-colors cursor-pointer disabled:opacity-50"
             >
               {isDeleting ? (
                 <>

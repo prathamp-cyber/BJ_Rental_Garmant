@@ -26,9 +26,9 @@ const TABS = [
 
 function StatusBadge({ status }) {
   const map = {
-    pending: 'bg-amber-50 text-amber-800 border-amber-200',
-    approved: 'bg-emerald-50 text-emerald-800 border-emerald-200',
-    rejected: 'bg-ivory-soft text-maroon-deep border-maroon/40',
+    pending: 'bg-beige/60 text-ink border-tan',
+    approved: 'bg-cream text-brown border-tan',
+    rejected: 'bg-beige/40 text-ink border-brown/40',
   }
   const labels = {
     pending: 'Pending',
@@ -214,7 +214,7 @@ export default function WebsiteReviewsPage() {
       </div>
 
       {/* Tabs + Search */}
-      <div className="bg-surface rounded-xl border border-sand p-4 shadow-xs space-y-4">
+      <div className="bg-surface rounded-xl border border-beige p-4 shadow-xs space-y-4">
         <div className="flex flex-wrap items-center gap-2">
           {TABS.map((tab) => {
             const active = activeStatus === tab.value
@@ -225,8 +225,8 @@ export default function WebsiteReviewsPage() {
                 onClick={() => setActiveStatus(tab.value)}
                 className={`inline-flex items-center gap-2 px-4 py-2 min-h-[44px] rounded-xl text-sm font-semibold border transition-colors cursor-pointer ${
                   active
-                    ? 'bg-maroon text-white border-maroon'
-                    : 'bg-ivory text-ink border-sand hover:border-maroon/40'
+                    ? 'bg-brown text-white border-brown'
+                    : 'bg-cream text-ink border-beige hover:border-brown/40'
                 }`}
               >
                 <span>{tab.label}</span>
@@ -249,14 +249,14 @@ export default function WebsiteReviewsPage() {
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search by customer name, review text, or private contact..."
-            className="w-full pl-10 pr-10 py-2.5 min-h-[44px] rounded-xl border border-sand bg-ivory/40 text-base lg:text-sm text-ink focus:ring-2 focus:ring-maroon/20 focus:border-maroon focus:outline-none"
+            className="w-full pl-10 pr-10 py-2.5 min-h-[44px] rounded-xl border border-beige bg-cream/40 text-base lg:text-sm text-ink focus:ring-2 focus:ring-brown/20 focus:border-brown focus:outline-none"
           />
           {searchQuery && (
             <button
               type="button"
               onClick={() => setSearchQuery('')}
               aria-label="Clear search"
-              className="absolute right-1 top-1/2 -translate-y-1/2 min-w-[40px] min-h-[40px] flex items-center justify-center text-ink-muted hover:text-maroon cursor-pointer"
+              className="absolute right-1 top-1/2 -translate-y-1/2 min-w-[40px] min-h-[40px] flex items-center justify-center text-ink-muted hover:text-brown cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>
@@ -266,22 +266,22 @@ export default function WebsiteReviewsPage() {
 
       {loading ? (
         <div className="py-16 text-center">
-          <RefreshCw className="w-8 h-8 animate-spin text-maroon mx-auto mb-3" />
+          <RefreshCw className="w-8 h-8 animate-spin text-brown mx-auto mb-3" />
           <p className="text-sm text-ink-muted">Loading reviews...</p>
         </div>
       ) : error ? (
-        <div className="bg-ivory-soft border border-maroon/40 text-ink p-6 rounded-xl text-center space-y-3 font-medium">
+        <div className="bg-beige/40 border border-brown/40 text-ink p-6 rounded-xl text-center space-y-3 font-medium">
           <p className="text-sm">{error}</p>
           <button
             type="button"
             onClick={loadReviews}
-            className="px-4 py-2 min-h-[44px] rounded-xl bg-surface border border-sand hover:bg-ivory text-ink text-sm font-semibold cursor-pointer"
+            className="px-4 py-2 min-h-[44px] rounded-xl bg-surface border border-beige hover:bg-cream text-ink text-sm font-semibold cursor-pointer"
           >
             Retry
           </button>
         </div>
       ) : reviews.length === 0 ? (
-        <div className="bg-surface border border-sand rounded-xl p-10 text-center space-y-2">
+        <div className="bg-surface border border-beige rounded-xl p-10 text-center space-y-2">
           <p className="font-display text-xl font-bold text-ink">No reviews in this view</p>
           <p className="text-sm text-ink-muted">
             {activeStatus === 'pending'
@@ -301,7 +301,7 @@ export default function WebsiteReviewsPage() {
                   if (e.target.closest('button, a')) return
                   setSelectedReview(rev)
                 }}
-                className="bg-surface rounded-xl border border-sand p-5 shadow-xs space-y-4 cursor-pointer hover:border-maroon/40 transition-colors"
+                className="bg-surface rounded-xl border border-beige p-5 shadow-xs space-y-4 cursor-pointer hover:border-brown/40 transition-colors"
               >
                 <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
                   <div className="space-y-1">
@@ -315,7 +315,7 @@ export default function WebsiteReviewsPage() {
                           <Star
                             key={s}
                             className={`w-4 h-4 ${
-                              s <= rev.rating ? 'fill-gold text-gold' : 'text-sand'
+                              s <= rev.rating ? 'fill-tan text-tan' : 'text-beige'
                             }`}
                           />
                         ))}
@@ -332,7 +332,7 @@ export default function WebsiteReviewsPage() {
                   </div>
                 </div>
 
-                <p className="text-sm text-ink leading-relaxed whitespace-pre-line bg-ivory/50 border border-sand/70 rounded-xl p-3.5">
+                <p className="text-sm text-ink leading-relaxed whitespace-pre-line bg-cream/50 border border-beige/70 rounded-xl p-3.5">
                   {rev.review_text}
                 </p>
 
@@ -342,7 +342,7 @@ export default function WebsiteReviewsPage() {
                       type="button"
                       disabled={busy}
                       onClick={() => handleModerate(rev.id, 'approved')}
-                      className="inline-flex items-center gap-1.5 px-4 py-2 min-h-[44px] rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold disabled:opacity-50 cursor-pointer"
+                      className="inline-flex items-center gap-1.5 px-4 py-2 min-h-[44px] rounded-xl bg-brown hover:bg-cream text-white text-xs font-semibold disabled:opacity-50 cursor-pointer"
                     >
                       <CheckCircle2 className="w-4 h-4" />
                       Approve &amp; Publish
@@ -353,7 +353,7 @@ export default function WebsiteReviewsPage() {
                       type="button"
                       disabled={busy}
                       onClick={() => handleModerate(rev.id, 'rejected')}
-                      className="inline-flex items-center gap-1.5 px-4 py-2 min-h-[44px] rounded-xl border border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-900 text-xs font-semibold disabled:opacity-50 cursor-pointer"
+                      className="inline-flex items-center gap-1.5 px-4 py-2 min-h-[44px] rounded-xl border border-tan bg-beige/60 hover:bg-beige/60 text-ink text-xs font-semibold disabled:opacity-50 cursor-pointer"
                     >
                       <XCircle className="w-4 h-4" />
                       Reject
@@ -364,7 +364,7 @@ export default function WebsiteReviewsPage() {
                       type="button"
                       disabled={busy}
                       onClick={() => handleModerate(rev.id, 'pending')}
-                      className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[44px] rounded-xl border border-sand bg-ivory hover:bg-ivory-soft text-ink text-xs font-semibold disabled:opacity-50 cursor-pointer"
+                      className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[44px] rounded-xl border border-beige bg-cream hover:bg-beige/40 text-ink text-xs font-semibold disabled:opacity-50 cursor-pointer"
                     >
                       <Clock className="w-4 h-4" />
                       Move to Pending
@@ -377,7 +377,7 @@ export default function WebsiteReviewsPage() {
                         type="button"
                         disabled={busy}
                         onClick={() => handleDelete(rev.id)}
-                        className="px-3.5 py-2 min-h-[44px] rounded-xl bg-maroon-deep hover:bg-maroon text-white text-xs font-semibold disabled:opacity-50 cursor-pointer"
+                        className="px-3.5 py-2 min-h-[44px] rounded-xl bg-brown hover:bg-brown text-white text-xs font-semibold disabled:opacity-50 cursor-pointer"
                       >
                         Confirm Delete
                       </button>
@@ -385,7 +385,7 @@ export default function WebsiteReviewsPage() {
                         type="button"
                         disabled={busy}
                         onClick={() => setConfirmDeleteId(null)}
-                        className="px-3 py-2 min-h-[44px] rounded-xl border border-sand bg-surface text-xs font-semibold text-ink cursor-pointer"
+                        className="px-3 py-2 min-h-[44px] rounded-xl border border-beige bg-surface text-xs font-semibold text-ink cursor-pointer"
                       >
                         Cancel
                       </button>
@@ -395,7 +395,7 @@ export default function WebsiteReviewsPage() {
                       type="button"
                       disabled={busy}
                       onClick={() => setConfirmDeleteId(rev.id)}
-                      className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[44px] rounded-xl border border-maroon/35 bg-ivory-soft hover:bg-sand/60 text-ink text-xs font-semibold disabled:opacity-50 cursor-pointer"
+                      className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[44px] rounded-xl border border-brown/35 bg-beige/40 hover:bg-beige/60 text-ink text-xs font-semibold disabled:opacity-50 cursor-pointer"
                     >
                       <Trash2 className="w-4 h-4" />
                       Delete
@@ -425,10 +425,10 @@ export default function WebsiteReviewsPage() {
           onClick={() => setSelectedReview(null)}
         >
           <div
-            className="w-full max-w-lg bg-surface rounded-2xl border border-sand shadow-2xl p-6 space-y-4 my-auto"
+            className="w-full max-w-lg bg-surface rounded-2xl border border-beige shadow-2xl p-6 space-y-4 my-auto"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-start justify-between gap-3 border-b border-sand pb-3">
+            <div className="flex items-start justify-between gap-3 border-b border-beige pb-3">
               <div>
                 <div className="flex items-center gap-2">
                   <h2 className="font-display text-xl font-bold text-ink">
@@ -454,7 +454,7 @@ export default function WebsiteReviewsPage() {
                 <Star
                   key={s}
                   className={`w-4 h-4 ${
-                    s <= selectedReview.rating ? 'fill-gold text-gold' : 'text-sand'
+                    s <= selectedReview.rating ? 'fill-tan text-tan' : 'text-beige'
                   }`}
                 />
               ))}
@@ -464,7 +464,7 @@ export default function WebsiteReviewsPage() {
                 Private contact: <strong className="text-ink">{selectedReview.contact_info}</strong>
               </p>
             )}
-            <p className="text-sm text-ink leading-relaxed whitespace-pre-line bg-ivory/60 border border-sand rounded-xl p-3.5">
+            <p className="text-sm text-ink leading-relaxed whitespace-pre-line bg-cream/60 border border-beige rounded-xl p-3.5">
               {selectedReview.review_text}
             </p>
           </div>

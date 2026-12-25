@@ -42,10 +42,10 @@ export default function SizeGuideModal({ open, onClose, categoryName = '' }) {
         if (e.target === e.currentTarget) onClose()
       }}
     >
-      <div className="bg-surface w-full sm:max-w-xl max-h-[90dvh] sm:rounded-2xl rounded-t-2xl border border-sand shadow-2xl flex flex-col overflow-hidden">
-        <div className="px-5 py-4 border-b border-sand bg-ivory flex items-center justify-between gap-3">
+      <div className="bg-surface w-full sm:max-w-xl max-h-[90dvh] sm:rounded-2xl rounded-t-2xl border border-beige shadow-2xl flex flex-col overflow-hidden">
+        <div className="px-5 py-4 border-b border-beige bg-cream flex items-center justify-between gap-3">
           <div className="flex items-center gap-2.5">
-            <div className="w-9 h-9 rounded-xl bg-maroon-light text-maroon flex items-center justify-center">
+            <div className="w-9 h-9 rounded-xl bg-cream text-brown flex items-center justify-center">
               <Ruler className="w-4 h-4" />
             </div>
             <div>
@@ -62,17 +62,17 @@ export default function SizeGuideModal({ open, onClose, categoryName = '' }) {
             type="button"
             onClick={onClose}
             aria-label="Close size guide"
-            className="w-10 h-10 rounded-full bg-surface border border-sand hover:bg-ivory-soft text-ink flex items-center justify-center cursor-pointer"
+            className="w-10 h-10 rounded-full bg-surface border border-beige hover:bg-beige/40 text-ink flex items-center justify-center cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
         <div className="overflow-y-auto p-5 space-y-4">
-          <div className="overflow-x-auto rounded-xl border border-sand">
+          <div className="overflow-x-auto rounded-xl border border-beige">
             <table className="w-full text-left border-collapse text-sm">
               <thead>
-                <tr className="bg-ivory-soft border-b border-sand text-xs uppercase tracking-wider text-ink-muted">
+                <tr className="bg-beige/40 border-b border-beige text-xs uppercase tracking-wider text-ink-muted">
                   <th className="px-3.5 py-2.5 font-bold">Size</th>
                   <th className="px-3.5 py-2.5 font-bold">Chest</th>
                   <th className="px-3.5 py-2.5 font-bold">Waist</th>
@@ -80,10 +80,10 @@ export default function SizeGuideModal({ open, onClose, categoryName = '' }) {
                   <th className="px-3.5 py-2.5 font-bold">Length</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-sand/70">
+              <tbody className="divide-y divide-beige/70">
                 {SIZE_CHART_ROWS.map((row) => (
-                  <tr key={row.size} className="hover:bg-ivory-soft/50">
-                    <td className="px-3.5 py-2.5 font-bold text-maroon">{row.size}</td>
+                  <tr key={row.size} className="hover:bg-beige/40">
+                    <td className="px-3.5 py-2.5 font-bold text-brown">{row.size}</td>
                     <td className="px-3.5 py-2.5 text-ink">{row.chest}</td>
                     <td className="px-3.5 py-2.5 text-ink">{row.waist}</td>
                     <td className="px-3.5 py-2.5 text-ink">{row.shoulder}</td>
@@ -94,7 +94,7 @@ export default function SizeGuideModal({ open, onClose, categoryName = '' }) {
             </table>
           </div>
 
-          <div className="rounded-xl bg-ivory border border-sand p-3.5 text-xs text-ink-muted space-y-1.5 leading-relaxed">
+          <div className="rounded-xl bg-cream border border-beige p-3.5 text-xs text-ink-muted space-y-1.5 leading-relaxed">
             <p className="font-semibold text-ink">How to measure</p>
             <p>
               <strong>Chest:</strong> Measure around the fullest part of your chest, keeping the tape horizontal.

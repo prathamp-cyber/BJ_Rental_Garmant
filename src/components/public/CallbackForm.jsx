@@ -93,12 +93,12 @@ export default function CallbackForm({
 
   if (submitted) {
     return (
-      <div className="bg-emerald-50 border border-emerald-200 rounded-xl p-5 text-center space-y-2">
-        <CheckCircle2 className="w-8 h-8 text-emerald-700 mx-auto" />
-        <h3 className="font-display text-xl font-bold text-emerald-950">
+      <div className="bg-cream border border-tan rounded-xl p-5 text-center space-y-2">
+        <CheckCircle2 className="w-8 h-8 text-brown mx-auto" />
+        <h3 className="font-display text-xl font-bold text-ink">
           Thank you — callback requested
         </h3>
-        <p className="text-sm text-emerald-900">
+        <p className="text-sm text-ink">
           Our boutique team will reach out to you shortly on your mobile number.
         </p>
       </div>
@@ -110,9 +110,9 @@ export default function CallbackForm({
       {error && (
         <div
           role="alert"
-          className="bg-ivory-soft border border-maroon/40 text-ink p-3 rounded-xl flex items-center gap-2 text-xs sm:text-sm font-medium"
+          className="bg-beige/40 border border-brown/40 text-ink p-3 rounded-xl flex items-center gap-2 text-xs sm:text-sm font-medium"
         >
-          <AlertCircle className="w-4 h-4 text-maroon flex-shrink-0" />
+          <AlertCircle className="w-4 h-4 text-brown flex-shrink-0" />
           <span>{error}</span>
         </div>
       )}
@@ -138,7 +138,7 @@ export default function CallbackForm({
           htmlFor={`enq-name-${pieceSlug || 'general'}`}
           className="block text-xs font-bold uppercase tracking-wider text-ink-muted mb-1"
         >
-          Your Name <span className="text-maroon">*</span>
+          Your Name <span className="text-brown">*</span>
         </label>
         <input
           id={`enq-name-${pieceSlug || 'general'}`}
@@ -154,7 +154,7 @@ export default function CallbackForm({
             }
           }}
           placeholder="e.g. Aarav Patel"
-          className="w-full px-3.5 py-2.5 min-h-[44px] rounded-xl border border-sand bg-surface text-base lg:text-sm text-ink focus:ring-2 focus:ring-maroon/25 focus:border-maroon focus:outline-none"
+          className="w-full px-3.5 py-2.5 min-h-[44px] rounded-xl border border-beige bg-surface text-base lg:text-sm text-ink focus:ring-2 focus:ring-brown/25 focus:border-brown focus:outline-none"
         />
       </div>
 
@@ -163,7 +163,7 @@ export default function CallbackForm({
           htmlFor={`enq-phone-${pieceSlug || 'general'}`}
           className="block text-xs font-bold uppercase tracking-wider text-ink-muted mb-1"
         >
-          Mobile Number <span className="text-maroon">*</span>
+          Mobile Number <span className="text-brown">*</span>
         </label>
         <input
           id={`enq-phone-${pieceSlug || 'general'}`}
@@ -181,7 +181,7 @@ export default function CallbackForm({
             }
           }}
           placeholder="10-digit mobile number"
-          className="w-full px-3.5 py-2.5 min-h-[44px] rounded-xl border border-sand bg-surface text-base lg:text-sm text-ink focus:ring-2 focus:ring-maroon/25 focus:border-maroon focus:outline-none"
+          className="w-full px-3.5 py-2.5 min-h-[44px] rounded-xl border border-beige bg-surface text-base lg:text-sm text-ink focus:ring-2 focus:ring-brown/25 focus:border-brown focus:outline-none"
         />
       </div>
 
@@ -207,14 +207,14 @@ export default function CallbackForm({
             }
           }}
           placeholder="Preferred size, occasion, or questions..."
-          className="w-full px-3.5 py-2.5 rounded-xl border border-sand bg-surface text-base lg:text-sm text-ink focus:ring-2 focus:ring-maroon/25 focus:border-maroon focus:outline-none"
+          className="w-full px-3.5 py-2.5 rounded-xl border border-beige bg-surface text-base lg:text-sm text-ink focus:ring-2 focus:ring-brown/25 focus:border-brown focus:outline-none"
         />
       </div>
 
       <button
         type="submit"
         disabled={submitting}
-        className="btn-interactive w-full inline-flex items-center justify-center gap-2 px-5 py-3 min-h-[44px] rounded-xl bg-maroon hover:bg-maroon-hover text-white font-semibold text-sm shadow-sm disabled:opacity-50 cursor-pointer"
+        className="btn-interactive w-full inline-flex items-center justify-center gap-2 px-5 py-3 min-h-[44px] rounded-xl bg-brown hover:bg-brown-mid text-white font-semibold text-sm shadow-sm disabled:opacity-50 cursor-pointer"
       >
         {submitting && <Loader2 className="w-4 h-4 animate-spin" />}
         {submitting ? 'Sending request...' : 'Request a Callback'}

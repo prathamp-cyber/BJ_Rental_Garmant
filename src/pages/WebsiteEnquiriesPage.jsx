@@ -35,9 +35,9 @@ const INTENT_FILTERS = [
 function IntentBadge({ intent }) {
   if (!intent) return null
   const map = {
-    buy: { label: 'Buy', cls: 'bg-maroon-light text-maroon border-maroon-border' },
-    rent: { label: 'Rent', cls: 'bg-gold-light text-ink border-gold/50' },
-    general: { label: 'General', cls: 'bg-ivory-soft text-ink-muted border-sand' },
+    buy: { label: 'Buy', cls: 'bg-cream text-brown border-tan' },
+    rent: { label: 'Rent', cls: 'bg-beige text-ink border-tan/50' },
+    general: { label: 'General', cls: 'bg-beige/40 text-ink-muted border-beige' },
   }
   const cfg = map[intent] || map.general
   return (
@@ -238,7 +238,7 @@ export default function WebsiteEnquiriesPage() {
       <div className="flex flex-wrap items-center gap-2">
         <a
           href={`tel:${valid10 ? `+91${valid10}` : phone}`}
-          className="inline-flex items-center gap-1.5 min-h-[44px] text-sm font-semibold text-maroon hover:underline"
+          className="inline-flex items-center gap-1.5 min-h-[44px] text-sm font-semibold text-brown hover:underline"
         >
           <Phone className="w-3.5 h-3.5" />
           <span>{phone}</span>
@@ -248,7 +248,7 @@ export default function WebsiteEnquiriesPage() {
             href={`https://wa.me/91${valid10}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 px-3 py-2 min-h-[44px] rounded-md bg-emerald-50 text-emerald-800 border border-emerald-200 hover:bg-emerald-100 text-xs font-semibold"
+            className="inline-flex items-center gap-1 px-3 py-2 min-h-[44px] rounded-md bg-cream text-brown border border-tan hover:bg-cream text-xs font-semibold"
           >
             WhatsApp
             <ExternalLink className="w-3.5 h-3.5" />
@@ -265,7 +265,7 @@ export default function WebsiteEnquiriesPage() {
     return (
       <Link
         to={`/admin/inventory/${piece.id}`}
-        className="inline-flex items-center gap-2 px-3 py-2 min-h-[44px] rounded-lg bg-ivory-soft hover:bg-maroon-light border border-sand hover:border-maroon-border transition-colors group max-w-full"
+        className="inline-flex items-center gap-2 px-3 py-2 min-h-[44px] rounded-lg bg-beige/40 hover:bg-cream border border-beige hover:border-tan transition-colors group max-w-full"
       >
         {piece.photo_url ? (
           <img
@@ -274,9 +274,9 @@ export default function WebsiteEnquiriesPage() {
             className="w-7 h-7 rounded object-cover flex-shrink-0"
           />
         ) : (
-          <Shirt className="w-4 h-4 text-maroon flex-shrink-0" />
+          <Shirt className="w-4 h-4 text-brown flex-shrink-0" />
         )}
-        <span className="text-xs font-semibold text-ink group-hover:text-maroon truncate">
+        <span className="text-xs font-semibold text-ink group-hover:text-brown truncate">
           {piece.name || 'View garment'}
         </span>
       </Link>
@@ -320,15 +320,15 @@ export default function WebsiteEnquiriesPage() {
             loadCounts()
           }}
           disabled={loading}
-          className="inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[44px] bg-surface hover:bg-ivory-soft border border-sand text-ink font-semibold text-sm rounded-xl shadow-xs disabled:opacity-50 self-start sm:self-auto cursor-pointer"
+          className="inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[44px] bg-surface hover:bg-beige/40 border border-beige text-ink font-semibold text-sm rounded-xl shadow-xs disabled:opacity-50 self-start sm:self-auto cursor-pointer"
         >
-          <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin text-maroon' : ''}`} />
+          <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin text-brown' : ''}`} />
           Refresh
         </button>
       </div>
 
       {/* Tabs, Intent Filter & Search */}
-      <div className="bg-surface p-4 rounded-xl border border-sand shadow-sm space-y-3">
+      <div className="bg-surface p-4 rounded-xl border border-beige shadow-sm space-y-3">
         <div className="space-y-3 sm:space-y-0 sm:flex sm:items-center sm:justify-between gap-4">
           <div className="flex flex-wrap gap-1.5" role="tablist" aria-label="Enquiry status filter">
             {TABS.map((tab) => {
@@ -343,14 +343,14 @@ export default function WebsiteEnquiriesPage() {
                   onClick={() => setActiveStatus(tab.value)}
                   className={`inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[44px] rounded-xl text-xs sm:text-sm font-semibold transition-colors cursor-pointer ${
                     active
-                      ? 'bg-maroon text-white shadow-xs'
-                      : 'bg-ivory-soft text-ink-muted hover:text-ink hover:bg-ivory'
+                      ? 'bg-brown text-white shadow-xs'
+                      : 'bg-beige/40 text-ink-muted hover:text-ink hover:bg-cream'
                   }`}
                 >
                   <span>{tab.label}</span>
                   <span
                     className={`px-1.5 py-0.5 rounded-full text-[11px] font-bold leading-none ${
-                      active ? 'bg-white/20 text-white' : 'bg-surface text-ink border border-sand'
+                      active ? 'bg-white/20 text-white' : 'bg-surface text-ink border border-beige'
                     }`}
                   >
                     {count}
@@ -367,12 +367,12 @@ export default function WebsiteEnquiriesPage() {
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search name, phone, garment..."
-              className="w-full pl-10 pr-4 py-2.5 min-h-[44px] text-base lg:text-sm text-ink border border-sand rounded-xl focus:ring-2 focus:ring-maroon/25 focus:border-maroon focus:outline-none"
+              className="w-full pl-10 pr-4 py-2.5 min-h-[44px] text-base lg:text-sm text-ink border border-beige rounded-xl focus:ring-2 focus:ring-brown/25 focus:border-brown focus:outline-none"
             />
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-1.5 pt-2 border-t border-sand/60">
+        <div className="flex flex-wrap items-center gap-1.5 pt-2 border-t border-beige/60">
           <span className="text-xs font-semibold text-ink-muted mr-1">Intent:</span>
           {INTENT_FILTERS.map((chip) => {
             const active = intentFilter === chip.value
@@ -383,8 +383,8 @@ export default function WebsiteEnquiriesPage() {
                 onClick={() => setIntentFilter(chip.value)}
                 className={`px-3 py-1.5 min-h-[34px] rounded-full text-xs font-semibold border transition-colors cursor-pointer ${
                   active
-                    ? 'bg-maroon text-white border-maroon shadow-xs'
-                    : 'bg-ivory-soft text-ink border-sand hover:border-maroon/40'
+                    ? 'bg-brown text-white border-brown shadow-xs'
+                    : 'bg-beige/40 text-ink border-beige hover:border-brown/40'
                 }`}
               >
                 {chip.label}
@@ -395,15 +395,15 @@ export default function WebsiteEnquiriesPage() {
       </div>
 
       {countsError && (
-        <div role="alert" className="bg-amber-50 border border-amber-200 text-amber-900 px-4 py-3 rounded-xl flex items-center justify-between gap-3 text-xs sm:text-sm">
+        <div role="alert" className="bg-beige/60 border border-tan text-ink px-4 py-3 rounded-xl flex items-center justify-between gap-3 text-xs sm:text-sm">
           <div className="flex items-center gap-2">
-            <AlertCircle className="w-4 h-4 flex-shrink-0 text-amber-700" />
+            <AlertCircle className="w-4 h-4 flex-shrink-0 text-ink" />
             <span>{countsError}</span>
           </div>
           <button
             type="button"
             onClick={loadCounts}
-            className="px-3 py-1 bg-amber-100 hover:bg-amber-200 border border-amber-300 text-amber-950 rounded-lg font-semibold cursor-pointer flex-shrink-0"
+            className="px-3 py-1 bg-beige/60 hover:bg-beige/60 border border-tan text-ink rounded-lg font-semibold cursor-pointer flex-shrink-0"
           >
             Retry counts
           </button>
@@ -413,24 +413,24 @@ export default function WebsiteEnquiriesPage() {
       {/* List / Table */}
       {loading ? (
         <div className="py-16 text-center">
-          <RefreshCw className="w-8 h-8 animate-spin text-maroon mx-auto mb-3" />
+          <RefreshCw className="w-8 h-8 animate-spin text-brown mx-auto mb-3" />
           <p className="text-sm text-ink-muted">Loading enquiries...</p>
         </div>
       ) : error ? (
-        <div className="bg-ivory-soft border border-maroon/40 text-ink p-4 rounded-xl flex items-center gap-3 text-sm font-medium">
-          <AlertCircle className="w-5 h-5 text-maroon flex-shrink-0" />
+        <div className="bg-beige/40 border border-brown/40 text-ink p-4 rounded-xl flex items-center gap-3 text-sm font-medium">
+          <AlertCircle className="w-5 h-5 text-brown flex-shrink-0" />
           <span className="flex-1">{error}</span>
           <button
             type="button"
             onClick={loadEnquiries}
-            className="px-3.5 py-1.5 bg-surface border border-sand hover:bg-ivory rounded-lg text-xs font-semibold cursor-pointer"
+            className="px-3.5 py-1.5 bg-surface border border-beige hover:bg-cream rounded-lg text-xs font-semibold cursor-pointer"
           >
             Retry
           </button>
         </div>
       ) : enquiries.length === 0 ? (
-        <div className="bg-surface rounded-xl border border-sand p-10 text-center max-w-md mx-auto">
-          <div className="w-12 h-12 rounded-full bg-maroon-light text-maroon flex items-center justify-center mx-auto mb-3">
+        <div className="bg-surface rounded-xl border border-beige p-10 text-center max-w-md mx-auto">
+          <div className="w-12 h-12 rounded-full bg-cream text-brown flex items-center justify-center mx-auto mb-3">
             <MessageSquare className="w-6 h-6" />
           </div>
           <h3 className="font-display text-xl font-bold text-ink">No enquiries found</h3>
@@ -453,7 +453,7 @@ export default function WebsiteEnquiriesPage() {
                   if (e.target.closest('button, a, select, textarea, input')) return
                   setSelectedEnquiry(enq)
                 }}
-                className="bg-surface rounded-xl border border-sand p-4 shadow-sm space-y-3 cursor-pointer hover:border-maroon/40 transition-colors"
+                className="bg-surface rounded-xl border border-beige p-4 shadow-sm space-y-3 cursor-pointer hover:border-brown/40 transition-colors"
               >
                 <div className="flex items-start justify-between gap-2">
                   <div>
@@ -470,7 +470,7 @@ export default function WebsiteEnquiriesPage() {
                     value={enq.status}
                     disabled={savingId === enq.id}
                     onChange={(e) => handleStatusChange(enq, e.target.value)}
-                    className="px-3 py-2 min-h-[44px] rounded-lg border border-sand bg-ivory text-base lg:text-xs font-semibold text-ink cursor-pointer"
+                    className="px-3 py-2 min-h-[44px] rounded-lg border border-beige bg-cream text-base lg:text-xs font-semibold text-ink cursor-pointer"
                   >
                     <option value="new">New</option>
                     <option value="contacted">Contacted</option>
@@ -483,7 +483,7 @@ export default function WebsiteEnquiriesPage() {
                 <div>{renderLinkedPiece(enq.piece)}</div>
 
                 {enq.message && (
-                  <p className="text-sm text-ink bg-ivory/70 border border-sand rounded-lg p-3 leading-relaxed">
+                  <p className="text-sm text-ink bg-cream/70 border border-beige rounded-lg p-3 leading-relaxed">
                     {enq.message}
                   </p>
                 )}
@@ -496,14 +496,14 @@ export default function WebsiteEnquiriesPage() {
                       setNoteDrafts((prev) => ({ ...prev, [enq.id]: e.target.value }))
                     }
                     placeholder="Internal staff note..."
-                    className="w-full px-3 py-2 rounded-lg border border-sand text-base lg:text-sm text-ink focus:ring-2 focus:ring-maroon/20 focus:border-maroon focus:outline-none"
+                    className="w-full px-3 py-2 rounded-lg border border-beige text-base lg:text-sm text-ink focus:ring-2 focus:ring-brown/20 focus:border-brown focus:outline-none"
                   />
                   <div className="flex items-center justify-end gap-2">
                     <button
                       type="button"
                       onClick={() => handleSaveNote(enq)}
                       disabled={savingId === enq.id}
-                      className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[44px] rounded-lg bg-maroon-light hover:bg-maroon text-maroon hover:text-white border border-maroon-border text-xs font-semibold transition-colors cursor-pointer"
+                      className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[44px] rounded-lg bg-cream hover:bg-brown text-brown hover:text-white border border-tan text-xs font-semibold transition-colors cursor-pointer"
                     >
                       {savingId === enq.id ? (
                         <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -519,11 +519,11 @@ export default function WebsiteEnquiriesPage() {
           </div>
 
           {/* Desktop Table (>= md) */}
-          <div className="hidden md:block bg-surface rounded-xl border border-sand shadow-sm overflow-hidden">
+          <div className="hidden md:block bg-surface rounded-xl border border-beige shadow-sm overflow-hidden">
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse">
                 <thead>
-                  <tr className="bg-ivory-soft border-b border-sand text-xs font-bold uppercase tracking-wider text-ink-muted">
+                  <tr className="bg-beige/40 border-b border-beige text-xs font-bold uppercase tracking-wider text-ink-muted">
                     <th className="py-3.5 px-4">Customer</th>
                     <th className="py-3.5 px-4">Garment & Message</th>
                     <th className="py-3.5 px-4">Received</th>
@@ -531,7 +531,7 @@ export default function WebsiteEnquiriesPage() {
                     <th className="py-3.5 px-4 w-72">Internal Note</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-sand text-sm">
+                <tbody className="divide-y divide-beige text-sm">
                   {enquiries.map((enq) => (
                     <tr
                       key={enq.id}
@@ -539,7 +539,7 @@ export default function WebsiteEnquiriesPage() {
                         if (e.target.closest('button, a, select, textarea, input')) return
                         setSelectedEnquiry(enq)
                       }}
-                      className="hover:bg-ivory/40 align-top cursor-pointer transition-colors"
+                      className="hover:bg-cream/40 align-top cursor-pointer transition-colors"
                     >
                       <td className="py-4 px-4 space-y-1.5">
                         <div className="flex flex-wrap items-center gap-1.5">
@@ -567,7 +567,7 @@ export default function WebsiteEnquiriesPage() {
                           value={enq.status}
                           disabled={savingId === enq.id}
                           onChange={(e) => handleStatusChange(enq, e.target.value)}
-                          className="w-full px-2.5 py-2 min-h-[44px] rounded-lg border border-sand bg-surface text-base lg:text-xs font-semibold text-ink focus:ring-2 focus:ring-maroon/20 focus:border-maroon focus:outline-none cursor-pointer"
+                          className="w-full px-2.5 py-2 min-h-[44px] rounded-lg border border-beige bg-surface text-base lg:text-xs font-semibold text-ink focus:ring-2 focus:ring-brown/20 focus:border-brown focus:outline-none cursor-pointer"
                         >
                           <option value="new">New</option>
                           <option value="contacted">Contacted</option>
@@ -582,14 +582,14 @@ export default function WebsiteEnquiriesPage() {
                             setNoteDrafts((prev) => ({ ...prev, [enq.id]: e.target.value }))
                           }
                           placeholder="Add note..."
-                          className="w-full px-2.5 py-1.5 rounded-lg border border-sand text-base lg:text-xs text-ink focus:ring-2 focus:ring-maroon/20 focus:border-maroon focus:outline-none"
+                          className="w-full px-2.5 py-1.5 rounded-lg border border-beige text-base lg:text-xs text-ink focus:ring-2 focus:ring-brown/20 focus:border-brown focus:outline-none"
                         />
                         <div className="flex items-center justify-end gap-2">
                           <button
                             type="button"
                             onClick={() => handleSaveNote(enq)}
                             disabled={savingId === enq.id}
-                            className="inline-flex items-center gap-1 px-3 py-2 min-h-[44px] rounded-lg bg-maroon-light hover:bg-maroon text-maroon hover:text-white border border-maroon-border text-xs font-semibold transition-colors cursor-pointer"
+                            className="inline-flex items-center gap-1 px-3 py-2 min-h-[44px] rounded-lg bg-cream hover:bg-brown text-brown hover:text-white border border-tan text-xs font-semibold transition-colors cursor-pointer"
                           >
                             {savingId === enq.id ? (
                               <Loader2 className="w-3 h-3 animate-spin" />
@@ -628,10 +628,10 @@ export default function WebsiteEnquiriesPage() {
           onClick={() => setSelectedEnquiry(null)}
         >
           <div
-            className="w-full max-w-lg bg-surface rounded-2xl border border-sand shadow-2xl p-6 space-y-4 my-auto"
+            className="w-full max-w-lg bg-surface rounded-2xl border border-beige shadow-2xl p-6 space-y-4 my-auto"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-start justify-between gap-3 border-b border-sand pb-3">
+            <div className="flex items-start justify-between gap-3 border-b border-beige pb-3">
               <div>
                 <div className="flex items-center gap-2">
                   <h2 className="font-display text-xl font-bold text-ink">{selectedEnquiry.name}</h2>
@@ -652,7 +652,7 @@ export default function WebsiteEnquiriesPage() {
             </div>
             {renderPhoneActions(selectedEnquiry.phone)}
             <div>{renderLinkedPiece(selectedEnquiry.piece)}</div>
-            <div className="bg-ivory/70 border border-sand rounded-xl p-3.5 text-sm text-ink leading-relaxed">
+            <div className="bg-cream/70 border border-beige rounded-xl p-3.5 text-sm text-ink leading-relaxed">
               {selectedEnquiry.message || 'Callback requested (no message).'}
             </div>
             {selectedEnquiry.admin_note && (

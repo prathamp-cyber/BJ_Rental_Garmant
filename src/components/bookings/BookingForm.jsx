@@ -320,18 +320,18 @@ export default function BookingForm({
   return (
     <form
       onSubmit={handleSubmit}
-      className="max-w-3xl bg-surface rounded-xl border border-sand p-5 sm:p-8 shadow-sm space-y-6"
+      className="max-w-3xl bg-surface rounded-xl border border-beige p-5 sm:p-8 shadow-sm space-y-6"
     >
       {/* Top Mode Switch: New Sale | New Rental (sliding pill) */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-sand pb-4">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-beige pb-4">
         <div
           role="tablist"
           aria-label="Transaction type"
-          className="relative grid grid-cols-2 p-1 rounded-xl bg-ivory-soft border border-sand w-full sm:w-72"
+          className="relative grid grid-cols-2 p-1 rounded-xl bg-beige/40 border border-beige w-full sm:w-72"
         >
           <span
             aria-hidden="true"
-            className="segment-thumb absolute top-1 bottom-1 left-1 w-[calc((100%-0.5rem)/2)] rounded-lg bg-gold shadow-xs"
+            className="segment-thumb absolute top-1 bottom-1 left-1 w-[calc((100%-0.5rem)/2)] rounded-lg bg-tan shadow-xs"
             style={{ transform: `translateX(${isRental ? 100 : 0}%)` }}
           />
           {[
@@ -361,7 +361,7 @@ export default function BookingForm({
 
         <Link
           to="/admin/bookings"
-          className="inline-flex items-center justify-center gap-1.5 text-sm font-semibold text-ink hover:text-maroon bg-ivory-soft border border-sand px-3.5 py-2 rounded-xl transition-colors min-h-[40px] self-start sm:self-auto"
+          className="inline-flex items-center justify-center gap-1.5 text-sm font-semibold text-ink hover:text-brown bg-beige/40 border border-beige px-3.5 py-2 rounded-xl transition-colors min-h-[40px] self-start sm:self-auto"
         >
           <ArrowLeft className="w-4 h-4" /> Cancel
         </Link>
@@ -370,14 +370,14 @@ export default function BookingForm({
       {/* Rental Dates (shown at top for Rentals so available pieces filter accurately for selected dates) */}
       <div className={`accordion-grid ${isRental ? 'is-open' : ''}`} aria-hidden={!isRental}>
         <div className="accordion-grid-inner">
-          <div className="pb-4 border-b border-sand space-y-3">
+          <div className="pb-4 border-b border-beige space-y-3">
             <h3 className="text-base font-bold text-ink flex items-center gap-2">
-              <Calendar className="w-4 h-4 text-maroon" /> Rental Dates
+              <Calendar className="w-4 h-4 text-brown" /> Rental Dates
             </h3>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label className="block text-sm font-semibold text-ink mb-1">
-                  Pickup Date <span className="text-maroon">*</span>
+                  Pickup Date <span className="text-brown">*</span>
                 </label>
                 <input
                   type="date"
@@ -385,16 +385,16 @@ export default function BookingForm({
                   disabled={!isRental}
                   value={formData.rent_date}
                   onChange={handleChange}
-                  className={`w-full px-3.5 py-3 min-h-[44px] rounded-xl border text-base lg:text-sm text-ink focus:ring-2 focus:ring-maroon/25 focus:border-maroon focus:outline-none bg-surface ${
-                    errors.rent_date ? 'border-maroon' : 'border-sand'
+                  className={`w-full px-3.5 py-3 min-h-[44px] rounded-xl border text-base lg:text-sm text-ink focus:ring-2 focus:ring-brown/25 focus:border-brown focus:outline-none bg-surface ${
+                    errors.rent_date ? 'border-brown' : 'border-beige'
                   }`}
                 />
-                {errors.rent_date && <p className="text-xs font-semibold text-maroon mt-1">{errors.rent_date}</p>}
+                {errors.rent_date && <p className="text-xs font-semibold text-brown mt-1">{errors.rent_date}</p>}
               </div>
 
               <div>
                 <label className="block text-sm font-semibold text-ink mb-1">
-                  Return Due Date <span className="text-maroon">*</span>
+                  Return Due Date <span className="text-brown">*</span>
                 </label>
                 <input
                   type="date"
@@ -403,11 +403,11 @@ export default function BookingForm({
                   min={formData.rent_date || todayStr}
                   value={formData.due_date}
                   onChange={handleChange}
-                  className={`w-full px-3.5 py-3 min-h-[44px] rounded-xl border text-base lg:text-sm text-ink focus:ring-2 focus:ring-maroon/25 focus:border-maroon focus:outline-none bg-surface ${
-                    errors.due_date ? 'border-maroon' : 'border-sand'
+                  className={`w-full px-3.5 py-3 min-h-[44px] rounded-xl border text-base lg:text-sm text-ink focus:ring-2 focus:ring-brown/25 focus:border-brown focus:outline-none bg-surface ${
+                    errors.due_date ? 'border-brown' : 'border-beige'
                   }`}
                 />
-                {errors.due_date && <p className="text-xs font-semibold text-maroon mt-1">{errors.due_date}</p>}
+                {errors.due_date && <p className="text-xs font-semibold text-brown mt-1">{errors.due_date}</p>}
               </div>
             </div>
           </div>
@@ -418,18 +418,18 @@ export default function BookingForm({
       <div className="space-y-3">
         <div className="flex items-center justify-between">
           <label className="block text-sm font-bold text-ink">
-            Select Garment Piece <span className="text-maroon">*</span>
+            Select Garment Piece <span className="text-brown">*</span>
           </label>
           {isRental && loadingRentPieces && (
             <span className="text-xs text-ink-muted inline-flex items-center gap-1">
-              <Loader2 className="w-3.5 h-3.5 animate-spin text-maroon" /> Checking dates...
+              <Loader2 className="w-3.5 h-3.5 animate-spin text-brown" /> Checking dates...
             </span>
           )}
         </div>
 
         {invalidPreselection && (
-          <div className="p-3.5 bg-amber-50 border border-amber-200 rounded-xl text-amber-900 text-xs sm:text-sm flex items-center gap-2.5">
-            <AlertTriangle className="w-4 h-4 flex-shrink-0 text-amber-700" />
+          <div className="p-3.5 bg-beige/60 border border-tan rounded-xl text-ink text-xs sm:text-sm flex items-center gap-2.5">
+            <AlertTriangle className="w-4 h-4 flex-shrink-0 text-ink" />
             <span>
               The preselected garment piece is not currently available for {isRental ? 'rent' : 'sale'}. Please choose another piece below.
             </span>
@@ -437,7 +437,7 @@ export default function BookingForm({
         )}
 
         {activePieces.length === 0 ? (
-          <div className="p-4 bg-amber-50 border border-amber-200 rounded-xl text-amber-900 text-sm flex items-center gap-3">
+          <div className="p-4 bg-beige/60 border border-tan rounded-xl text-ink text-sm flex items-center gap-3">
             <Shirt className="w-5 h-5 flex-shrink-0" />
             <span>
               No pieces currently available for {isRental ? 'rent on these dates' : 'sale'}.
@@ -448,8 +448,8 @@ export default function BookingForm({
             name="piece_id"
             value={formData.piece_id}
             onChange={handlePieceChange}
-            className={`w-full px-3.5 py-3 min-h-[44px] rounded-xl border text-base lg:text-sm text-ink font-medium focus:ring-2 focus:ring-maroon/25 focus:border-maroon focus:outline-none bg-surface ${
-              errors.piece_id ? 'border-maroon' : 'border-sand'
+            className={`w-full px-3.5 py-3 min-h-[44px] rounded-xl border text-base lg:text-sm text-ink font-medium focus:ring-2 focus:ring-brown/25 focus:border-brown focus:outline-none bg-surface ${
+              errors.piece_id ? 'border-brown' : 'border-beige'
             }`}
           >
             <option value="" disabled>
@@ -466,17 +466,17 @@ export default function BookingForm({
             })}
           </select>
         )}
-        {errors.piece_id && <p className="text-xs font-semibold text-maroon">{errors.piece_id}</p>}
+        {errors.piece_id && <p className="text-xs font-semibold text-brown">{errors.piece_id}</p>}
 
         {isRental && missingPiecePrice && selectedPiece && (
-          <div className="p-3.5 bg-amber-50 border border-amber-200 rounded-xl text-amber-900 text-xs sm:text-sm flex flex-wrap items-center justify-between gap-2">
+          <div className="p-3.5 bg-beige/60 border border-tan rounded-xl text-ink text-xs sm:text-sm flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2">
-              <AlertTriangle className="w-4 h-4 flex-shrink-0 text-amber-700" />
+              <AlertTriangle className="w-4 h-4 flex-shrink-0 text-ink" />
               <span className="font-semibold">Set the rent price in Inventory first</span>
             </div>
             <Link
               to={`/admin/inventory/${selectedPiece.id}`}
-              className="text-xs font-bold text-maroon hover:underline"
+              className="text-xs font-bold text-brown hover:underline"
             >
               Open in Inventory &rarr;
             </Link>
@@ -484,9 +484,9 @@ export default function BookingForm({
         )}
 
         {selectedPiece && (
-          <div className="p-3.5 bg-ivory rounded-xl border border-sand flex items-center justify-between gap-3 text-xs text-ink-muted">
+          <div className="p-3.5 bg-cream rounded-xl border border-beige flex items-center justify-between gap-3 text-xs text-ink-muted">
             <div className="flex items-center gap-3 min-w-0">
-              <div className="w-10 h-10 rounded-lg bg-maroon-deep border border-sand flex items-center justify-center overflow-hidden flex-shrink-0">
+              <div className="w-10 h-10 rounded-lg bg-brown border border-beige flex items-center justify-center overflow-hidden flex-shrink-0">
                 {selectedPiece.photo_url ? (
                   <img
                     src={photoUrl(selectedPiece.photo_url, 480)}
@@ -509,11 +509,11 @@ export default function BookingForm({
             <div className="text-right flex-shrink-0">
               <span className="text-ink-muted block">{isRental ? 'Rent' : 'List Sale Price'}</span>
               {effectivePiecePrice > 0 ? (
-                <span className="font-extrabold text-maroon text-sm">
+                <span className="font-extrabold text-brown text-sm">
                   ₹{effectivePiecePrice.toLocaleString('en-IN')}
                 </span>
               ) : (
-                <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-50 text-amber-800 border border-amber-200">
+                <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold bg-beige/60 text-ink border border-tan">
                   Price not set
                 </span>
               )}
@@ -524,10 +524,10 @@ export default function BookingForm({
 
       {/* Mode-specific Pricing / Sale Date / Deposit Section */}
       {!isRental ? (
-        <div className="pt-4 border-t border-sand grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div className="pt-4 border-t border-beige grid grid-cols-1 sm:grid-cols-3 gap-4">
           <div>
             <label className="block text-sm font-semibold text-ink mb-1">
-              Sale Price (₹) <span className="text-maroon">*</span>
+              Sale Price (₹) <span className="text-brown">*</span>
             </label>
             <div className="relative">
               <IndianRupee className="w-3.5 h-3.5 absolute left-3.5 top-1/2 -translate-y-1/2 text-ink-muted" />
@@ -540,13 +540,13 @@ export default function BookingForm({
                 value={formData.sale_price_override}
                 onChange={handleChange}
                 placeholder="0"
-                className={`w-full pl-9 pr-3.5 py-2.5 min-h-[44px] rounded-xl border text-base lg:text-sm text-ink focus:ring-2 focus:ring-maroon/25 focus:border-maroon focus:outline-none ${
-                  errors.sale_price_override ? 'border-maroon' : 'border-sand'
+                className={`w-full pl-9 pr-3.5 py-2.5 min-h-[44px] rounded-xl border text-base lg:text-sm text-ink focus:ring-2 focus:ring-brown/25 focus:border-brown focus:outline-none ${
+                  errors.sale_price_override ? 'border-brown' : 'border-beige'
                 }`}
               />
             </div>
             {errors.sale_price_override && (
-              <p className="text-xs font-semibold text-maroon mt-1">{errors.sale_price_override}</p>
+              <p className="text-xs font-semibold text-brown mt-1">{errors.sale_price_override}</p>
             )}
           </div>
 
@@ -560,27 +560,27 @@ export default function BookingForm({
               step="50"
               value={formData.discount}
               onChange={handleChange}
-              className="w-full px-3.5 py-2.5 min-h-[44px] rounded-xl border border-sand text-base lg:text-sm text-ink focus:ring-2 focus:ring-maroon/25 focus:border-maroon focus:outline-none"
+              className="w-full px-3.5 py-2.5 min-h-[44px] rounded-xl border border-beige text-base lg:text-sm text-ink focus:ring-2 focus:ring-brown/25 focus:border-brown focus:outline-none"
             />
-            {errors.discount && <p className="text-xs font-semibold text-maroon mt-1">{errors.discount}</p>}
+            {errors.discount && <p className="text-xs font-semibold text-brown mt-1">{errors.discount}</p>}
           </div>
 
           <div>
             <label className="block text-sm font-semibold text-ink mb-1">
-              Sale Date <span className="text-maroon">*</span>
+              Sale Date <span className="text-brown">*</span>
             </label>
             <input
               type="date"
               name="rent_date"
               value={formData.rent_date}
               onChange={handleChange}
-              className="w-full px-3.5 py-2.5 min-h-[44px] rounded-xl border border-sand text-base lg:text-sm text-ink focus:ring-2 focus:ring-maroon/25 focus:border-maroon focus:outline-none bg-surface"
+              className="w-full px-3.5 py-2.5 min-h-[44px] rounded-xl border border-beige text-base lg:text-sm text-ink focus:ring-2 focus:ring-brown/25 focus:border-brown focus:outline-none bg-surface"
             />
           </div>
         </div>
       ) : (
-        <div className="pt-4 border-t border-sand grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div className="p-4 rounded-xl border border-sand bg-ivory/60 space-y-2.5">
+        <div className="pt-4 border-t border-beige grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div className="p-4 rounded-xl border border-beige bg-cream/60 space-y-2.5">
             <label className="flex items-center justify-between cursor-pointer">
               <span className="text-sm font-semibold text-ink">Refundable Deposit</span>
               <input
@@ -588,7 +588,7 @@ export default function BookingForm({
                 name="deposit_enabled"
                 checked={formData.deposit_enabled}
                 onChange={handleChange}
-                className="w-4 h-4 accent-maroon rounded cursor-pointer"
+                className="w-4 h-4 accent-brown rounded cursor-pointer"
               />
             </label>
             {formData.deposit_enabled && (
@@ -602,16 +602,16 @@ export default function BookingForm({
                   step="50"
                   value={formData.deposit_amount}
                   onChange={handleChange}
-                  className="w-full px-3 py-2 min-h-[40px] rounded-lg border border-sand bg-surface text-base lg:text-sm text-ink focus:ring-2 focus:ring-maroon/25 focus:border-maroon focus:outline-none"
+                  className="w-full px-3 py-2 min-h-[40px] rounded-lg border border-beige bg-surface text-base lg:text-sm text-ink focus:ring-2 focus:ring-brown/25 focus:border-brown focus:outline-none"
                 />
                 {errors.deposit_amount && (
-                  <p className="text-xs font-semibold text-maroon mt-1">{errors.deposit_amount}</p>
+                  <p className="text-xs font-semibold text-brown mt-1">{errors.deposit_amount}</p>
                 )}
               </div>
             )}
           </div>
 
-          <div className="p-4 rounded-xl border border-sand bg-ivory/60 space-y-2">
+          <div className="p-4 rounded-xl border border-beige bg-cream/60 space-y-2">
             <label className="block text-sm font-semibold text-ink">Discount (₹)</label>
             <input
               type="number"
@@ -621,18 +621,18 @@ export default function BookingForm({
               step="50"
               value={formData.discount}
               onChange={handleChange}
-              className="w-full px-3 py-2 min-h-[40px] rounded-lg border border-sand bg-surface text-base lg:text-sm text-ink focus:ring-2 focus:ring-maroon/25 focus:border-maroon focus:outline-none"
+              className="w-full px-3 py-2 min-h-[40px] rounded-lg border border-beige bg-surface text-base lg:text-sm text-ink focus:ring-2 focus:ring-brown/25 focus:border-brown focus:outline-none"
             />
-            {errors.discount && <p className="text-xs font-semibold text-maroon mt-1">{errors.discount}</p>}
+            {errors.discount && <p className="text-xs font-semibold text-brown mt-1">{errors.discount}</p>}
           </div>
         </div>
       )}
 
       {/* 2. CUSTOMER DETAILS SECTION WITH PHONE LOOKUP */}
-      <div className="pt-4 border-t border-sand space-y-4">
+      <div className="pt-4 border-t border-beige space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h3 className="text-base font-bold text-ink flex items-center gap-2">
-            <User className="w-4 h-4 text-maroon" /> Customer Information
+            <User className="w-4 h-4 text-brown" /> Customer Information
           </h3>
           {formData.customer_id && (
             <button
@@ -646,7 +646,7 @@ export default function BookingForm({
                   customer_address: '',
                 }))
               }
-              className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-800 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-full cursor-pointer"
+              className="inline-flex items-center gap-1 text-xs font-semibold text-brown bg-cream border border-tan px-2.5 py-1 rounded-full cursor-pointer"
             >
               <Check className="w-3 h-3" /> Existing customer linked · Clear <X className="w-3 h-3" />
             </button>
@@ -656,7 +656,7 @@ export default function BookingForm({
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
             <label className="block text-sm font-semibold text-ink mb-1">
-              Phone Number <span className="text-maroon">*</span>
+              Phone Number <span className="text-brown">*</span>
             </label>
             <div className="relative">
               <Phone className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-ink-muted" />
@@ -670,8 +670,8 @@ export default function BookingForm({
                 value={formData.customer_phone}
                 onChange={handleChange}
                 placeholder="Type 10-digit phone to lookup or add"
-                className={`w-full pl-10 pr-4 py-3 min-h-[44px] rounded-xl border text-base lg:text-sm text-ink focus:ring-2 focus:ring-maroon/25 focus:border-maroon focus:outline-none ${
-                  errors.customer_phone ? 'border-maroon' : 'border-sand'
+                className={`w-full pl-10 pr-4 py-3 min-h-[44px] rounded-xl border text-base lg:text-sm text-ink focus:ring-2 focus:ring-brown/25 focus:border-brown focus:outline-none ${
+                  errors.customer_phone ? 'border-brown' : 'border-beige'
                 }`}
               />
             </div>
@@ -679,13 +679,13 @@ export default function BookingForm({
               <p className="text-[11px] text-ink-muted mt-1">Searching saved customers...</p>
             )}
             {customerMatches.length > 0 && (
-              <div className="mt-1.5 rounded-xl border border-sand bg-ivory divide-y divide-sand shadow-xs">
+              <div className="mt-1.5 rounded-xl border border-beige bg-cream divide-y divide-beige shadow-xs">
                 {customerMatches.map((c) => (
                   <button
                     key={c.id}
                     type="button"
                     onClick={() => handleSelectMatchedCustomer(c)}
-                    className="w-full text-left px-3 py-2 text-xs hover:bg-maroon-light/60 flex items-center justify-between gap-2 cursor-pointer"
+                    className="w-full text-left px-3 py-2 text-xs hover:bg-beige/50 flex items-center justify-between gap-2 cursor-pointer"
                   >
                     <span className="font-semibold text-ink">{c.full_name}</span>
                     <span className="text-ink-muted">{c.phone}</span>
@@ -694,13 +694,13 @@ export default function BookingForm({
               </div>
             )}
             {errors.customer_phone && (
-              <p className="text-xs font-semibold text-maroon mt-1">{errors.customer_phone}</p>
+              <p className="text-xs font-semibold text-brown mt-1">{errors.customer_phone}</p>
             )}
           </div>
 
           <div>
             <label className="block text-sm font-semibold text-ink mb-1">
-              Customer Full Name <span className="text-maroon">*</span>
+              Customer Full Name <span className="text-brown">*</span>
             </label>
             <input
               type="text"
@@ -709,12 +709,12 @@ export default function BookingForm({
               value={formData.customer_name}
               onChange={handleChange}
               placeholder="e.g. Rajesh Patel"
-              className={`w-full px-3.5 py-3 min-h-[44px] rounded-xl border text-base lg:text-sm text-ink focus:ring-2 focus:ring-maroon/25 focus:border-maroon focus:outline-none ${
-                errors.customer_name ? 'border-maroon' : 'border-sand'
+              className={`w-full px-3.5 py-3 min-h-[44px] rounded-xl border text-base lg:text-sm text-ink focus:ring-2 focus:ring-brown/25 focus:border-brown focus:outline-none ${
+                errors.customer_name ? 'border-brown' : 'border-beige'
               }`}
             />
             {errors.customer_name && (
-              <p className="text-xs font-semibold text-maroon mt-1">{errors.customer_name}</p>
+              <p className="text-xs font-semibold text-brown mt-1">{errors.customer_name}</p>
             )}
           </div>
         </div>
@@ -732,14 +732,14 @@ export default function BookingForm({
               value={formData.customer_address}
               onChange={handleChange}
               placeholder="Street address, area, city..."
-              className="w-full pl-10 pr-4 py-3 min-h-[44px] rounded-xl border border-sand text-base lg:text-sm text-ink focus:ring-2 focus:ring-maroon/25 focus:border-maroon focus:outline-none"
+              className="w-full pl-10 pr-4 py-3 min-h-[44px] rounded-xl border border-beige text-base lg:text-sm text-ink focus:ring-2 focus:ring-brown/25 focus:border-brown focus:outline-none"
             />
           </div>
         </div>
       </div>
 
       {/* 3. NOTES & OPTIONAL PAYMENT RECEIVED */}
-      <div className="pt-4 border-t border-sand space-y-4">
+      <div className="pt-4 border-t border-beige space-y-4">
         <div>
           <label className="block text-sm font-semibold text-ink mb-1">Notes (Optional)</label>
           <textarea
@@ -752,11 +752,11 @@ export default function BookingForm({
                 ? 'Alteration notes, fitting time, or special instructions...'
                 : 'Order or billing notes...'
             }
-            className="w-full px-3.5 py-2.5 rounded-xl border border-sand text-base lg:text-sm text-ink focus:ring-2 focus:ring-maroon/25 focus:border-maroon focus:outline-none"
+            className="w-full px-3.5 py-2.5 rounded-xl border border-beige text-base lg:text-sm text-ink focus:ring-2 focus:ring-brown/25 focus:border-brown focus:outline-none"
           />
         </div>
 
-        <div className="p-4 rounded-xl border border-sand bg-ivory/60 space-y-3">
+        <div className="p-4 rounded-xl border border-beige bg-cream/60 space-y-3">
           <label className="flex items-center justify-between cursor-pointer">
             <span className="text-sm font-semibold text-ink">
               {isRental ? 'Record advance payment now (optional)' : 'Record payment received now (optional)'}
@@ -766,7 +766,7 @@ export default function BookingForm({
               name="record_payment"
               checked={formData.record_payment}
               onChange={handleChange}
-              className="w-4 h-4 accent-maroon rounded cursor-pointer"
+              className="w-4 h-4 accent-brown rounded cursor-pointer"
             />
           </label>
           {formData.record_payment && (
@@ -781,10 +781,10 @@ export default function BookingForm({
                   value={formData.payment_amount}
                   onChange={handleChange}
                   placeholder="0"
-                  className="w-full px-3 py-2 min-h-[40px] rounded-lg border border-sand bg-surface text-base lg:text-sm text-ink focus:ring-2 focus:ring-maroon/25 focus:border-maroon focus:outline-none"
+                  className="w-full px-3 py-2 min-h-[40px] rounded-lg border border-beige bg-surface text-base lg:text-sm text-ink focus:ring-2 focus:ring-brown/25 focus:border-brown focus:outline-none"
                 />
                 {errors.payment_amount && (
-                  <p className="text-xs font-semibold text-maroon mt-1">{errors.payment_amount}</p>
+                  <p className="text-xs font-semibold text-brown mt-1">{errors.payment_amount}</p>
                 )}
               </div>
               <div>
@@ -793,7 +793,7 @@ export default function BookingForm({
                   name="payment_method"
                   value={formData.payment_method}
                   onChange={handleChange}
-                  className="w-full px-3 py-2 min-h-[40px] rounded-lg border border-sand bg-surface text-base lg:text-sm text-ink"
+                  className="w-full px-3 py-2 min-h-[40px] rounded-lg border border-beige bg-surface text-base lg:text-sm text-ink"
                 >
                   <option value="cash">Cash</option>
                   <option value="upi">UPI</option>
@@ -809,7 +809,7 @@ export default function BookingForm({
                     name="payment_purpose"
                     value={formData.payment_purpose}
                     onChange={handleChange}
-                    className="w-full px-3 py-2 min-h-[40px] rounded-lg border border-sand bg-surface text-base lg:text-sm text-ink"
+                    className="w-full px-3 py-2 min-h-[40px] rounded-lg border border-beige bg-surface text-base lg:text-sm text-ink"
                   >
                     <option value="rent">Rent</option>
                     <option value="deposit">Security Deposit</option>
@@ -822,17 +822,17 @@ export default function BookingForm({
       </div>
 
       {/* SUBMIT BUTTON */}
-      <div className="pt-4 border-t border-sand flex flex-col-reverse sm:flex-row justify-end gap-3">
+      <div className="pt-4 border-t border-beige flex flex-col-reverse sm:flex-row justify-end gap-3">
         <Link
           to="/admin/bookings"
-          className="w-full sm:w-auto inline-flex items-center justify-center px-5 py-3 rounded-xl border border-sand text-sm font-semibold text-ink hover:bg-ivory-soft transition-colors min-h-[44px]"
+          className="w-full sm:w-auto inline-flex items-center justify-center px-5 py-3 rounded-xl border border-beige text-sm font-semibold text-ink hover:bg-beige/40 transition-colors min-h-[44px]"
         >
           Cancel
         </Link>
         <button
           type="submit"
           disabled={isSubmitting || activePieces.length === 0 || (isRental && missingPiecePrice)}
-          className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-maroon hover:bg-maroon-hover text-white font-semibold text-sm transition-colors shadow-sm disabled:opacity-50 min-h-[44px] cursor-pointer"
+          className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-brown hover:bg-brown-mid text-white font-semibold text-sm transition-colors shadow-sm disabled:opacity-50 min-h-[44px] cursor-pointer"
         >
           {isSubmitting ? (
             <>

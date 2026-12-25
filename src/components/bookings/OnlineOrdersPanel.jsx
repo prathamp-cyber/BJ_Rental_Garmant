@@ -22,15 +22,15 @@ function formatDateTime(value) {
 const STATUS_META = {
   pending_verification: {
     label: 'Pending Verification',
-    cls: 'bg-amber-50 text-amber-800 border-amber-200',
+    cls: 'bg-beige/60 text-ink border-tan',
   },
   verified: {
     label: 'Verified',
-    cls: 'bg-emerald-50 text-emerald-800 border-emerald-200',
+    cls: 'bg-cream text-brown border-tan',
   },
   rejected: {
     label: 'Rejected',
-    cls: 'bg-ivory-soft text-maroon-deep border-maroon/40',
+    cls: 'bg-beige/40 text-ink border-brown/40',
   },
 }
 
@@ -110,7 +110,7 @@ export default function OnlineOrdersPanel({ onCountChange }) {
 
   return (
     <div className="space-y-4">
-      <div className="bg-surface p-4 rounded-xl border border-sand shadow-xs flex flex-col sm:flex-row gap-3">
+      <div className="bg-surface p-4 rounded-xl border border-beige shadow-xs flex flex-col sm:flex-row gap-3">
         <div className="relative flex-1">
           <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-ink-muted pointer-events-none" />
           <input
@@ -118,14 +118,14 @@ export default function OnlineOrdersPanel({ onCountChange }) {
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search by order #, customer, phone, UPI ref..."
-            className="w-full pl-10 pr-4 py-2.5 min-h-[44px] text-sm text-ink border border-sand rounded-xl focus:ring-2 focus:ring-maroon/25 focus:border-maroon focus:outline-none"
+            className="w-full pl-10 pr-4 py-2.5 min-h-[44px] text-sm text-ink border border-beige rounded-xl focus:ring-2 focus:ring-brown/25 focus:border-brown focus:outline-none"
           />
         </div>
         <select
           value={statusFilter}
           onChange={(e) => setStatusFilter(e.target.value)}
           aria-label="Filter online orders by payment status"
-          className="px-3.5 py-2.5 min-h-[44px] text-sm border border-sand rounded-xl bg-surface text-ink font-medium"
+          className="px-3.5 py-2.5 min-h-[44px] text-sm border border-beige rounded-xl bg-surface text-ink font-medium"
         >
           <option value="ALL">All Payment Statuses</option>
           <option value="pending_verification">Pending Verification</option>
@@ -136,7 +136,7 @@ export default function OnlineOrdersPanel({ onCountChange }) {
           type="button"
           onClick={loadOrders}
           disabled={loading}
-          className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 min-h-[44px] rounded-xl border border-sand bg-surface hover:bg-ivory-soft text-sm font-semibold text-ink cursor-pointer"
+          className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 min-h-[44px] rounded-xl border border-beige bg-surface hover:bg-beige/40 text-sm font-semibold text-ink cursor-pointer"
         >
           <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin' : ''}`} />
           Refresh
@@ -144,17 +144,17 @@ export default function OnlineOrdersPanel({ onCountChange }) {
       </div>
 
       {error && (
-        <div className="bg-ivory-soft border border-maroon/40 text-ink p-4 rounded-xl text-sm font-medium">
+        <div className="bg-beige/40 border border-brown/40 text-ink p-4 rounded-xl text-sm font-medium">
           {error}
         </div>
       )}
 
       {loading && orders.length === 0 ? (
-        <div className="bg-surface border border-sand rounded-xl p-8 text-center text-sm text-ink-muted">
+        <div className="bg-surface border border-beige rounded-xl p-8 text-center text-sm text-ink-muted">
           Loading online QR orders...
         </div>
       ) : orders.length === 0 ? (
-        <div className="bg-surface border border-sand rounded-xl p-10 text-center space-y-2">
+        <div className="bg-surface border border-beige rounded-xl p-10 text-center space-y-2">
           <QrCode className="w-8 h-8 text-ink-muted mx-auto" />
           <p className="text-sm font-semibold text-ink">No online QR orders found</p>
           <p className="text-xs text-ink-muted">
@@ -162,11 +162,11 @@ export default function OnlineOrdersPanel({ onCountChange }) {
           </p>
         </div>
       ) : (
-        <div className="bg-surface border border-sand rounded-xl overflow-hidden shadow-xs">
+        <div className="bg-surface border border-beige rounded-xl overflow-hidden shadow-xs">
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse text-sm">
               <thead>
-                <tr className="border-b border-sand bg-ivory/70 text-xs text-ink-muted uppercase tracking-wider">
+                <tr className="border-b border-beige bg-cream/70 text-xs text-ink-muted uppercase tracking-wider">
                   <th className="py-3 px-4 font-semibold">Order</th>
                   <th className="py-3 px-4 font-semibold">Customer</th>
                   <th className="py-3 px-4 font-semibold">Item &amp; Size</th>
@@ -176,14 +176,14 @@ export default function OnlineOrdersPanel({ onCountChange }) {
                   <th className="py-3 px-4 font-semibold text-right">Verification</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-sand">
+              <tbody className="divide-y divide-beige">
                 {orders.map((order) => {
                   const meta = STATUS_META[order.payment_status] || STATUS_META.pending_verification
                   const isBusy = busyId === order.id
                   return (
-                    <tr key={order.id} className="hover:bg-ivory/50">
+                    <tr key={order.id} className="hover:bg-cream/50">
                       <td className="py-3 px-4 whitespace-nowrap">
-                        <div className="font-mono font-bold text-maroon text-xs">
+                        <div className="font-mono font-bold text-brown text-xs">
                           {order.order_no}
                         </div>
                         <div className="text-[11px] text-ink-muted">
@@ -205,7 +205,7 @@ export default function OnlineOrdersPanel({ onCountChange }) {
                             href={photoUrl(order.payment_screenshot_url)}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1 text-[11px] text-maroon hover:underline mt-0.5"
+                            className="inline-flex items-center gap-1 text-[11px] text-brown hover:underline mt-0.5"
                           >
                             <span>View screenshot</span>
                             <ExternalLink className="w-3 h-3" />
@@ -229,7 +229,7 @@ export default function OnlineOrdersPanel({ onCountChange }) {
                               type="button"
                               disabled={isBusy}
                               onClick={() => handleStatusUpdate(order, 'verified')}
-                              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold disabled:opacity-50 cursor-pointer"
+                              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-brown hover:bg-brown text-white text-xs font-semibold disabled:opacity-50 cursor-pointer"
                             >
                               <Check className="w-3.5 h-3.5" />
                               Verify
@@ -240,7 +240,7 @@ export default function OnlineOrdersPanel({ onCountChange }) {
                               type="button"
                               disabled={isBusy}
                               onClick={() => handleStatusUpdate(order, 'rejected')}
-                              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-maroon/40 bg-ivory-soft hover:bg-sand/60 text-ink text-xs font-semibold disabled:opacity-50 cursor-pointer"
+                              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-brown/40 bg-beige/40 hover:bg-beige/60 text-ink text-xs font-semibold disabled:opacity-50 cursor-pointer"
                             >
                               <X className="w-3.5 h-3.5" />
                               Reject

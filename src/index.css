@@ -3,26 +3,13 @@
 @tailwind utilities;
 
 :root {
-  --bj-wine: #4A2E1F;
-  --bj-brown: #4A2E1F;
-  --bj-mid-brown: #6B4A2F;
-  --bj-gold: #A07C54;
-  --bj-gold-dark: #6B4A2F;
-  --bj-gold-light: #E6D3B3;
-  --bj-cream: #FAF4EA;
-  --bj-beige: #E6D3B3;
-  --bj-ink: #2B1D14;
-
-  --color-maroon: #4A2E1F;
-  --color-maroon-hover: #3A2316;
-  --color-maroon-light: #F4E9D6;
-  --color-gold: #A07C54;
-  --color-gold-light: #E6D3B3;
-  --color-ivory: #FAF4EA;
+  --color-cream: #FAF4EA;
   --color-surface: #FFFFFF;
+  --color-beige: #E6D3B3;
+  --color-brown: #4A2E1F;
+  --color-brown-mid: #6B4A2F;
   --color-ink: #2B1D14;
-  --color-muted: #6B4A2F;
-  --color-border: #E6D3B3;
+  --color-tan: #A07C54;
 
   /* Motion system tokens */
   --ease-out: cubic-bezier(.22, .61, .36, 1);
@@ -46,13 +33,15 @@
 
 @layer base {
   html {
+    background-color: var(--color-cream);
+    color: var(--color-ink);
     scroll-behavior: smooth;
     scroll-padding-top: calc(var(--header-h) + 1rem);
     -webkit-text-size-adjust: 100%;
   }
 
   body {
-    background-color: var(--color-ivory);
+    background-color: var(--color-cream);
     color: var(--color-ink);
     min-height: 100vh;
     min-height: 100dvh;
@@ -76,7 +65,7 @@
   }
 
   *:focus-visible {
-    outline: 2px solid #B8862F;
+    outline: 2px solid #A07C54;
     outline-offset: 2px;
   }
 }
@@ -90,8 +79,8 @@
 }
 
 .heritage-pattern {
-  background-image: radial-gradient(rgba(184, 134, 47, 0.16) 1px, transparent 1px),
-    radial-gradient(rgba(233, 200, 119, 0.10) 1px, transparent 1px);
+  background-image: radial-gradient(rgba(160, 124, 84, 0.16) 1px, transparent 1px),
+    radial-gradient(rgba(230, 211, 179, 0.16) 1px, transparent 1px);
   background-size: 28px 28px;
   background-position: 0 0, 14px 14px;
 }
@@ -109,7 +98,7 @@
   height: var(--header-h);
 }
 
-/* Desktop nav link subtle gold hairline indicator */
+/* Desktop nav link subtle tan hairline indicator */
 .nav-link-underline {
   position: relative;
 }
@@ -122,7 +111,7 @@
   bottom: 0.5rem;
   height: 1.5px;
   border-radius: 9999px;
-  background-color: var(--color-gold);
+  background-color: var(--color-tan);
   transform: scaleX(0);
   transform-origin: center center;
   opacity: 0;
@@ -133,7 +122,7 @@
 }
 
 .nav-link-hero-transparent::after {
-  background-color: var(--color-gold-light);
+  background-color: var(--color-brown);
 }
 
 .nav-link-underline[aria-current="page"]::after,
@@ -195,12 +184,11 @@
   animation: vtFadeIn var(--dur-mid) var(--ease-out) both;
 }
 
-/* Scroll reveal (elements remain visible when JS fails or before hydration) */
+/* Scroll reveal (always visible even before intersection or if JS lags) */
 [data-reveal="true"] {
-  opacity: 0;
-  transform: translate3d(0, 14px, 0);
+  opacity: 1;
+  transform: translate3d(0, 6px, 0);
   transition:
-    opacity var(--dur-mid) var(--ease-out),
     transform var(--dur-mid) var(--ease-out);
   transition-delay: var(--reveal-delay, 0ms);
 }
@@ -292,8 +280,8 @@
 
 @keyframes heroStaggerUp {
   from {
-    opacity: 0;
-    transform: translate3d(0, 14px, 0);
+    opacity: 1;
+    transform: translate3d(0, 6px, 0);
   }
   to {
     opacity: 1;
@@ -302,13 +290,14 @@
 }
 
 .hero-stagger-in {
+  opacity: 1;
   animation: heroStaggerUp var(--dur-mid) var(--ease-out) both;
   animation-delay: var(--hero-delay, 0ms);
 }
 
 html:not(.intro-done) .hero-stagger-in {
-  opacity: 0;
-  transform: translate3d(0, 14px, 0);
+  opacity: 1;
+  transform: none;
   animation: none;
 }
 
@@ -346,7 +335,7 @@ html:not(.intro-done) .hero-ken-burns {
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .product-card-interactive:hover {
     transform: translate3d(0, -4px, 0);
-    box-shadow: 0 14px 28px -12px rgba(42, 28, 20, 0.18);
+    box-shadow: 0 14px 28px -12px rgba(43, 29, 20, 0.18);
   }
 
   .product-card-interactive:hover .boutique-zoom-img {
@@ -437,9 +426,14 @@ html:not(.intro-done) .hero-ken-burns {
   }
 
   .public-page-enter,
-  .hero-stagger-in,
   .collections-grid-enter {
     animation: fadeOnlyReduced 150ms ease-out both;
+    transform: none !important;
+  }
+
+  .hero-stagger-in {
+    animation: none !important;
+    opacity: 1 !important;
     transform: none !important;
   }
 
@@ -641,7 +635,7 @@ html:not(.intro-done) .hero-ken-burns {
 
   body {
     background: #ffffff !important;
-    color: #2A1C14 !important;
+    color: #2B1D14 !important;
   }
 
   aside,
@@ -658,7 +652,7 @@ html:not(.intro-done) .hero-ken-burns {
   }
 
   .print-bill-sheet {
-    border: 1px solid #d9c7a8 !important;
+    border: 1px solid #E6D3B3 !important;
     box-shadow: none !important;
     break-inside: avoid;
   }

@@ -4,13 +4,13 @@ import { SHOP_CONFIG } from '../../config/shop'
 export default function GarmentPlaceholder({ category, compact = false, hidden = false }) {
   return (
     <div
-      className={`image-placeholder relative w-full h-full bg-gradient-to-br from-ivory via-[#FBF3E7] to-[#F3E6D3] flex-col items-center justify-center text-center overflow-hidden ${
+      className={`image-placeholder relative w-full h-full bg-gradient-to-br from-cream via-cream to-beige flex-col items-center justify-center text-center overflow-hidden ${
         compact ? 'p-1.5' : 'p-5'
       } ${hidden ? 'hidden' : 'flex'}`}
     >
-      {/* Subtle decorative gold inner frame */}
+      {/* Subtle decorative tan inner frame */}
       {!compact && (
-        <div className="pointer-events-none absolute inset-2.5 rounded-lg border border-gold/40" />
+        <div className="pointer-events-none absolute inset-2.5 rounded-lg border border-tan/40" />
       )}
 
       {/* Simple inline-SVG boutique hanger */}
@@ -18,7 +18,7 @@ export default function GarmentPlaceholder({ category, compact = false, hidden =
         viewBox="0 0 64 48"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
-        className={compact ? 'w-5 h-5 text-gold-dark' : 'w-14 h-12 text-gold-dark mb-2'}
+        className={compact ? 'w-5 h-5 text-brown-mid' : 'w-14 h-12 text-brown-mid mb-2'}
         aria-hidden="true"
       >
         <path
@@ -30,7 +30,7 @@ export default function GarmentPlaceholder({ category, compact = false, hidden =
         />
         <path
           d="M21 35h22"
-          stroke="#B8862F"
+          stroke="#A07C54"
           strokeWidth="2"
           strokeLinecap="round"
         />
@@ -41,7 +41,7 @@ export default function GarmentPlaceholder({ category, compact = false, hidden =
           <span className="font-display text-base sm:text-lg font-bold tracking-wide text-ink line-clamp-1">
             {category || 'Bridal & Occasion Couture'}
           </span>
-          <span className="mt-1 text-[10px] uppercase tracking-[0.18em] text-gold-dark font-semibold">
+          <span className="mt-1 text-[10px] uppercase tracking-[0.18em] text-brown-mid font-semibold">
             {SHOP_CONFIG.name}
           </span>
         </>

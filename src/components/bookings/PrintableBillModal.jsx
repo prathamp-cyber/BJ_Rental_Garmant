@@ -112,14 +112,14 @@ export default function PrintableBillModal({ booking, siteSettings = null, onClo
       aria-modal="true"
       aria-label={`Bill ${booking.booking_no}`}
     >
-      <div className="bg-ivory border border-sand rounded-2xl shadow-2xl w-full max-w-2xl overflow-hidden my-auto">
+      <div className="bg-cream border border-tan/50 rounded-2xl shadow-2xl w-full max-w-2xl overflow-hidden my-auto">
         {/* Top Action Bar */}
-        <div className="no-print px-4 py-3 bg-surface border-b border-sand flex flex-wrap items-center justify-between gap-2">
+        <div className="no-print px-4 py-3 bg-surface border-b border-tan/40 flex flex-wrap items-center justify-between gap-2">
           <div className="flex flex-wrap items-center gap-2">
             <button
               type="button"
               onClick={() => window.print()}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[40px] rounded-xl bg-maroon hover:bg-maroon-hover text-white text-xs sm:text-sm font-semibold cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[40px] rounded-xl bg-brown hover:bg-brown-mid text-white text-xs sm:text-sm font-semibold cursor-pointer"
             >
               <Printer className="w-4 h-4" />
               Print Bill
@@ -128,7 +128,7 @@ export default function PrintableBillModal({ booking, siteSettings = null, onClo
               type="button"
               onClick={handleDownloadPdf}
               disabled={downloadingPdf}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[40px] rounded-xl border border-sand bg-ivory hover:bg-ivory-soft text-ink text-xs sm:text-sm font-semibold cursor-pointer disabled:opacity-50"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[40px] rounded-xl border border-tan bg-cream hover:bg-beige/40 text-ink text-xs sm:text-sm font-semibold cursor-pointer disabled:opacity-50"
             >
               {downloadingPdf ? (
                 <Loader2 className="w-4 h-4 animate-spin" />
@@ -142,7 +142,7 @@ export default function PrintableBillModal({ booking, siteSettings = null, onClo
                 href={waShareUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[40px] rounded-xl bg-[#2F5238] hover:bg-[#24422C] text-white text-xs sm:text-sm font-semibold"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[40px] rounded-xl bg-brown hover:bg-brown-mid text-white text-xs sm:text-sm font-semibold"
               >
                 <MessageCircle className="w-4 h-4" />
                 WhatsApp
@@ -153,19 +153,19 @@ export default function PrintableBillModal({ booking, siteSettings = null, onClo
             type="button"
             onClick={onClose}
             aria-label="Close bill preview"
-            className="p-2 min-h-[40px] min-w-[40px] rounded-xl border border-sand text-ink-muted hover:text-ink hover:bg-ivory-soft flex items-center justify-center cursor-pointer"
+            className="p-2 min-h-[40px] min-w-[40px] rounded-xl border border-tan/50 text-ink-muted hover:text-ink hover:bg-beige/40 flex items-center justify-center cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
         </div>
 
         {pdfFallbackUrl && (
-          <div className="no-print px-4 py-2.5 bg-amber-50 border-b border-amber-200 flex items-center justify-between gap-2 text-xs">
+          <div className="no-print px-4 py-2.5 bg-beige border-b border-tan flex items-center justify-between gap-2 text-xs">
             <span className="text-ink font-medium">PDF ready to save:</span>
             <a
               href={pdfFallbackUrl.url}
               download={pdfFallbackUrl.filename}
-              className="inline-flex items-center gap-1 px-3 py-1 rounded-lg bg-ivory-soft border border-sand text-ink font-bold"
+              className="inline-flex items-center gap-1 px-3 py-1 rounded-lg bg-surface border border-tan text-ink font-bold"
             >
               <ExternalLink className="w-3.5 h-3.5" /> Save {pdfFallbackUrl.filename}
             </a>
@@ -175,16 +175,16 @@ export default function PrintableBillModal({ booking, siteSettings = null, onClo
         {/* Official Printable Sheet */}
         <article
           data-testid="find-entry-printable-bill"
-          className="print-bill-sheet bg-surface m-3 sm:m-5 rounded-xl border border-sand shadow-xs overflow-hidden"
+          className="print-bill-sheet bg-surface m-3 sm:m-5 rounded-xl border border-beige shadow-xs overflow-hidden"
         >
-          <div className="p-4 sm:p-6 border-b-2 border-maroon bg-ivory/60 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="p-4 sm:p-6 border-b-2 border-brown bg-cream flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="flex items-center gap-3">
               <BrandLogo variant="circle" size="circle" />
               <div className="min-w-0">
-                <h2 className="font-display text-xl font-bold text-maroon tracking-wide">
+                <h2 className="font-display text-xl font-bold text-brown tracking-wide">
                   {shopName}
                 </h2>
-                <p className="text-xs font-medium text-gold-dark">{shopTagline}</p>
+                <p className="text-xs font-medium text-brown-mid">{shopTagline}</p>
                 <p className="text-[11px] text-ink-muted mt-0.5 break-words">
                   {[shopPhone, shopInsta].filter(Boolean).join(' · ')}
                 </p>
@@ -195,7 +195,7 @@ export default function PrintableBillModal({ booking, siteSettings = null, onClo
               <TransactionKindBadge kind={booking.kind} />
               <div className="text-sm font-bold text-ink">Bill #{booking.booking_no}</div>
               {invoice?.invoice_number && (
-                <div className="text-xs font-semibold text-maroon">
+                <div className="text-xs font-semibold text-brown">
                   Invoice #{invoice.invoice_number}
                 </div>
               )}
@@ -203,14 +203,14 @@ export default function PrintableBillModal({ booking, siteSettings = null, onClo
                 Date: {formatBillDate(booking.rent_date || booking.created_at)}
               </div>
               {booking.status === 'cancelled' && (
-                <div className="inline-block px-2 py-0.5 rounded bg-ivory-soft border border-sand text-[10px] font-bold uppercase text-ink">
+                <div className="inline-block px-2 py-0.5 rounded bg-cream border border-tan/40 text-[10px] font-bold uppercase text-ink">
                   Cancelled
                 </div>
               )}
             </div>
           </div>
 
-          <div className="p-4 sm:px-6 grid grid-cols-1 sm:grid-cols-2 gap-3 border-b border-sand bg-surface">
+          <div className="p-4 sm:px-6 grid grid-cols-1 sm:grid-cols-2 gap-3 border-b border-beige bg-surface">
             <div>
               <span className="text-[11px] font-bold uppercase tracking-wider text-ink-muted block">
                 Billed To
@@ -229,7 +229,7 @@ export default function PrintableBillModal({ booking, siteSettings = null, onClo
                 <p className="text-xs sm:text-sm font-semibold text-ink mt-0.5">
                   Pickup: {formatBillDate(booking.rent_date)}
                 </p>
-                <p className="text-xs sm:text-sm font-semibold text-maroon">
+                <p className="text-xs sm:text-sm font-semibold text-brown">
                   Return Due: {formatBillDate(booking.due_date)}
                 </p>
               </div>
@@ -237,7 +237,7 @@ export default function PrintableBillModal({ booking, siteSettings = null, onClo
           </div>
 
           <div className="p-4 sm:px-6 space-y-4">
-            <div className="divide-y divide-sand/70 border-b border-sand pb-3">
+            <div className="divide-y divide-beige border-b border-beige pb-3">
               {items.map((it) => {
                 const p = it.piece || {}
                 const itemKind = it.item_kind === 'sale' ? 'sale' : 'rent'
@@ -254,8 +254,8 @@ export default function PrintableBillModal({ booking, siteSettings = null, onClo
                         <span
                           className={`inline-flex px-1.5 py-0.5 rounded-full text-[10px] font-bold uppercase border ${
                             itemKind === 'sale'
-                              ? 'bg-maroon-light text-maroon border-maroon-border'
-                              : 'bg-gold-light text-ink border-gold/50'
+                              ? 'bg-cream text-brown border-tan'
+                              : 'bg-beige text-ink border-tan'
                           }`}
                         >
                           {itemKind === 'sale' ? 'Buy' : 'Rent'}
@@ -275,7 +275,7 @@ export default function PrintableBillModal({ booking, siteSettings = null, onClo
               })}
             </div>
 
-            <div className="bg-ivory rounded-xl border border-sand p-4 space-y-1.5 text-sm">
+            <div className="bg-cream rounded-xl border border-beige p-4 space-y-1.5 text-sm">
               <div className="flex justify-between text-xs text-ink-muted">
                 <span>Bill Subtotal</span>
                 <span className="font-semibold text-ink">{formatBillInr(subtotal)}</span>
@@ -298,13 +298,13 @@ export default function PrintableBillModal({ booking, siteSettings = null, onClo
                   <span className="font-semibold text-ink">{formatBillInr(damageTotal)}</span>
                 </div>
               )}
-              <div className="flex justify-between pt-2 border-t border-sand font-bold text-ink">
+              <div className="flex justify-between pt-2 border-t border-beige font-bold text-ink">
                 <span>Bill Total (Charges)</span>
-                <span className="text-maroon">{formatBillInr(chargesTotal)}</span>
+                <span className="text-brown">{formatBillInr(chargesTotal)}</span>
               </div>
               <div className="flex justify-between text-xs text-ink-muted">
                 <span>Paid Towards Bill</span>
-                <span className="font-semibold text-emerald-800">{formatBillInr(paidCharges)}</span>
+                <span className="font-semibold text-brown">{formatBillInr(paidCharges)}</span>
               </div>
               <div className="flex justify-between text-xs text-ink-muted">
                 <span>Balance Due</span>
@@ -312,10 +312,10 @@ export default function PrintableBillModal({ booking, siteSettings = null, onClo
               </div>
 
               {isRental && (depositExpected > 0 || depositHeld > 0) && (
-                <div className="mt-2 pt-2 border-t border-dashed border-gold/60 space-y-1">
+                <div className="mt-2 pt-2 border-t border-dashed border-tan/60 space-y-1">
                   <div className="flex justify-between text-xs font-bold text-ink">
                     <span>Security Deposit (Refundable · Separate)</span>
-                    <span className="text-gold-dark">{formatBillInr(depositExpected)}</span>
+                    <span className="text-brown-mid">{formatBillInr(depositExpected)}</span>
                   </div>
                   <div className="flex justify-between text-[11px] text-ink-muted">
                     <span>Deposit Held</span>

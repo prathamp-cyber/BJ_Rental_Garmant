@@ -3,36 +3,36 @@ import { CheckCircle2, AlertCircle, AlertTriangle, Info, X } from 'lucide-react'
 
 const TOAST_STYLES = {
   success: {
-    container: 'border-emerald-200 bg-surface text-ink',
-    accent: 'bg-emerald-600',
-    iconWrap: 'bg-emerald-50 text-emerald-700 border-emerald-200',
-    titleText: 'text-emerald-950',
+    container: 'border-tan bg-surface text-ink',
+    accent: 'bg-brown',
+    iconWrap: 'bg-cream text-brown border-tan',
+    titleText: 'text-ink',
     Icon: CheckCircle2,
     role: 'status',
     ariaLive: 'polite',
   },
   error: {
-    container: 'border-maroon/45 bg-surface text-ink',
-    accent: 'bg-maroon-deep',
-    iconWrap: 'bg-ivory-soft text-maroon border-maroon/35',
-    titleText: 'text-maroon-deep',
+    container: 'border-brown bg-surface text-ink',
+    accent: 'bg-ink',
+    iconWrap: 'bg-beige text-ink border-tan',
+    titleText: 'text-ink',
     Icon: AlertCircle,
     role: 'alert',
     ariaLive: 'assertive',
   },
   warning: {
-    container: 'border-amber-200 bg-surface text-ink',
-    accent: 'bg-gold',
-    iconWrap: 'bg-amber-50 text-amber-800 border-amber-200',
-    titleText: 'text-amber-950',
+    container: 'border-tan bg-surface text-ink',
+    accent: 'bg-tan',
+    iconWrap: 'bg-beige text-ink border-tan',
+    titleText: 'text-ink',
     Icon: AlertTriangle,
     role: 'alert',
     ariaLive: 'assertive',
   },
   info: {
-    container: 'border-maroon-border bg-surface text-ink',
-    accent: 'bg-maroon',
-    iconWrap: 'bg-maroon-light text-maroon border-maroon-border',
+    container: 'border-tan bg-surface text-ink',
+    accent: 'bg-brown',
+    iconWrap: 'bg-cream text-brown border-tan',
     titleText: 'text-ink',
     Icon: Info,
     role: 'status',
@@ -60,7 +60,7 @@ export default function ToastViewport({ toasts, onDismiss }) {
             aria-live={style.ariaLive}
             data-testid={`toast-${item.type}`}
             data-toast-id={item.id}
-            className={`pointer-events-auto relative overflow-hidden rounded-xl border shadow-[0_12px_30px_-10px_rgba(36,26,19,0.18)] ${style.container} ${
+            className={`pointer-events-auto relative overflow-hidden rounded-xl border shadow-[0_12px_30px_-10px_rgba(43,29,20,0.18)] ${style.container} ${
               item.exiting ? 'toast-exit' : 'toast-enter'
             }`}
           >
@@ -88,7 +88,7 @@ export default function ToastViewport({ toasts, onDismiss }) {
                 type="button"
                 onClick={() => onDismiss(item.id)}
                 aria-label="Dismiss notification"
-                className="min-w-[36px] min-h-[36px] -mr-0.5 -mt-0.5 flex items-center justify-center rounded-lg text-ink-muted hover:text-ink hover:bg-ivory-soft transition-colors flex-shrink-0 cursor-pointer"
+                className="min-w-[36px] min-h-[36px] -mr-0.5 -mt-0.5 flex items-center justify-center rounded-lg text-ink-muted hover:text-ink hover:bg-beige/40 transition-colors flex-shrink-0 cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>

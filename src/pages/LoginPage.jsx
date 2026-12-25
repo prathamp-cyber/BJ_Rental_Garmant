@@ -76,7 +76,7 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="min-h-[100dvh] bg-ivory flex flex-col items-center justify-center px-4 pt-[max(1.25rem,env(safe-area-inset-top))] pb-[max(1.25rem,env(safe-area-inset-bottom))] overflow-y-auto">
+    <div className="min-h-[100dvh] bg-cream flex flex-col items-center justify-center px-4 pt-[max(1.25rem,env(safe-area-inset-top))] pb-[max(1.25rem,env(safe-area-inset-bottom))] overflow-y-auto">
       <div className="w-full max-w-[420px] my-auto space-y-5">
         {/* Brand Header */}
         <div className="text-center space-y-2.5">
@@ -86,8 +86,8 @@ export default function LoginPage() {
           <h1 className="sr-only">
             {SHOP_CONFIG.name} — {SHOP_CONFIG.tagline}
           </h1>
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surface border border-sand text-[11px] font-medium text-ink-muted">
-            <span className="w-1.5 h-1.5 rounded-full bg-gold flex-shrink-0" aria-hidden="true" />
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surface border border-beige text-[11px] font-medium text-ink-muted">
+            <span className="w-1.5 h-1.5 rounded-full bg-tan flex-shrink-0" aria-hidden="true" />
             <span>{SHOP_CONFIG.city}</span>
             {SHOP_CONFIG.instagram && (
               <>
@@ -99,25 +99,25 @@ export default function LoginPage() {
         </div>
 
         {/* Off-White Card */}
-        <div className="bg-surface p-6 sm:p-7 rounded-2xl border border-sand shadow-[0_12px_36px_-16px_rgba(36,26,19,0.14)] space-y-5 text-left">
-          <div className="flex items-center justify-between gap-2.5 border-b border-sand pb-4 text-left">
+        <div className="bg-surface p-6 sm:p-7 rounded-2xl border border-beige shadow-[0_12px_36px_-16px_rgba(43, 29, 20,0.14)] space-y-5 text-left">
+          <div className="flex items-center justify-between gap-2.5 border-b border-beige pb-4 text-left">
             <div className="flex items-center gap-2.5">
-              <ShieldCheck className="w-5 h-5 text-maroon flex-shrink-0" />
+              <ShieldCheck className="w-5 h-5 text-brown flex-shrink-0" />
               <h2 className="font-display font-bold text-ink text-xl text-left">Owner Login</h2>
             </div>
-            <span className="h-1 w-8 rounded-full bg-gold/70 flex-shrink-0" aria-hidden="true" />
+            <span className="h-1 w-8 rounded-full bg-tan/70 flex-shrink-0" aria-hidden="true" />
           </div>
 
           {authError && (
-            <div className="bg-amber-50 border border-amber-300 text-amber-900 p-3.5 rounded-xl flex items-center justify-between gap-2.5 text-xs font-semibold text-left">
+            <div className="bg-beige/60 border border-tan text-ink p-3.5 rounded-xl flex items-center justify-between gap-2.5 text-xs font-semibold text-left">
               <div className="flex items-center gap-2.5">
-                <AlertCircle className="w-4 h-4 flex-shrink-0 text-amber-800" />
+                <AlertCircle className="w-4 h-4 flex-shrink-0 text-ink" />
                 <span>{authError}</span>
               </div>
               <button
                 type="button"
                 onClick={handleRetryAuth}
-                className="px-2.5 py-1 bg-amber-100 hover:bg-amber-200 border border-amber-300 text-amber-950 rounded-lg font-semibold cursor-pointer flex-shrink-0"
+                className="px-2.5 py-1 bg-beige/60 hover:bg-beige/60 border border-tan text-ink rounded-lg font-semibold cursor-pointer flex-shrink-0"
               >
                 Retry
               </button>
@@ -127,9 +127,9 @@ export default function LoginPage() {
           {error && (
             <div
               role="alert"
-              className="bg-ivory-soft border border-maroon/40 text-ink p-3.5 rounded-xl flex items-center gap-2.5 text-xs font-semibold text-left"
+              className="bg-beige/40 border border-brown/40 text-ink p-3.5 rounded-xl flex items-center gap-2.5 text-xs font-semibold text-left"
             >
-              <AlertCircle className="w-4 h-4 flex-shrink-0 text-maroon" />
+              <AlertCircle className="w-4 h-4 flex-shrink-0 text-brown" />
               <span>{error}</span>
             </div>
           )}
@@ -163,13 +163,13 @@ export default function LoginPage() {
                   autoFocus
                   className={`w-full pl-10 pr-4 py-2.5 min-h-[44px] text-base lg:text-sm bg-white border rounded-xl focus:ring-2 focus:outline-none text-ink placeholder:text-ink-muted font-medium ${
                     fieldErrors.email
-                      ? 'border-maroon focus:border-maroon-deep focus:ring-maroon/20'
-                      : 'border-sand focus:ring-maroon/25 focus:border-maroon'
+                      ? 'border-brown focus:border-ink focus:ring-brown/20'
+                      : 'border-beige focus:ring-brown/25 focus:border-brown'
                   }`}
                 />
               </div>
               {fieldErrors.email && (
-                <p id="owner-email-error" role="alert" className="mt-1.5 text-xs font-semibold text-maroon">
+                <p id="owner-email-error" role="alert" className="mt-1.5 text-xs font-semibold text-brown">
                   {fieldErrors.email}
                 </p>
               )}
@@ -201,21 +201,21 @@ export default function LoginPage() {
                   aria-describedby={fieldErrors.password ? 'owner-password-error' : undefined}
                   className={`w-full pl-10 pr-12 py-2.5 min-h-[44px] text-base lg:text-sm bg-white border rounded-xl focus:ring-2 focus:outline-none text-ink placeholder:text-ink-muted font-medium ${
                     fieldErrors.password
-                      ? 'border-maroon focus:border-maroon-deep focus:ring-maroon/20'
-                      : 'border-sand focus:ring-maroon/25 focus:border-maroon'
+                      ? 'border-brown focus:border-ink focus:ring-brown/20'
+                      : 'border-beige focus:ring-brown/25 focus:border-brown'
                   }`}
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-0.5 top-1/2 -translate-y-1/2 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl text-ink-muted hover:text-maroon transition-colors cursor-pointer"
+                  className="absolute right-0.5 top-1/2 -translate-y-1/2 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl text-ink-muted hover:text-brown transition-colors cursor-pointer"
                   aria-label={showPassword ? 'Hide password' : 'Show password'}
                 >
                   {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                 </button>
               </div>
               {fieldErrors.password && (
-                <p id="owner-password-error" role="alert" className="mt-1.5 text-xs font-semibold text-maroon">
+                <p id="owner-password-error" role="alert" className="mt-1.5 text-xs font-semibold text-brown">
                   {fieldErrors.password}
                 </p>
               )}
@@ -244,12 +244,12 @@ export default function LoginPage() {
                   autoFocus
                   className={`w-full px-4 py-2.5 min-h-[44px] text-base lg:text-sm tracking-[0.35em] text-center bg-white border rounded-xl focus:ring-2 focus:outline-none text-ink font-semibold ${
                     fieldErrors.totpCode
-                      ? 'border-maroon focus:border-maroon-deep focus:ring-maroon/20'
-                      : 'border-sand focus:ring-maroon/25 focus:border-maroon'
+                      ? 'border-brown focus:border-ink focus:ring-brown/20'
+                      : 'border-beige focus:ring-brown/25 focus:border-brown'
                   }`}
                 />
                 {fieldErrors.totpCode && (
-                  <p id="owner-totp-error" role="alert" className="mt-1.5 text-xs font-semibold text-maroon">
+                  <p id="owner-totp-error" role="alert" className="mt-1.5 text-xs font-semibold text-brown">
                     {fieldErrors.totpCode}
                   </p>
                 )}
@@ -259,7 +259,7 @@ export default function LoginPage() {
             <button
               type="submit"
               disabled={submitting}
-              className="w-full inline-flex items-center justify-center gap-2 py-3 px-4 min-h-[44px] bg-maroon hover:bg-maroon-hover disabled:opacity-50 text-white font-semibold text-sm rounded-xl shadow-sm transition-colors cursor-pointer"
+              className="w-full inline-flex items-center justify-center gap-2 py-3 px-4 min-h-[44px] bg-brown hover:bg-brown-mid disabled:opacity-50 text-white font-semibold text-sm rounded-xl shadow-sm transition-colors cursor-pointer"
             >
               {submitting ? (
                 <>

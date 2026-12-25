@@ -164,7 +164,7 @@ export default function AboutPage() {
         className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center"
       >
         <div className="lg:col-span-7 space-y-5">
-          <p className="text-[11px] font-bold uppercase tracking-[0.24em] text-gold-dark">
+          <p className="text-[11px] font-bold uppercase tracking-[0.24em] text-brown-mid">
             {shopName} · {city}
           </p>
           <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold text-ink leading-[1.08]">
@@ -178,14 +178,14 @@ export default function AboutPage() {
           <div className="flex flex-wrap items-center gap-3 pt-1">
             <Link
               to="/collections"
-              className="btn-interactive cta-arrow-group inline-flex items-center gap-2 px-6 py-3 min-h-[44px] rounded-xl bg-maroon hover:bg-maroon-hover text-white text-sm font-semibold shadow-xs"
+              className="btn-interactive cta-arrow-group inline-flex items-center gap-2 px-6 py-3 min-h-[44px] rounded-xl bg-brown hover:bg-brown-mid text-white text-sm font-semibold shadow-xs"
             >
               <span>Explore Collections</span>
               <ArrowRight className="w-4 h-4 cta-arrow" />
             </Link>
             <Link
               to="/contact"
-              className="btn-interactive inline-flex items-center gap-2 px-6 py-3 min-h-[44px] rounded-xl border border-sand bg-surface hover:border-maroon text-ink text-sm font-semibold"
+              className="btn-interactive inline-flex items-center gap-2 px-6 py-3 min-h-[44px] rounded-xl border border-beige bg-surface hover:border-brown text-ink text-sm font-semibold"
             >
               <span>Contact Showroom</span>
             </Link>
@@ -193,7 +193,7 @@ export default function AboutPage() {
         </div>
 
         <div className="lg:col-span-5">
-          <div className="relative aspect-[4/5] max-w-md mx-auto rounded-2xl overflow-hidden border border-sand bg-ivory-soft shadow-sm">
+          <div className="relative aspect-[4/5] max-w-md mx-auto rounded-2xl overflow-hidden border border-beige bg-beige/40 shadow-sm">
             <OptimizedImage
               src={heroVisualUrl}
               alt={`${shopName} bridal and occasion couture showcase`}
@@ -214,10 +214,10 @@ export default function AboutPage() {
             />
             <div
               aria-hidden="true"
-              className="absolute inset-0 bg-gradient-to-t from-[#2A1C14]/75 via-transparent to-transparent pointer-events-none"
+              className="absolute inset-0 bg-gradient-to-t from-[#2B1D14]/75 via-transparent to-transparent pointer-events-none"
             />
             <div className="absolute inset-x-0 bottom-0 p-5 text-white">
-              <p className="text-[11px] uppercase tracking-[0.2em] text-gold-light font-semibold">
+              <p className="text-[11px] uppercase tracking-[0.2em] text-beige font-semibold">
                 {hasRealCity ? city : shopName}
               </p>
               <p className="font-display text-xl font-bold mt-0.5">
@@ -231,10 +231,10 @@ export default function AboutPage() {
       {/* 2. Our Story */}
       <Reveal
         as="section"
-        className="bg-surface border border-sand rounded-2xl p-6 sm:p-10 lg:p-12 shadow-xs"
+        className="bg-surface border border-beige rounded-2xl p-6 sm:p-10 lg:p-12 shadow-xs"
       >
         <div className="max-w-3xl mx-auto text-center space-y-4">
-          <p className="text-[11px] font-bold uppercase tracking-[0.24em] text-gold-dark">
+          <p className="text-[11px] font-bold uppercase tracking-[0.24em] text-brown-mid">
             Our Story
           </p>
           <h2 className="font-display text-3xl sm:text-4xl font-bold text-ink">
@@ -258,7 +258,7 @@ export default function AboutPage() {
       {/* 3. What We Offer */}
       <section className="space-y-6 sm:space-y-8">
         <Reveal className="text-center space-y-2">
-          <p className="text-[11px] font-bold uppercase tracking-[0.24em] text-gold-dark">
+          <p className="text-[11px] font-bold uppercase tracking-[0.24em] text-brown-mid">
             Curated Wardrobe
           </p>
           <h2 className="font-display text-3xl sm:text-4xl font-bold text-ink">What We Offer</h2>
@@ -272,10 +272,10 @@ export default function AboutPage() {
               <Reveal key={item.key} index={idx} stepMs={45} maxDelayMs={240}>
                 <Link
                   to={item.to}
-                  className="group product-card-interactive cta-arrow-group flex flex-col h-full bg-surface border border-sand hover:border-maroon/50 rounded-2xl overflow-hidden shadow-xs"
+                  className="group product-card-interactive cta-arrow-group flex flex-col h-full bg-surface border border-beige hover:border-brown/50 rounded-2xl overflow-hidden shadow-xs"
                 >
                   {visual && (
-                    <div className="aspect-[16/10] w-full overflow-hidden bg-maroon-deep">
+                    <div className="aspect-[16/10] w-full overflow-hidden bg-brown">
                       <OptimizedImage
                         src={visual.url}
                         alt={item.title}
@@ -288,12 +288,12 @@ export default function AboutPage() {
                   )}
                   <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between gap-3">
                     <div className="space-y-1.5">
-                      <h3 className="font-display text-xl font-bold text-ink group-hover:text-maroon transition-colors">
+                      <h3 className="font-display text-xl font-bold text-ink group-hover:text-brown transition-colors">
                         {item.title}
                       </h3>
                       <p className="text-sm text-ink-muted leading-relaxed">{item.description}</p>
                     </div>
-                    <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-maroon">
+                    <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-brown">
                       <span>Browse</span>
                       <ArrowRight className="w-3.5 h-3.5 cta-arrow" />
                     </span>
@@ -308,7 +308,7 @@ export default function AboutPage() {
       {/* 4. Why Visit Us */}
       <section className="space-y-6 sm:space-y-8">
         <Reveal className="text-center space-y-2">
-          <p className="text-[11px] font-bold uppercase tracking-[0.24em] text-gold-dark">
+          <p className="text-[11px] font-bold uppercase tracking-[0.24em] text-brown-mid">
             The Showroom Experience
           </p>
           <h2 className="font-display text-3xl sm:text-4xl font-bold text-ink">Why Visit Us</h2>
@@ -320,8 +320,8 @@ export default function AboutPage() {
             const Icon = reason.icon
             return (
               <Reveal key={reason.title} index={idx} stepMs={45} maxDelayMs={200}>
-                <div className="h-full bg-surface border border-sand rounded-2xl p-5 sm:p-6 space-y-3 shadow-xs">
-                  <div className="w-10 h-10 rounded-xl bg-maroon-light text-maroon border border-maroon-border flex items-center justify-center">
+                <div className="h-full bg-surface border border-beige rounded-2xl p-5 sm:p-6 space-y-3 shadow-xs">
+                  <div className="w-10 h-10 rounded-xl bg-cream text-brown border border-tan flex items-center justify-center">
                     <Icon className="w-5 h-5" />
                   </div>
                   <h3 className="font-display text-lg font-bold text-ink">{reason.title}</h3>
@@ -336,18 +336,18 @@ export default function AboutPage() {
       {/* 5. Visit Our Showroom */}
       <Reveal
         as="section"
-        className="bg-maroon-deep text-ivory rounded-2xl p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center heritage-pattern"
+        className="bg-brown text-cream rounded-2xl p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center heritage-pattern"
       >
         <div className="lg:col-span-7 space-y-4">
-          <p className="text-[11px] font-bold uppercase tracking-[0.24em] text-gold-light">
+          <p className="text-[11px] font-bold uppercase tracking-[0.24em] text-beige">
             Visit Our Showroom
           </p>
           <h2 className="font-display text-3xl sm:text-4xl font-bold text-white">
             Experience {shopName} in Person
           </h2>
           {address && (
-            <div className="flex items-start gap-2.5 text-sm sm:text-base text-ivory/90">
-              <MapPin className="w-5 h-5 text-gold-light flex-shrink-0 mt-0.5" />
+            <div className="flex items-start gap-2.5 text-sm sm:text-base text-cream/90">
+              <MapPin className="w-5 h-5 text-beige flex-shrink-0 mt-0.5" />
               <div className="space-y-1">
                 <p>{address}</p>
                 {mapsUrl && (
@@ -356,7 +356,7 @@ export default function AboutPage() {
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={() => trackDirectionsClick('about')}
-                    className="inline-flex items-center gap-1 text-xs font-semibold text-gold-light hover:text-white transition-colors"
+                    className="inline-flex items-center gap-1 text-xs font-semibold text-beige hover:text-white transition-colors"
                   >
                     <span>Open in Google Maps</span>
                     <ExternalLink className="w-3.5 h-3.5" />
@@ -370,9 +370,9 @@ export default function AboutPage() {
               <a
                 href={callHref}
                 onClick={() => trackPhoneClick('about')}
-                className="inline-flex items-center gap-2 text-ivory hover:text-gold-light font-semibold transition-colors min-h-[44px]"
+                className="inline-flex items-center gap-2 text-cream hover:text-beige font-semibold transition-colors min-h-[44px]"
               >
-                <Phone className="w-4 h-4 text-gold-light" />
+                <Phone className="w-4 h-4 text-beige" />
                 <span>{phoneDisplay}</span>
               </a>
             )}
@@ -381,7 +381,7 @@ export default function AboutPage() {
                 href={instagramUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 text-gold-light hover:text-white font-semibold transition-colors min-h-[44px]"
+                className="inline-flex items-center gap-2 text-beige hover:text-white font-semibold transition-colors min-h-[44px]"
               >
                 <Instagram className="w-4 h-4" />
                 <span>{instagramHandle || 'Instagram'}</span>
@@ -393,14 +393,14 @@ export default function AboutPage() {
         <div className="lg:col-span-5 flex flex-col sm:flex-row lg:flex-col gap-3">
           <Link
             to="/contact"
-            className="btn-interactive inline-flex items-center justify-center gap-2 px-5 py-3 min-h-[44px] rounded-xl bg-gold-light hover:bg-ivory text-ink font-bold text-sm shadow"
+            className="btn-interactive inline-flex items-center justify-center gap-2 px-5 py-3 min-h-[44px] rounded-xl bg-beige hover:bg-cream text-ink font-bold text-sm shadow"
           >
             <span>Enquire / Book Visit</span>
             <ArrowRight className="w-4 h-4" />
           </Link>
           <Link
             to="/reviews"
-            className="btn-interactive inline-flex items-center justify-center gap-2 px-5 py-3 min-h-[44px] rounded-xl border border-gold-light/50 bg-maroon/60 hover:bg-maroon text-white font-semibold text-sm"
+            className="btn-interactive inline-flex items-center justify-center gap-2 px-5 py-3 min-h-[44px] rounded-xl border border-beige/50 bg-brown/60 hover:bg-brown text-white font-semibold text-sm"
           >
             <span>Read Customer Reviews</span>
           </Link>

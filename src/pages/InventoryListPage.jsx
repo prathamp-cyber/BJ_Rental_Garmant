@@ -326,14 +326,14 @@ export default function InventoryListPage() {
         </div>
         <Link
           to="/admin/inventory/new"
-          className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 min-h-[44px] bg-maroon hover:bg-maroon-hover text-white font-semibold text-sm rounded-xl shadow-sm transition-colors cursor-pointer"
+          className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 min-h-[44px] bg-brown hover:bg-brown-mid text-white font-semibold text-sm rounded-xl shadow-sm transition-colors cursor-pointer"
         >
           <Plus className="w-4 h-4" /> Add New Piece
         </Link>
       </div>
 
       {/* Filter and Search Bar (collapsible extra selects on small phones) */}
-      <div className="bg-surface p-3.5 sm:p-4 rounded-xl border border-sand shadow-sm space-y-3">
+      <div className="bg-surface p-3.5 sm:p-4 rounded-xl border border-beige shadow-sm space-y-3">
         <div className="flex sm:hidden items-center justify-between gap-2">
           <div className="relative flex-1">
             <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-ink-muted pointer-events-none" />
@@ -342,7 +342,7 @@ export default function InventoryListPage() {
               placeholder="Search name or SKU..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-10 pr-4 py-2.5 min-h-[44px] text-base text-ink border border-sand rounded-xl focus:ring-2 focus:ring-maroon/25 focus:border-maroon focus:outline-none"
+              className="w-full pl-10 pr-4 py-2.5 min-h-[44px] text-base text-ink border border-beige rounded-xl focus:ring-2 focus:ring-brown/25 focus:border-brown focus:outline-none"
             />
           </div>
           <button
@@ -354,8 +354,8 @@ export default function InventoryListPage() {
               selectedCategory !== 'ALL' ||
               selectedStatus !== 'ALL' ||
               selectedPublished !== 'ALL'
-                ? 'bg-maroon-light text-maroon border-maroon-border'
-                : 'bg-ivory-soft text-ink border-sand'
+                ? 'bg-cream text-brown border-tan'
+                : 'bg-beige/40 text-ink border-beige'
             }`}
           >
             <SlidersHorizontal className="w-4 h-4" />
@@ -375,7 +375,7 @@ export default function InventoryListPage() {
               placeholder="Search garments by name or SKU..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-10 pr-4 py-2.5 min-h-[44px] text-base lg:text-sm text-ink border border-sand rounded-xl focus:ring-2 focus:ring-maroon/25 focus:border-maroon focus:outline-none"
+              className="w-full pl-10 pr-4 py-2.5 min-h-[44px] text-base lg:text-sm text-ink border border-beige rounded-xl focus:ring-2 focus:ring-brown/25 focus:border-brown focus:outline-none"
             />
           </div>
 
@@ -384,7 +384,7 @@ export default function InventoryListPage() {
               value={selectedCategory}
               onChange={(e) => setSelectedCategory(e.target.value)}
               aria-label="Filter by category"
-              className="w-full px-3.5 py-2.5 min-h-[44px] text-base lg:text-sm border border-sand rounded-xl focus:ring-2 focus:ring-maroon/25 focus:border-maroon focus:outline-none bg-surface text-ink font-medium"
+              className="w-full px-3.5 py-2.5 min-h-[44px] text-base lg:text-sm border border-beige rounded-xl focus:ring-2 focus:ring-brown/25 focus:border-brown focus:outline-none bg-surface text-ink font-medium"
             >
               <option value="ALL">All Categories</option>
               {categories
@@ -402,7 +402,7 @@ export default function InventoryListPage() {
               value={selectedStatus}
               onChange={(e) => setSelectedStatus(e.target.value)}
               aria-label="Filter by stock status"
-              className="w-full px-3.5 py-2.5 min-h-[44px] text-base lg:text-sm border border-sand rounded-xl focus:ring-2 focus:ring-maroon/25 focus:border-maroon focus:outline-none bg-surface text-ink font-medium"
+              className="w-full px-3.5 py-2.5 min-h-[44px] text-base lg:text-sm border border-beige rounded-xl focus:ring-2 focus:ring-brown/25 focus:border-brown focus:outline-none bg-surface text-ink font-medium"
             >
               <option value="ALL">All Statuses</option>
               <option value="available">Available</option>
@@ -416,7 +416,7 @@ export default function InventoryListPage() {
               value={selectedPublished}
               onChange={(e) => setSelectedPublished(e.target.value)}
               aria-label="Filter by website publish status"
-              className="w-full px-3.5 py-2.5 min-h-[44px] text-base lg:text-sm border border-sand rounded-xl focus:ring-2 focus:ring-maroon/25 focus:border-maroon focus:outline-none bg-surface text-ink font-medium"
+              className="w-full px-3.5 py-2.5 min-h-[44px] text-base lg:text-sm border border-beige rounded-xl focus:ring-2 focus:ring-brown/25 focus:border-brown focus:outline-none bg-surface text-ink font-medium"
             >
               <option value="ALL">All Website Status</option>
               <option value="true">Published</option>
@@ -426,7 +426,7 @@ export default function InventoryListPage() {
         </div>
 
         {/* Availability Filter Chips: All | Sale | Rent | Both */}
-        <div className="flex flex-wrap items-center gap-2 pt-1 border-t border-sand/60">
+        <div className="flex flex-wrap items-center gap-2 pt-1 border-t border-beige/60">
           <span className="text-xs font-semibold text-ink-muted mr-1">Availability:</span>
           {[
             { value: 'ALL', label: 'All' },
@@ -442,8 +442,8 @@ export default function InventoryListPage() {
                 onClick={() => setSelectedMode(chip.value)}
                 className={`px-3.5 py-1.5 min-h-[36px] rounded-full text-xs font-semibold border transition-colors cursor-pointer ${
                   active
-                    ? 'bg-maroon text-white border-maroon shadow-xs'
-                    : 'bg-ivory-soft text-ink border-sand hover:border-maroon/40'
+                    ? 'bg-brown text-white border-brown shadow-xs'
+                    : 'bg-beige/40 text-ink border-beige hover:border-brown/40'
                 }`}
               >
                 {chip.label}
@@ -455,14 +455,14 @@ export default function InventoryListPage() {
 
       {/* Multi-Select & Bulk Action Toolbar */}
       {!loading && !error && pieces.length > 0 && (
-        <div className="bg-surface px-4 py-3 rounded-xl border border-sand shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-3">
+        <div className="bg-surface px-4 py-3 rounded-xl border border-beige shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-3">
           <div className="flex flex-wrap items-center gap-3">
             <button
               type="button"
               onClick={handleToggleSelectAllOnPage}
-              className="inline-flex items-center gap-2 px-3 py-2 min-h-[44px] rounded-lg border border-sand bg-ivory-soft hover:bg-ivory text-xs sm:text-sm font-semibold text-ink transition-colors cursor-pointer"
+              className="inline-flex items-center gap-2 px-3 py-2 min-h-[44px] rounded-lg border border-beige bg-beige/40 hover:bg-cream text-xs sm:text-sm font-semibold text-ink transition-colors cursor-pointer"
             >
-              <CheckSquare className="w-4 h-4 text-maroon" />
+              <CheckSquare className="w-4 h-4 text-brown" />
               {allOnPageSelected ? 'Deselect Page' : 'Select All on Page'}
             </button>
             <span className="text-xs sm:text-sm font-medium text-ink-muted">
@@ -478,7 +478,7 @@ export default function InventoryListPage() {
                 type="button"
                 disabled={bulkLoading}
                 onClick={() => handleBulkAction('publish')}
-                className="inline-flex items-center gap-1.5 px-3 py-2 min-h-[44px] rounded-lg bg-maroon hover:bg-maroon-hover text-white text-xs font-semibold transition-colors disabled:opacity-50 cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3 py-2 min-h-[44px] rounded-lg bg-brown hover:bg-brown-mid text-white text-xs font-semibold transition-colors disabled:opacity-50 cursor-pointer"
               >
                 {bulkLoading ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Globe className="w-3.5 h-3.5" />}
                 Publish
@@ -487,7 +487,7 @@ export default function InventoryListPage() {
                 type="button"
                 disabled={bulkLoading}
                 onClick={() => handleBulkAction('unpublish')}
-                className="inline-flex items-center gap-1.5 px-3 py-2 min-h-[44px] rounded-lg border border-sand bg-surface hover:bg-ivory-soft text-ink text-xs font-semibold transition-colors disabled:opacity-50 cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3 py-2 min-h-[44px] rounded-lg border border-beige bg-surface hover:bg-beige/40 text-ink text-xs font-semibold transition-colors disabled:opacity-50 cursor-pointer"
               >
                 <EyeOff className="w-3.5 h-3.5" />
                 Unpublish
@@ -496,7 +496,7 @@ export default function InventoryListPage() {
                 type="button"
                 disabled={bulkLoading}
                 onClick={() => handleBulkAction('feature')}
-                className="inline-flex items-center gap-1.5 px-3 py-2 min-h-[44px] rounded-lg border border-gold/50 bg-gold-light hover:bg-gold/75 text-ink text-xs font-semibold transition-colors disabled:opacity-50 cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3 py-2 min-h-[44px] rounded-lg border border-tan/50 bg-beige hover:bg-tan/75 text-ink text-xs font-semibold transition-colors disabled:opacity-50 cursor-pointer"
               >
                 <Star className="w-3.5 h-3.5" />
                 Feature
@@ -505,7 +505,7 @@ export default function InventoryListPage() {
                 type="button"
                 disabled={bulkLoading}
                 onClick={() => handleBulkAction('unfeature')}
-                className="inline-flex items-center gap-1.5 px-3 py-2 min-h-[44px] rounded-lg border border-sand bg-surface hover:bg-ivory-soft text-ink-muted text-xs font-semibold transition-colors disabled:opacity-50 cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3 py-2 min-h-[44px] rounded-lg border border-beige bg-surface hover:bg-beige/40 text-ink-muted text-xs font-semibold transition-colors disabled:opacity-50 cursor-pointer"
               >
                 Unfeature
               </button>
@@ -513,7 +513,7 @@ export default function InventoryListPage() {
                 type="button"
                 disabled={bulkLoading}
                 onClick={() => setSelectedIds([])}
-                className="inline-flex items-center gap-1 px-3 py-2 min-h-[44px] text-xs font-semibold text-ink-muted hover:text-maroon cursor-pointer"
+                className="inline-flex items-center gap-1 px-3 py-2 min-h-[44px] text-xs font-semibold text-ink-muted hover:text-brown cursor-pointer"
               >
                 <X className="w-3.5 h-3.5" /> Clear
               </button>
@@ -525,23 +525,23 @@ export default function InventoryListPage() {
       {/* Content Area */}
       {loading ? (
         <div className="py-16 text-center">
-          <RefreshCw className="w-8 h-8 animate-spin text-maroon mx-auto mb-3" />
+          <RefreshCw className="w-8 h-8 animate-spin text-brown mx-auto mb-3" />
           <p className="text-sm font-medium text-ink-muted">Loading inventory...</p>
         </div>
       ) : error ? (
-        <div className="bg-ivory-soft border border-maroon/40 text-ink p-4 rounded-xl flex items-center gap-3">
-          <AlertCircle className="w-5 h-5 text-maroon flex-shrink-0" />
+        <div className="bg-beige/40 border border-brown/40 text-ink p-4 rounded-xl flex items-center gap-3">
+          <AlertCircle className="w-5 h-5 text-brown flex-shrink-0" />
           <div className="flex-1 text-sm font-medium">{error}</div>
           <button
             onClick={fetchPieces}
-            className="px-3.5 py-1.5 min-h-[36px] bg-surface border border-sand hover:bg-ivory text-ink font-semibold text-xs rounded-lg transition-colors cursor-pointer"
+            className="px-3.5 py-1.5 min-h-[36px] bg-surface border border-beige hover:bg-cream text-ink font-semibold text-xs rounded-lg transition-colors cursor-pointer"
           >
             Retry
           </button>
         </div>
       ) : pieces.length === 0 ? (
-        <div className="bg-surface rounded-xl border border-sand p-8 sm:p-12 text-center max-w-md mx-auto my-8 shadow-sm">
-          <div className="w-12 h-12 rounded-full bg-maroon-light flex items-center justify-center mx-auto mb-4 text-maroon">
+        <div className="bg-surface rounded-xl border border-beige p-8 sm:p-12 text-center max-w-md mx-auto my-8 shadow-sm">
+          <div className="w-12 h-12 rounded-full bg-cream flex items-center justify-center mx-auto mb-4 text-brown">
             <Shirt className="w-6 h-6" />
           </div>
           <h3 className="font-display text-xl font-bold text-ink mb-1">
@@ -557,14 +557,14 @@ export default function InventoryListPage() {
           {totalCount === 0 && !hasActiveFilters ? (
             <Link
               to="/admin/inventory/new"
-              className="inline-flex items-center gap-2 px-5 py-2.5 min-h-[44px] bg-maroon text-white rounded-xl text-sm font-semibold hover:bg-maroon-hover"
+              className="inline-flex items-center gap-2 px-5 py-2.5 min-h-[44px] bg-brown text-white rounded-xl text-sm font-semibold hover:bg-brown-mid"
             >
               <Plus className="w-4 h-4" /> Add First Piece
             </Link>
           ) : (
             <button
               onClick={handleClearFilters}
-              className="px-4 py-2.5 min-h-[44px] border border-sand text-ink rounded-xl text-sm font-semibold hover:bg-ivory-soft transition-colors cursor-pointer"
+              className="px-4 py-2.5 min-h-[44px] border border-beige text-ink rounded-xl text-sm font-semibold hover:bg-beige/40 transition-colors cursor-pointer"
             >
               Clear Filters
             </button>

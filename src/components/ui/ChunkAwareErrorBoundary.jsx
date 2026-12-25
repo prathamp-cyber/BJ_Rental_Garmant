@@ -58,9 +58,9 @@ export default class ChunkAwareErrorBoundary extends Component {
       return (
         <div
           role="alert"
-          className={`${fullScreen ? 'min-h-[100dvh]' : 'min-h-[55vh]'} bg-ivory flex items-center justify-center p-6`}
+          className={`${fullScreen ? 'min-h-[100dvh]' : 'min-h-[55vh]'} bg-cream flex items-center justify-center p-6`}
         >
-          <div className="max-w-md w-full bg-surface border border-sand rounded-2xl p-6 sm:p-8 shadow-sm text-center space-y-4">
+          <div className="max-w-md w-full bg-surface border border-beige rounded-2xl p-6 sm:p-8 shadow-sm text-center space-y-4">
             <div className="flex justify-center">
               <BrandLogo size="lg" variant="circle" />
             </div>
@@ -80,7 +80,7 @@ export default class ChunkAwareErrorBoundary extends Component {
                 <button
                   type="button"
                   onClick={this.handleRetry}
-                  className="inline-flex items-center justify-center px-5 py-2.5 min-h-[44px] rounded-xl border border-sand bg-white hover:bg-ivory-soft text-ink text-sm font-semibold cursor-pointer"
+                  className="inline-flex items-center justify-center px-5 py-2.5 min-h-[44px] rounded-xl border border-beige bg-white hover:bg-beige/40 text-ink text-sm font-semibold cursor-pointer"
                 >
                   Try again
                 </button>
@@ -88,7 +88,7 @@ export default class ChunkAwareErrorBoundary extends Component {
               <button
                 type="button"
                 onClick={this.handleReload}
-                className="inline-flex items-center justify-center px-6 py-2.5 min-h-[44px] rounded-xl bg-maroon hover:bg-maroon-hover text-white text-sm font-semibold cursor-pointer"
+                className="inline-flex items-center justify-center px-6 py-2.5 min-h-[44px] rounded-xl bg-brown hover:bg-brown-mid text-white text-sm font-semibold cursor-pointer"
               >
                 {isChunkError ? 'Reload' : 'Reload page'}
               </button>

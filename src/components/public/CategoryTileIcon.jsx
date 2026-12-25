@@ -69,7 +69,7 @@ export default function CategoryTileIcon({ slug, name, className = '' }) {
     <div
       className={`w-full h-full flex items-center justify-center pb-14 sm:pb-12 relative select-none overflow-hidden ${className}`}
       style={{
-        background: 'radial-gradient(circle at 50% 34%, #FBF3E7 0%, #EFE1CA 100%)',
+        background: 'radial-gradient(circle at 50% 34%, #FAF4EA 0%, #E6D3B3 100%)',
       }}
       aria-hidden="true"
     >
@@ -80,7 +80,7 @@ export default function CategoryTileIcon({ slug, name, className = '' }) {
         className="absolute inset-0 w-full h-full pointer-events-none"
         preserveAspectRatio="xMidYMid slice"
       >
-        <rect x="8" y="8" width="224" height="164" rx="12" stroke="#B8862F" strokeOpacity="0.35" strokeWidth="1" />
+        <rect x="8" y="8" width="224" height="164" rx="12" stroke="#A07C54" strokeOpacity="0.35" strokeWidth="1" />
         <path
           d="M 48 172 L 48 76 C 48 42 84 22 120 14 C 156 22 192 42 192 76 L 192 172"
           stroke="#4A2E1F"
@@ -91,14 +91,14 @@ export default function CategoryTileIcon({ slug, name, className = '' }) {
       </svg>
 
       <div
-        className="relative z-10 w-12 h-12 sm:w-16 sm:h-16 md:w-20 md:h-20 rounded-full flex items-center justify-center border border-gold/55 shadow-xs"
+        className="relative z-10 w-12 h-12 sm:w-16 sm:h-16 md:w-20 md:h-20 rounded-full flex items-center justify-center border border-tan/55 shadow-xs"
         style={{ background: 'rgba(74, 46, 31, 0.06)' }}
       >
         <svg
           viewBox="0 0 48 48"
           fill="none"
           stroke="currentColor"
-          className="w-7 h-7 sm:w-10 sm:h-10 md:w-12 md:h-12 text-maroon"
+          className="w-7 h-7 sm:w-10 sm:h-10 md:w-12 md:h-12 text-brown"
         >
           {getIconPaths(slug, name)}
         </svg>

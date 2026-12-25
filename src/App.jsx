@@ -21,7 +21,7 @@ const NotFoundPage = lazy(lazyWithRetry(() => import('./pages/public/NotFoundPag
 const AdminRoutes = lazy(lazyWithRetry(() => import('./components/admin/AdminRoutes')))
 
 function PageFallback() {
-  return <div className="min-h-[70vh] bg-ivory" aria-hidden="true" />
+  return <div className="min-h-[70vh] bg-cream" aria-hidden="true" />
 }
 
 export default function App() {

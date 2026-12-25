@@ -139,10 +139,10 @@ export default function Layout() {
   }
 
   const renderSidebarInner = ({ collapsed = false, isMobile = false } = {}) => (
-    <div className="flex flex-col h-full bg-ivory-soft text-ink select-none">
+    <div className="flex flex-col h-full bg-beige/40 text-ink select-none">
       {/* Compact Branded Sidebar Header with Desktop Collapse Control */}
       <div
-        className={`h-16 flex items-center border-b border-sand bg-surface/60 shrink-0 ${
+        className={`h-16 flex items-center border-b border-beige bg-surface/60 shrink-0 ${
           collapsed ? 'justify-center px-1.5 gap-1' : 'justify-between px-3.5 gap-2'
         }`}
       >
@@ -150,7 +150,7 @@ export default function Layout() {
           to="/admin/dashboard"
           onClick={() => isMobile && setMobileMenuOpen(false)}
           title={`${SHOP_CONFIG.name} — Admin Portal`}
-          className="flex items-center min-w-0 group focus:outline-none focus-visible:ring-2 focus-visible:ring-gold rounded-lg"
+          className="flex items-center min-w-0 group focus:outline-none focus-visible:ring-2 focus-visible:ring-tan rounded-lg"
         >
           {!collapsed ? (
             <div className="flex items-center min-w-0">
@@ -177,7 +177,7 @@ export default function Layout() {
             onClick={toggleSidebarCollapse}
             aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
             title={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
-            className="p-1.5 min-h-[36px] min-w-[36px] flex items-center justify-center rounded-lg text-ink-muted hover:text-maroon hover:bg-surface transition-colors cursor-pointer shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+            className="p-1.5 min-h-[36px] min-w-[36px] flex items-center justify-center rounded-lg text-ink-muted hover:text-brown hover:bg-surface transition-colors cursor-pointer shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-tan"
           >
             {collapsed ? (
               <PanelLeftOpen className="w-4 h-4" />
@@ -206,11 +206,11 @@ export default function Layout() {
                   onClick={() => isMobile && setMobileMenuOpen(false)}
                   title={collapsed ? item.label : undefined}
                   className={({ isActive }) =>
-                    `group flex items-center rounded-lg text-sm font-medium transition-colors min-h-[42px] focus:outline-none focus-visible:ring-2 focus-visible:ring-gold ${
+                    `group flex items-center rounded-lg text-sm font-medium transition-colors min-h-[42px] focus:outline-none focus-visible:ring-2 focus-visible:ring-tan ${
                       collapsed ? 'justify-center px-2 py-2' : 'gap-3 px-3 py-2'
                     } ${
                       isActive
-                        ? 'bg-surface text-maroon border-l-2 border-gold font-semibold shadow-xs'
+                        ? 'bg-surface text-brown border-l-2 border-tan font-semibold shadow-xs'
                         : 'text-ink-muted hover:text-ink hover:bg-surface/65 border-l-2 border-transparent'
                     }`
                   }
@@ -224,15 +224,15 @@ export default function Layout() {
         </ul>
 
         {/* Website Management Group */}
-        <div className="pt-3 border-t border-sand space-y-1">
+        <div className="pt-3 border-t border-beige space-y-1">
           {!collapsed ? (
-            <div className="px-3 pb-1.5 flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.14em] text-gold-dark">
+            <div className="px-3 pb-1.5 flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.14em] text-brown-mid">
               <Globe className="w-3.5 h-3.5 shrink-0" />
               <span>Website</span>
             </div>
           ) : (
             <div className="flex justify-center pb-1" title="Website">
-              <Globe className="w-3.5 h-3.5 text-gold-dark" />
+              <Globe className="w-3.5 h-3.5 text-brown-mid" />
             </div>
           )}
 
@@ -248,11 +248,11 @@ export default function Layout() {
                     onClick={() => isMobile && setMobileMenuOpen(false)}
                     title={collapsed ? sub.label : undefined}
                     className={({ isActive }) =>
-                      `group relative flex items-center rounded-lg text-sm font-medium transition-colors min-h-[40px] focus:outline-none focus-visible:ring-2 focus-visible:ring-gold ${
+                      `group relative flex items-center rounded-lg text-sm font-medium transition-colors min-h-[40px] focus:outline-none focus-visible:ring-2 focus-visible:ring-tan ${
                         collapsed ? 'justify-center px-2 py-2' : 'justify-between px-3 py-2'
                       } ${
                         isActive
-                          ? 'bg-surface text-maroon border-l-2 border-gold font-semibold shadow-xs'
+                          ? 'bg-surface text-brown border-l-2 border-tan font-semibold shadow-xs'
                           : 'text-ink-muted hover:text-ink hover:bg-surface/65 border-l-2 border-transparent'
                       }`
                     }
@@ -263,14 +263,14 @@ export default function Layout() {
                     </span>
 
                     {!collapsed && sub.badge > 0 && (
-                      <span className="ml-2 px-1.5 py-0.5 text-[10px] font-bold rounded-full bg-gold text-ink leading-none shrink-0">
+                      <span className="ml-2 px-1.5 py-0.5 text-[10px] font-bold rounded-full bg-tan text-ink leading-none shrink-0">
                         {sub.badge}
                       </span>
                     )}
 
                     {collapsed && sub.badge > 0 && (
                       <span
-                        className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-gold"
+                        className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-tan"
                         aria-label={`${sub.badge} pending`}
                       />
                     )}
@@ -283,13 +283,13 @@ export default function Layout() {
       </nav>
 
       {/* Bottom Logout */}
-      <div className="border-t border-sand p-2.5 shrink-0 bg-surface/50">
+      <div className="border-t border-beige p-2.5 shrink-0 bg-surface/50">
         <button
           type="button"
           onClick={handleLogout}
           disabled={loggingOut}
           title={collapsed ? 'Logout' : 'Log out of Owner Portal'}
-          className={`w-full flex items-center rounded-lg text-sm font-medium text-ink-muted hover:text-maroon hover:bg-surface transition-colors min-h-[42px] disabled:opacity-50 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-gold ${
+          className={`w-full flex items-center rounded-lg text-sm font-medium text-ink-muted hover:text-brown hover:bg-surface transition-colors min-h-[42px] disabled:opacity-50 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-tan ${
             collapsed ? 'justify-center px-2 py-2' : 'gap-3 px-3 py-2'
           }`}
         >
@@ -301,11 +301,11 @@ export default function Layout() {
   )
 
   return (
-    <div className="min-h-[100dvh] bg-ivory text-ink flex flex-col md:flex-row">
+    <div className="min-h-[100dvh] bg-cream text-ink flex flex-col md:flex-row">
       {/* Desktop / Tablet Persistent Vertical Sidebar */}
       <aside
         aria-label="Admin Sidebar"
-        className={`hidden md:flex flex-col shrink-0 sticky top-0 h-[100dvh] z-30 border-r border-sand transition-[width] duration-200 ease-out ${
+        className={`hidden md:flex flex-col shrink-0 sticky top-0 h-[100dvh] z-30 border-r border-beige transition-[width] duration-200 ease-out ${
           sidebarCollapsed ? 'w-[72px]' : 'w-64'
         }`}
       >
@@ -313,7 +313,7 @@ export default function Layout() {
       </aside>
 
       {/* Mobile Compact Header Bar */}
-      <header className="md:hidden sticky top-0 z-30 h-14 bg-ivory-soft text-ink border-b border-sand px-4 flex items-center justify-between gap-3 shadow-xs">
+      <header className="md:hidden sticky top-0 z-30 h-14 bg-beige/40 text-ink border-b border-beige px-4 flex items-center justify-between gap-3 shadow-xs">
         <NavLink
           to="/admin/dashboard"
           onClick={() => setMobileMenuOpen(false)}
@@ -321,7 +321,7 @@ export default function Layout() {
         >
           <BrandLogo size="sm" variant="horizontal" />
           <span className="sr-only">{SHOP_CONFIG.name}</span>
-          <span className="text-[10.5px] font-bold uppercase tracking-[0.14em] text-gold-dark border-l border-sand pl-2.5 truncate">
+          <span className="text-[10.5px] font-bold uppercase tracking-[0.14em] text-brown-mid border-l border-beige pl-2.5 truncate">
             Admin
           </span>
         </NavLink>
@@ -335,7 +335,7 @@ export default function Layout() {
         >
           {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
           {!mobileMenuOpen && totalWebsiteBadge > 0 && (
-            <span className="absolute top-2 right-2 w-2 h-2 rounded-full bg-gold" />
+            <span className="absolute top-2 right-2 w-2 h-2 rounded-full bg-tan" />
           )}
         </button>
       </header>
@@ -353,7 +353,7 @@ export default function Layout() {
             onClick={() => setMobileMenuOpen(false)}
             className="fixed inset-0 bg-ink/40 backdrop-blur-[2px]"
           />
-          <div className="relative z-10 w-72 max-w-[85vw] h-full shadow-2xl border-r border-sand">
+          <div className="relative z-10 w-72 max-w-[85vw] h-full shadow-2xl border-r border-beige">
             {renderSidebarInner({ collapsed: false, isMobile: true })}
           </div>
         </div>
@@ -365,8 +365,8 @@ export default function Layout() {
           <Outlet />
         </main>
 
-        <footer className="border-t border-sand bg-surface/80 py-4 px-4 text-center text-xs text-ink-muted">
-          <span className="font-display font-bold text-maroon text-sm">{SHOP_CONFIG.name}</span>
+        <footer className="border-t border-beige bg-surface/80 py-4 px-4 text-center text-xs text-ink-muted">
+          <span className="font-display font-bold text-brown text-sm">{SHOP_CONFIG.name}</span>
           <span> · {SHOP_CONFIG.city}</span>
           {SHOP_CONFIG.instagram && <span> · {SHOP_CONFIG.instagram}</span>}
           {SHOP_CONFIG.phone && <span> · {SHOP_CONFIG.phone}</span>}

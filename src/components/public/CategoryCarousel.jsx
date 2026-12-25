@@ -140,7 +140,7 @@ export default function CategoryCarousel({
         onClick={() => scrollByCards(-1)}
         disabled={!canPrev}
         aria-label="Scroll categories left"
-        className="btn-interactive w-11 h-11 rounded-full border border-sand bg-surface hover:border-maroon text-ink hover:text-maroon disabled:opacity-35 disabled:hover:border-sand disabled:hover:text-ink flex items-center justify-center cursor-pointer disabled:cursor-default"
+        className="btn-interactive w-11 h-11 rounded-full border border-tan/50 bg-surface hover:border-brown text-ink hover:text-brown disabled:opacity-35 disabled:hover:border-tan/50 disabled:hover:text-ink flex items-center justify-center cursor-pointer disabled:cursor-default"
       >
         <ChevronLeft className="w-5 h-5" />
       </button>
@@ -149,7 +149,7 @@ export default function CategoryCarousel({
         onClick={() => scrollByCards(1)}
         disabled={!canNext}
         aria-label="Scroll categories right"
-        className="btn-interactive w-11 h-11 rounded-full border border-sand bg-surface hover:border-maroon text-ink hover:text-maroon disabled:opacity-35 disabled:hover:border-sand disabled:hover:text-ink flex items-center justify-center cursor-pointer disabled:cursor-default"
+        className="btn-interactive w-11 h-11 rounded-full border border-tan/50 bg-surface hover:border-brown text-ink hover:text-brown disabled:opacity-35 disabled:hover:border-tan/50 disabled:hover:text-ink flex items-center justify-center cursor-pointer disabled:cursor-default"
       >
         <ChevronRight className="w-5 h-5" />
       </button>
@@ -185,7 +185,7 @@ export default function CategoryCarousel({
                 key={cat.id}
                 to={`/collections/${encodeURIComponent(cat.slug)}`}
                 draggable={false}
-                className="group product-card-interactive cta-arrow-group snap-start flex-shrink-0 w-[68vw] max-w-[260px] sm:w-[270px] sm:max-w-none md:w-[296px] lg:w-[310px] aspect-[4/3] relative block rounded-2xl overflow-hidden border border-sand bg-maroon-deep shadow-xs hover:border-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2"
+                className="group product-card-interactive cta-arrow-group snap-start flex-shrink-0 w-[68vw] max-w-[260px] sm:w-[270px] sm:max-w-none md:w-[296px] lg:w-[310px] aspect-[4/3] relative block rounded-2xl overflow-hidden border border-tan/50 bg-brown shadow-xs hover:border-brown focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tan focus-visible:ring-offset-2"
               >
                 <OptimizedImage
                   src={coverSrc}
@@ -199,11 +199,11 @@ export default function CategoryCarousel({
                 />
                 <div
                   aria-hidden="true"
-                  className="absolute inset-0 z-10 bg-gradient-to-t from-maroon-deep/95 via-maroon-deep/30 to-transparent pointer-events-none"
+                  className="absolute inset-0 z-10 bg-gradient-to-t from-[#2B1D14]/90 via-[#4A2E1F]/35 to-transparent pointer-events-none"
                 />
                 <div
                   aria-hidden="true"
-                  className="absolute inset-0 z-10 ring-1 ring-inset ring-gold/15 rounded-2xl pointer-events-none"
+                  className="absolute inset-0 z-10 ring-1 ring-inset ring-tan/20 rounded-2xl pointer-events-none"
                 />
 
                 <div className="absolute inset-x-0 bottom-0 z-20 p-3.5 sm:p-5 flex items-end justify-between gap-2.5 text-white">
@@ -211,7 +211,7 @@ export default function CategoryCarousel({
                     <h3 className="font-display text-lg sm:text-xl font-bold leading-tight truncate">
                       {cat.name}
                     </h3>
-                    <p className="mt-1 inline-flex items-center gap-1.5 text-[11px] sm:text-xs font-semibold uppercase tracking-[0.14em] text-gold-light">
+                    <p className="mt-1 inline-flex items-center gap-1.5 text-[11px] sm:text-xs font-semibold uppercase tracking-[0.14em] text-beige">
                       <span>Explore Collection</span>
                       <ArrowRight className="w-3.5 h-3.5 cta-arrow flex-shrink-0" />
                     </p>

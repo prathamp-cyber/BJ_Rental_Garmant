@@ -194,14 +194,14 @@ export default function FindEntryPage() {
             type="button"
             onClick={() => loadBookings()}
             disabled={loading}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[42px] rounded-xl border border-sand bg-surface hover:bg-ivory-soft text-xs font-semibold text-ink cursor-pointer disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[42px] rounded-xl border border-beige bg-surface hover:bg-beige/40 text-xs font-semibold text-ink cursor-pointer disabled:opacity-50"
           >
-            <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin text-maroon' : 'text-ink-muted'}`} />
+            <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin text-brown' : 'text-ink-muted'}`} />
             Refresh
           </button>
           <Link
             to="/admin/new-entry"
-            className="inline-flex items-center gap-1.5 px-4 py-2 min-h-[42px] rounded-xl bg-maroon hover:bg-maroon-hover text-white text-xs sm:text-sm font-semibold shadow-xs"
+            className="inline-flex items-center gap-1.5 px-4 py-2 min-h-[42px] rounded-xl bg-brown hover:bg-brown-mid text-white text-xs sm:text-sm font-semibold shadow-xs"
           >
             <Plus className="w-4 h-4" />
             New Entry
@@ -210,7 +210,7 @@ export default function FindEntryPage() {
       </div>
 
       {/* Auto-focused Search + Quick Filters */}
-      <div className="bg-surface rounded-2xl border border-sand p-4 sm:p-5 shadow-xs space-y-4">
+      <div className="bg-surface rounded-2xl border border-beige p-4 sm:p-5 shadow-xs space-y-4">
         <div className="relative">
           <Search className="w-5 h-5 text-ink-muted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
           <input
@@ -226,7 +226,7 @@ export default function FindEntryPage() {
             }}
             placeholder="Search bill # (e.g. BK-0012), mobile, customer name, or item code (e.g. BJ-0001)..."
             aria-label="Search entries by bill number, mobile number, customer name, or item code"
-            className="w-full pl-11 pr-10 py-3 min-h-[48px] rounded-xl border border-sand bg-ivory/60 text-base lg:text-sm text-ink placeholder:text-ink-muted/80 focus:outline-none focus:ring-2 focus:ring-maroon/25 focus:border-maroon"
+            className="w-full pl-11 pr-10 py-3 min-h-[48px] rounded-xl border border-beige bg-cream/60 text-base lg:text-sm text-ink placeholder:text-ink-muted/80 focus:outline-none focus:ring-2 focus:ring-brown/25 focus:border-brown"
           />
           {searchInput && (
             <button
@@ -236,7 +236,7 @@ export default function FindEntryPage() {
                 searchInputRef.current?.focus()
               }}
               aria-label="Clear search"
-              className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1.5 rounded-lg text-ink-muted hover:text-ink hover:bg-ivory-soft cursor-pointer"
+              className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1.5 rounded-lg text-ink-muted hover:text-ink hover:bg-beige/40 cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>
@@ -263,16 +263,16 @@ export default function FindEntryPage() {
                 }}
                 className={`inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[40px] rounded-xl text-xs font-semibold border transition-colors cursor-pointer ${
                   active
-                    ? 'bg-maroon text-white border-maroon shadow-xs'
+                    ? 'bg-brown text-white border-brown shadow-xs'
                     : isOverduePill
-                      ? 'bg-ivory-soft text-ink border-maroon/45 hover:border-maroon'
-                      : 'bg-ivory text-ink border-sand hover:bg-ivory-soft'
+                      ? 'bg-beige/40 text-ink border-brown/45 hover:border-brown'
+                      : 'bg-cream text-ink border-beige hover:bg-beige/40'
                 }`}
               >
                 {Icon && (
                   <Icon
                     className={`w-3.5 h-3.5 ${
-                      active ? 'text-white' : isOverduePill ? 'text-maroon' : 'text-ink-muted'
+                      active ? 'text-white' : isOverduePill ? 'text-brown' : 'text-ink-muted'
                     }`}
                   />
                 )}
@@ -283,8 +283,8 @@ export default function FindEntryPage() {
                       active
                         ? 'bg-white/20 text-white'
                         : isOverduePill
-                          ? 'bg-maroon text-white'
-                          : 'bg-surface border border-sand text-ink'
+                          ? 'bg-brown text-white'
+                          : 'bg-surface border border-beige text-ink'
                     }`}
                   >
                     {badgeCount}
@@ -311,7 +311,7 @@ export default function FindEntryPage() {
               setCurrentPage(1)
               searchInputRef.current?.focus()
             }}
-            className="font-semibold text-maroon hover:underline cursor-pointer"
+            className="font-semibold text-brown hover:underline cursor-pointer"
           >
             Reset search & filter
           </button>
@@ -319,13 +319,13 @@ export default function FindEntryPage() {
       </div>
 
       {error && (
-        <div className="bg-ivory-soft border border-maroon/40 text-ink p-4 rounded-xl flex items-center gap-3">
-          <AlertCircle className="w-5 h-5 text-maroon shrink-0" />
+        <div className="bg-beige/40 border border-brown/40 text-ink p-4 rounded-xl flex items-center gap-3">
+          <AlertCircle className="w-5 h-5 text-brown shrink-0" />
           <div className="flex-1 text-sm font-medium">{error}</div>
           <button
             type="button"
             onClick={() => loadBookings()}
-            className="px-3.5 py-2 min-h-[38px] rounded-lg bg-surface border border-sand text-xs font-semibold text-ink hover:bg-ivory cursor-pointer"
+            className="px-3.5 py-2 min-h-[38px] rounded-lg bg-surface border border-beige text-xs font-semibold text-ink hover:bg-cream cursor-pointer"
           >
             Retry
           </button>
@@ -337,19 +337,19 @@ export default function FindEntryPage() {
           {[1, 2, 3].map((idx) => (
             <div
               key={idx}
-              className="bg-surface rounded-2xl border border-sand p-5 animate-pulse space-y-3"
+              className="bg-surface rounded-2xl border border-beige p-5 animate-pulse space-y-3"
             >
               <div className="flex justify-between">
-                <div className="h-5 w-36 bg-sand/70 rounded" />
-                <div className="h-5 w-24 bg-sand/70 rounded-full" />
+                <div className="h-5 w-36 bg-beige/70 rounded" />
+                <div className="h-5 w-24 bg-beige/70 rounded-full" />
               </div>
-              <div className="h-12 bg-ivory rounded-xl" />
+              <div className="h-12 bg-cream rounded-xl" />
             </div>
           ))}
         </div>
       ) : bookings.length === 0 ? (
-        <div className="bg-surface rounded-2xl border border-sand p-8 sm:p-12 text-center shadow-xs space-y-3">
-          <div className="w-12 h-12 rounded-full bg-ivory-soft border border-sand flex items-center justify-center mx-auto text-maroon">
+        <div className="bg-surface rounded-2xl border border-beige p-8 sm:p-12 text-center shadow-xs space-y-3">
+          <div className="w-12 h-12 rounded-full bg-beige/40 border border-beige flex items-center justify-center mx-auto text-brown">
             <CalendarCheck className="w-6 h-6" />
           </div>
           <h2 className="font-display text-xl font-bold text-ink">No matching bills found</h2>
@@ -391,15 +391,15 @@ export default function FindEntryPage() {
                 data-testid={`booking-card-${booking.booking_no}`}
                 className={`bg-surface rounded-2xl border p-4 sm:p-5 shadow-xs transition-colors ${
                   booking.status === 'active' && overdueDays > 0
-                    ? 'border-maroon/50'
-                    : 'border-sand'
+                    ? 'border-brown/50'
+                    : 'border-beige'
                 }`}
               >
                 {/* Header Row: Bill No, Customer, Status */}
-                <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-2.5 pb-3 border-b border-sand/80">
+                <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-2.5 pb-3 border-b border-beige/80">
                   <div className="min-w-0">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="font-mono text-sm font-extrabold text-maroon">
+                      <span className="font-mono text-sm font-extrabold text-brown">
                         {booking.booking_no}
                       </span>
                       <TransactionKindBadge kind={booking.kind} />
@@ -412,7 +412,7 @@ export default function FindEntryPage() {
                     <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
                       <span className="font-bold text-ink">{booking.customer_name}</span>
                       <span className="inline-flex items-center gap-1 text-xs font-medium text-ink-muted">
-                        <Phone className="w-3.5 h-3.5 text-maroon/80" />
+                        <Phone className="w-3.5 h-3.5 text-brown/80" />
                         {booking.customer_phone}
                       </span>
                     </div>
@@ -428,7 +428,7 @@ export default function FindEntryPage() {
                         <span className="font-semibold text-ink inline-flex items-center gap-1 mt-0.5">
                           <Clock className="w-3 h-3 text-ink-muted shrink-0" />
                           {formatBillDate(booking.rent_date)} →{' '}
-                          <span className={overdueDays > 0 ? 'text-maroon font-bold' : ''}>
+                          <span className={overdueDays > 0 ? 'text-brown font-bold' : ''}>
                             {formatBillDate(booking.due_date)}
                           </span>
                         </span>
@@ -445,7 +445,7 @@ export default function FindEntryPage() {
                       </span>
                       <span
                         className={`text-sm font-extrabold block mt-0.5 ${
-                          balanceDue > 0 ? 'text-maroon' : 'text-ink'
+                          balanceDue > 0 ? 'text-brown' : 'text-ink'
                         }`}
                       >
                         {formatBillInr(balanceDue)}
@@ -479,10 +479,10 @@ export default function FindEntryPage() {
                     return (
                       <div
                         key={it.id || it.piece_id}
-                        className="flex items-center justify-between gap-2.5 bg-ivory/60 border border-sand/70 rounded-xl px-3 py-2"
+                        className="flex items-center justify-between gap-2.5 bg-cream/60 border border-beige/70 rounded-xl px-3 py-2"
                       >
                         <div className="flex items-center gap-2.5 min-w-0">
-                          <div className="w-9 h-9 rounded-lg bg-ivory-soft border border-sand overflow-hidden flex items-center justify-center shrink-0">
+                          <div className="w-9 h-9 rounded-lg bg-beige/40 border border-beige overflow-hidden flex items-center justify-center shrink-0">
                             {p.photo_url ? (
                               <img
                                 src={photoUrl(p.photo_url, 240)}
@@ -501,12 +501,12 @@ export default function FindEntryPage() {
                               {p.sku && <span className="font-mono font-semibold">{p.sku}</span>}
                               <span>· {itemKind === 'sale' ? 'Buy' : 'Rent'}</span>
                               {it.status === 'returned' && (
-                                <span className="px-1.5 py-0.5 rounded bg-surface border border-sand text-[10px] font-bold uppercase text-ink">
+                                <span className="px-1.5 py-0.5 rounded bg-surface border border-beige text-[10px] font-bold uppercase text-ink">
                                   Returned
                                 </span>
                               )}
                               {it.status === 'cancelled' && (
-                                <span className="px-1.5 py-0.5 rounded bg-ivory-soft border border-sand text-[10px] font-bold uppercase text-ink-muted">
+                                <span className="px-1.5 py-0.5 rounded bg-beige/40 border border-beige text-[10px] font-bold uppercase text-ink-muted">
                                   Cancelled
                                 </span>
                               )}
@@ -522,20 +522,20 @@ export default function FindEntryPage() {
                 </div>
 
                 {booking.cancel_reason && booking.status === 'cancelled' && (
-                  <div className="mb-3 text-xs text-ink-muted bg-ivory-soft border border-sand rounded-lg px-3 py-1.5">
+                  <div className="mb-3 text-xs text-ink-muted bg-beige/40 border border-beige rounded-lg px-3 py-1.5">
                     <strong className="text-ink">Cancel Reason:</strong> {booking.cancel_reason}
                   </div>
                 )}
 
                 {/* Direct Inline Action Toolbar */}
-                <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-sand/60">
+                <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-beige/60">
                   <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
                     <button
                       type="button"
                       onClick={() => setBillModalBooking(booking)}
-                      className="inline-flex items-center gap-1.5 px-3 py-2 min-h-[38px] rounded-xl border border-sand bg-ivory hover:bg-ivory-soft text-xs font-semibold text-ink cursor-pointer"
+                      className="inline-flex items-center gap-1.5 px-3 py-2 min-h-[38px] rounded-xl border border-beige bg-cream hover:bg-beige/40 text-xs font-semibold text-ink cursor-pointer"
                     >
-                      <Printer className="w-3.5 h-3.5 text-maroon" />
+                      <Printer className="w-3.5 h-3.5 text-brown" />
                       Bill / WhatsApp
                     </button>
 
@@ -545,8 +545,8 @@ export default function FindEntryPage() {
                         onClick={() => toggleDrawer(booking.id, 'payment')}
                         className={`inline-flex items-center gap-1.5 px-3 py-2 min-h-[38px] rounded-xl border text-xs font-semibold cursor-pointer transition-colors ${
                           activeAction === 'payment'
-                            ? 'bg-maroon text-white border-maroon'
-                            : 'bg-ivory hover:bg-ivory-soft text-ink border-sand'
+                            ? 'bg-brown text-white border-brown'
+                            : 'bg-cream hover:bg-beige/40 text-ink border-beige'
                         }`}
                       >
                         <IndianRupee className="w-3.5 h-3.5" />
@@ -559,7 +559,7 @@ export default function FindEntryPage() {
                         type="button"
                         disabled={pickupBusyId === booking.id}
                         onClick={() => handlePickup(booking)}
-                        className="inline-flex items-center gap-1.5 px-3 py-2 min-h-[38px] rounded-xl bg-maroon hover:bg-maroon-hover text-white text-xs font-semibold cursor-pointer disabled:opacity-50"
+                        className="inline-flex items-center gap-1.5 px-3 py-2 min-h-[38px] rounded-xl bg-brown hover:bg-brown-mid text-white text-xs font-semibold cursor-pointer disabled:opacity-50"
                       >
                         {pickupBusyId === booking.id ? (
                           <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -576,8 +576,8 @@ export default function FindEntryPage() {
                         onClick={() => toggleDrawer(booking.id, 'return')}
                         className={`inline-flex items-center gap-1.5 px-3 py-2 min-h-[38px] rounded-xl text-xs font-semibold cursor-pointer transition-colors ${
                           activeAction === 'return'
-                            ? 'bg-maroon-deep text-white'
-                            : 'bg-maroon hover:bg-maroon-hover text-white'
+                            ? 'bg-brown text-white'
+                            : 'bg-brown hover:bg-brown-mid text-white'
                         }`}
                       >
                         <RotateCcw className="w-3.5 h-3.5" />
@@ -591,8 +591,8 @@ export default function FindEntryPage() {
                         onClick={() => toggleDrawer(booking.id, 'edit')}
                         className={`inline-flex items-center gap-1.5 px-3 py-2 min-h-[38px] rounded-xl border text-xs font-semibold cursor-pointer transition-colors ${
                           activeAction === 'edit'
-                            ? 'bg-maroon text-white border-maroon'
-                            : 'bg-surface hover:bg-ivory-soft text-ink border-sand'
+                            ? 'bg-brown text-white border-brown'
+                            : 'bg-surface hover:bg-beige/40 text-ink border-beige'
                         }`}
                       >
                         <Pencil className="w-3.5 h-3.5" />
@@ -606,11 +606,11 @@ export default function FindEntryPage() {
                         onClick={() => toggleDrawer(booking.id, 'cancel')}
                         className={`inline-flex items-center gap-1.5 px-3 py-2 min-h-[38px] rounded-xl border text-xs font-semibold cursor-pointer transition-colors ${
                           activeAction === 'cancel'
-                            ? 'bg-maroon-deep text-white border-maroon-deep'
-                            : 'bg-ivory-soft hover:bg-sand/60 text-ink border-maroon/35'
+                            ? 'bg-brown text-white border-ink'
+                            : 'bg-beige/40 hover:bg-beige/60 text-ink border-brown/35'
                         }`}
                       >
-                        <Ban className="w-3.5 h-3.5 text-maroon" />
+                        <Ban className="w-3.5 h-3.5 text-brown" />
                         Cancel
                       </button>
                     )}
@@ -618,7 +618,7 @@ export default function FindEntryPage() {
 
                   <Link
                     to={`/admin/bookings/${booking.id}`}
-                    className="inline-flex items-center gap-1 text-xs font-semibold text-ink-muted hover:text-maroon py-1.5 px-1"
+                    className="inline-flex items-center gap-1 text-xs font-semibold text-ink-muted hover:text-brown py-1.5 px-1"
                   >
                     Full Ledger <ArrowRight className="w-3.5 h-3.5" />
                   </Link>

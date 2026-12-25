@@ -74,7 +74,7 @@ export default function CollectionsBanner({ banners: bannersProp = null, placeme
         loading="eager"
         decoding="async"
         fetchPriority="high"
-        className="w-full h-auto block object-contain bg-maroon-deep transition-transform duration-500 ease-out group-hover:scale-[1.008]"
+        className="w-full h-auto block object-contain bg-brown transition-transform duration-500 ease-out group-hover:scale-[1.008]"
       />
     </picture>
   )
@@ -95,14 +95,14 @@ export default function CollectionsBanner({ banners: bannersProp = null, placeme
     <section
       aria-label="Featured Collection Campaign"
       data-placement={placement}
-      className="relative w-full bg-maroon-deep border-b border-gold/30 overflow-hidden pt-[calc(var(--header-h)+env(safe-area-inset-top))] md:pt-0"
+      className="relative w-full bg-brown border-b border-tan/35 overflow-hidden pt-[calc(var(--header-h)+env(safe-area-inset-top))] md:pt-0"
     >
       {isHash ? (
         <a
           href={destination}
           onClick={(e) => handleHashClick(e, destination)}
           aria-label={ariaLabel}
-          className="group block w-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-inset"
+          className="group block w-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tan focus-visible:ring-inset"
         >
           {imageElement}
         </a>
@@ -112,7 +112,7 @@ export default function CollectionsBanner({ banners: bannersProp = null, placeme
           target="_blank"
           rel="noopener noreferrer"
           aria-label={ariaLabel}
-          className="group block w-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-inset"
+          className="group block w-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tan focus-visible:ring-inset"
         >
           {imageElement}
         </a>
@@ -120,14 +120,14 @@ export default function CollectionsBanner({ banners: bannersProp = null, placeme
         <Link
           to={destination}
           aria-label={ariaLabel}
-          className="group block w-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-inset"
+          className="group block w-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tan focus-visible:ring-inset"
         >
           {imageElement}
         </Link>
       )}
 
       {activeBanners.length > 1 && (
-        <div className="absolute bottom-3 left-1/2 -translate-x-1/2 z-10 flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/40 backdrop-blur-xs">
+        <div className="absolute bottom-3 left-1/2 -translate-x-1/2 z-10 flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-ink/70 backdrop-blur-xs">
           {activeBanners.map((b, idx) => (
             <button
               key={b.id}
@@ -135,7 +135,7 @@ export default function CollectionsBanner({ banners: bannersProp = null, placeme
               onClick={() => setActiveIdx(idx)}
               aria-label={`Show banner ${idx + 1}`}
               className={`h-2 rounded-full transition-all cursor-pointer ${
-                idx === activeIdx ? 'w-5 bg-gold-light' : 'w-2 bg-white/60 hover:bg-white'
+                idx === activeIdx ? 'w-5 bg-beige' : 'w-2 bg-white/60 hover:bg-white'
               }`}
             />
           ))}

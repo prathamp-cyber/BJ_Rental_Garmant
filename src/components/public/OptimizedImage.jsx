@@ -37,7 +37,7 @@ export default function OptimizedImage({
   const responsiveSrcSet = Array.isArray(widths) && widths.length > 0 ? buildSrcSet(originalSrc, widths) : undefined
 
   return (
-    <span className="relative block w-full h-full overflow-hidden bg-maroon-deep/15">
+    <span className="relative block w-full h-full overflow-hidden bg-brown/15">
       <img
         ref={imgRef}
         src={originalSrc}

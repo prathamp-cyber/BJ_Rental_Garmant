@@ -189,7 +189,7 @@ export default function WebsiteSettingsPage() {
   if (loading) {
     return (
       <div className="py-16 text-center">
-        <RefreshCw className="w-8 h-8 animate-spin text-maroon mx-auto mb-3" />
+        <RefreshCw className="w-8 h-8 animate-spin text-brown mx-auto mb-3" />
         <p className="text-sm text-ink-muted">Loading website settings...</p>
       </div>
     )
@@ -205,21 +205,21 @@ export default function WebsiteSettingsPage() {
       </div>
 
       {/* Empty-field behavior notice */}
-      <div className="bg-ivory-soft border border-sand text-ink p-4 rounded-xl flex items-start gap-3 text-sm">
-        <Info className="w-5 h-5 text-gold-dark flex-shrink-0 mt-0.5" />
+      <div className="bg-beige/40 border border-beige text-ink p-4 rounded-xl flex items-start gap-3 text-sm">
+        <Info className="w-5 h-5 text-brown-mid flex-shrink-0 mt-0.5" />
         <span>
           Any contact or social field left empty is <strong>simply hidden on the public website</strong>—never shown as a placeholder.
         </span>
       </div>
 
       {loadError && (
-        <div className="bg-ivory-soft border border-maroon/40 text-ink p-4 rounded-xl flex items-center gap-3 text-sm font-medium">
-          <AlertCircle className="w-5 h-5 text-maroon flex-shrink-0" />
+        <div className="bg-beige/40 border border-brown/40 text-ink p-4 rounded-xl flex items-center gap-3 text-sm font-medium">
+          <AlertCircle className="w-5 h-5 text-brown flex-shrink-0" />
           <span className="flex-1">{loadError}</span>
           <button
             type="button"
             onClick={loadSettings}
-            className="px-3.5 py-2 min-h-[44px] bg-surface border border-sand hover:bg-ivory rounded-lg text-xs font-semibold cursor-pointer"
+            className="px-3.5 py-2 min-h-[44px] bg-surface border border-beige hover:bg-cream rounded-lg text-xs font-semibold cursor-pointer"
           >
             Reload
           </button>
@@ -228,22 +228,22 @@ export default function WebsiteSettingsPage() {
 
       <form
         onSubmit={handleSubmit}
-        className="bg-surface rounded-xl border border-sand p-5 sm:p-8 shadow-sm space-y-6"
+        className="bg-surface rounded-xl border border-beige p-5 sm:p-8 shadow-sm space-y-6"
       >
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
             <label className="block text-sm font-semibold text-ink mb-1">
-              Shop Name <span className="text-maroon">*</span>
+              Shop Name <span className="text-brown">*</span>
             </label>
             <input
               type="text"
               name="shop_name"
               value={formData.shop_name}
               onChange={handleChange}
-              className="w-full px-3.5 py-2.5 min-h-[44px] rounded-xl border border-sand text-base lg:text-sm text-ink focus:ring-2 focus:ring-maroon/25 focus:border-maroon focus:outline-none"
+              className="w-full px-3.5 py-2.5 min-h-[44px] rounded-xl border border-beige text-base lg:text-sm text-ink focus:ring-2 focus:ring-brown/25 focus:border-brown focus:outline-none"
             />
             {fieldErrors.shop_name && (
-              <p className="text-xs font-semibold text-maroon mt-1">{fieldErrors.shop_name}</p>
+              <p className="text-xs font-semibold text-brown mt-1">{fieldErrors.shop_name}</p>
             )}
           </div>
 
@@ -255,7 +255,7 @@ export default function WebsiteSettingsPage() {
               value={formData.city}
               onChange={handleChange}
               placeholder="e.g. Sample City, State"
-              className="w-full px-3.5 py-2.5 min-h-[44px] rounded-xl border border-sand text-base lg:text-sm text-ink focus:ring-2 focus:ring-maroon/25 focus:border-maroon focus:outline-none"
+              className="w-full px-3.5 py-2.5 min-h-[44px] rounded-xl border border-beige text-base lg:text-sm text-ink focus:ring-2 focus:ring-brown/25 focus:border-brown focus:outline-none"
             />
           </div>
         </div>
@@ -267,7 +267,7 @@ export default function WebsiteSettingsPage() {
             name="tagline"
             value={formData.tagline}
             onChange={handleChange}
-            className="w-full px-3.5 py-2.5 min-h-[44px] rounded-xl border border-sand text-base lg:text-sm text-ink focus:ring-2 focus:ring-maroon/25 focus:border-maroon focus:outline-none"
+            className="w-full px-3.5 py-2.5 min-h-[44px] rounded-xl border border-beige text-base lg:text-sm text-ink focus:ring-2 focus:ring-brown/25 focus:border-brown focus:outline-none"
           />
         </div>
 
@@ -281,10 +281,10 @@ export default function WebsiteSettingsPage() {
               value={formData.phone}
               onChange={handleChange}
               placeholder="e.g. +91 00000 00000"
-              className="w-full px-3.5 py-2.5 min-h-[44px] rounded-xl border border-sand text-base lg:text-sm text-ink focus:ring-2 focus:ring-maroon/25 focus:border-maroon focus:outline-none"
+              className="w-full px-3.5 py-2.5 min-h-[44px] rounded-xl border border-beige text-base lg:text-sm text-ink focus:ring-2 focus:ring-brown/25 focus:border-brown focus:outline-none"
             />
             {fieldErrors.phone && (
-              <p className="text-xs font-semibold text-maroon mt-1">{fieldErrors.phone}</p>
+              <p className="text-xs font-semibold text-brown mt-1">{fieldErrors.phone}</p>
             )}
           </div>
 
@@ -297,13 +297,13 @@ export default function WebsiteSettingsPage() {
               value={formData.whatsapp_number}
               onChange={handleChange}
               placeholder="e.g. 910000000000"
-              className="w-full px-3.5 py-2.5 min-h-[44px] rounded-xl border border-sand text-base lg:text-sm text-ink focus:ring-2 focus:ring-maroon/25 focus:border-maroon focus:outline-none"
+              className="w-full px-3.5 py-2.5 min-h-[44px] rounded-xl border border-beige text-base lg:text-sm text-ink focus:ring-2 focus:ring-brown/25 focus:border-brown focus:outline-none"
             />
             <p className="text-[11px] text-ink-muted mt-1">
               Use country code without &quot;+&quot; for click-to-chat (e.g. <code>910000000000</code>).
             </p>
             {fieldErrors.whatsapp_number && (
-              <p className="text-xs font-semibold text-maroon mt-1">{fieldErrors.whatsapp_number}</p>
+              <p className="text-xs font-semibold text-brown mt-1">{fieldErrors.whatsapp_number}</p>
             )}
           </div>
         </div>
@@ -318,10 +318,10 @@ export default function WebsiteSettingsPage() {
               value={formData.email}
               onChange={handleChange}
               placeholder="optional@example.com"
-              className="w-full px-3.5 py-2.5 min-h-[44px] rounded-xl border border-sand text-base lg:text-sm text-ink focus:ring-2 focus:ring-maroon/25 focus:border-maroon focus:outline-none"
+              className="w-full px-3.5 py-2.5 min-h-[44px] rounded-xl border border-beige text-base lg:text-sm text-ink focus:ring-2 focus:ring-brown/25 focus:border-brown focus:outline-none"
             />
             {fieldErrors.email && (
-              <p className="text-xs font-semibold text-maroon mt-1">{fieldErrors.email}</p>
+              <p className="text-xs font-semibold text-brown mt-1">{fieldErrors.email}</p>
             )}
           </div>
 
@@ -333,7 +333,7 @@ export default function WebsiteSettingsPage() {
               value={formData.opening_hours}
               onChange={handleChange}
               placeholder="e.g. Mon – Sun, 10:30 AM – 8:30 PM"
-              className="w-full px-3.5 py-2.5 min-h-[44px] rounded-xl border border-sand text-base lg:text-sm text-ink focus:ring-2 focus:ring-maroon/25 focus:border-maroon focus:outline-none"
+              className="w-full px-3.5 py-2.5 min-h-[44px] rounded-xl border border-beige text-base lg:text-sm text-ink focus:ring-2 focus:ring-brown/25 focus:border-brown focus:outline-none"
             />
           </div>
         </div>
@@ -346,7 +346,7 @@ export default function WebsiteSettingsPage() {
             value={formData.address}
             onChange={handleChange}
             placeholder="Full boutique street address"
-            className="w-full px-3.5 py-2.5 rounded-xl border border-sand text-base lg:text-sm text-ink focus:ring-2 focus:ring-maroon/25 focus:border-maroon focus:outline-none"
+            className="w-full px-3.5 py-2.5 rounded-xl border border-beige text-base lg:text-sm text-ink focus:ring-2 focus:ring-brown/25 focus:border-brown focus:outline-none"
           />
         </div>
 
@@ -360,10 +360,10 @@ export default function WebsiteSettingsPage() {
               value={formData.maps_url}
               onChange={handleChange}
               placeholder="https://maps.google.com/?q=..."
-              className="w-full px-3.5 py-2.5 min-h-[44px] rounded-xl border border-sand text-base lg:text-sm text-ink focus:ring-2 focus:ring-maroon/25 focus:border-maroon focus:outline-none"
+              className="w-full px-3.5 py-2.5 min-h-[44px] rounded-xl border border-beige text-base lg:text-sm text-ink focus:ring-2 focus:ring-brown/25 focus:border-brown focus:outline-none"
             />
             {fieldErrors.maps_url && (
-              <p className="text-xs font-semibold text-maroon mt-1">{fieldErrors.maps_url}</p>
+              <p className="text-xs font-semibold text-brown mt-1">{fieldErrors.maps_url}</p>
             )}
           </div>
 
@@ -376,15 +376,15 @@ export default function WebsiteSettingsPage() {
               value={formData.instagram_url}
               onChange={handleChange}
               placeholder="https://instagram.com/yourhandle"
-              className="w-full px-3.5 py-2.5 min-h-[44px] rounded-xl border border-sand text-base lg:text-sm text-ink focus:ring-2 focus:ring-maroon/25 focus:border-maroon focus:outline-none"
+              className="w-full px-3.5 py-2.5 min-h-[44px] rounded-xl border border-beige text-base lg:text-sm text-ink focus:ring-2 focus:ring-brown/25 focus:border-brown focus:outline-none"
             />
             {fieldErrors.instagram_url && (
-              <p className="text-xs font-semibold text-maroon mt-1">{fieldErrors.instagram_url}</p>
+              <p className="text-xs font-semibold text-brown mt-1">{fieldErrors.instagram_url}</p>
             )}
           </div>
         </div>
 
-        <div className="pt-2 border-t border-sand space-y-4">
+        <div className="pt-2 border-t border-beige space-y-4">
           <div>
             <label className="block text-sm font-semibold text-ink mb-1">About Us Copy</label>
             <textarea
@@ -393,7 +393,7 @@ export default function WebsiteSettingsPage() {
               value={formData.about_text}
               onChange={handleChange}
               placeholder={`Story and craftsmanship overview for ${SHOP_CONFIG.name}...`}
-              className="w-full px-3.5 py-2.5 rounded-xl border border-sand text-base lg:text-sm text-ink focus:ring-2 focus:ring-maroon/25 focus:border-maroon focus:outline-none"
+              className="w-full px-3.5 py-2.5 rounded-xl border border-beige text-base lg:text-sm text-ink focus:ring-2 focus:ring-brown/25 focus:border-brown focus:outline-none"
             />
           </div>
 
@@ -408,7 +408,7 @@ export default function WebsiteSettingsPage() {
                 value={formData.hero_fallback_headline}
                 onChange={handleChange}
                 placeholder="Shown when no active hero banners are scheduled"
-                className="w-full px-3.5 py-2.5 min-h-[44px] rounded-xl border border-sand text-base lg:text-sm text-ink focus:ring-2 focus:ring-maroon/25 focus:border-maroon focus:outline-none"
+                className="w-full px-3.5 py-2.5 min-h-[44px] rounded-xl border border-beige text-base lg:text-sm text-ink focus:ring-2 focus:ring-brown/25 focus:border-brown focus:outline-none"
               />
             </div>
             <div>
@@ -421,13 +421,13 @@ export default function WebsiteSettingsPage() {
                 value={formData.hero_fallback_subtext}
                 onChange={handleChange}
                 placeholder="Supporting tagline below fallback headline"
-                className="w-full px-3.5 py-2.5 min-h-[44px] rounded-xl border border-sand text-base lg:text-sm text-ink focus:ring-2 focus:ring-maroon/25 focus:border-maroon focus:outline-none"
+                className="w-full px-3.5 py-2.5 min-h-[44px] rounded-xl border border-beige text-base lg:text-sm text-ink focus:ring-2 focus:ring-brown/25 focus:border-brown focus:outline-none"
               />
             </div>
           </div>
 
           {/* Show prices on website switch */}
-          <div className="p-4 rounded-xl border border-sand bg-ivory/70 flex items-center justify-between gap-4">
+          <div className="p-4 rounded-xl border border-beige bg-cream/70 flex items-center justify-between gap-4">
             <div>
               <div className="text-sm font-semibold text-ink">Show prices on the website</div>
               <p className="text-xs text-ink-muted">
@@ -450,8 +450,8 @@ export default function WebsiteSettingsPage() {
               <span
                 className={`relative inline-flex h-7 w-12 items-center rounded-full border transition-colors ${
                   formData.show_prices_publicly
-                    ? 'bg-maroon border-maroon'
-                    : 'bg-sand border-sand'
+                    ? 'bg-brown border-brown'
+                    : 'bg-beige border-beige'
                 }`}
               >
                 <span
@@ -465,9 +465,9 @@ export default function WebsiteSettingsPage() {
         </div>
 
         {/* Payment QR Settings */}
-        <div className="bg-surface rounded-xl border border-sand p-5 sm:p-7 shadow-sm space-y-4">
-          <div className="flex items-center gap-2 border-b border-sand pb-3">
-            <QrCode className="w-4 h-4 text-maroon" />
+        <div className="bg-surface rounded-xl border border-beige p-5 sm:p-7 shadow-sm space-y-4">
+          <div className="flex items-center gap-2 border-b border-beige pb-3">
+            <QrCode className="w-4 h-4 text-brown" />
             <div>
               <h2 className="font-display text-xl font-bold text-ink">
                 Online UPI QR Payment Settings
@@ -480,7 +480,7 @@ export default function WebsiteSettingsPage() {
 
           <div className="grid grid-cols-1 sm:grid-cols-12 gap-5 items-start">
             <div className="sm:col-span-5">
-              <div className="aspect-square max-w-[220px] rounded-xl border border-sand bg-ivory flex items-center justify-center overflow-hidden p-2">
+              <div className="aspect-square max-w-[220px] rounded-xl border border-beige bg-cream flex items-center justify-center overflow-hidden p-2">
                 {formData.payment_qr_url ? (
                   <img
                     src={photoUrl(formData.payment_qr_url)}
@@ -498,7 +498,7 @@ export default function WebsiteSettingsPage() {
 
             <div className="sm:col-span-7 space-y-3">
               <div className="flex flex-wrap items-center gap-2.5">
-                <label className="inline-flex items-center gap-2 px-4 py-2.5 min-h-[44px] rounded-xl bg-maroon-light hover:bg-maroon text-maroon hover:text-white border border-maroon-border text-sm font-semibold transition-colors cursor-pointer">
+                <label className="inline-flex items-center gap-2 px-4 py-2.5 min-h-[44px] rounded-xl bg-cream hover:bg-brown text-brown hover:text-white border border-tan text-sm font-semibold transition-colors cursor-pointer">
                   {uploadingQr ? (
                     <Loader2 className="w-4 h-4 animate-spin" />
                   ) : (
@@ -562,7 +562,7 @@ export default function WebsiteSettingsPage() {
                         payment_qr_key: '',
                       }))
                     }}
-                    className="inline-flex items-center gap-1.5 px-3.5 py-2.5 min-h-[44px] rounded-xl border border-sand bg-ivory hover:bg-ivory-soft hover:text-maroon hover:border-maroon/40 text-sm font-medium text-ink-muted transition-colors cursor-pointer"
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2.5 min-h-[44px] rounded-xl border border-beige bg-cream hover:bg-beige/40 hover:text-brown hover:border-brown/40 text-sm font-medium text-ink-muted transition-colors cursor-pointer"
                   >
                     <Trash2 className="w-4 h-4" /> Remove QR
                   </button>
@@ -579,18 +579,18 @@ export default function WebsiteSettingsPage() {
                   value={formData.payment_instructions}
                   onChange={handleChange}
                   placeholder="Scan the QR code with any UPI app, pay the exact amount, and enter your UPI Transaction / Reference ID below."
-                  className="w-full px-3.5 py-2.5 rounded-xl border border-sand text-sm text-ink focus:ring-2 focus:ring-maroon/25 focus:border-maroon focus:outline-none"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-beige text-sm text-ink focus:ring-2 focus:ring-brown/25 focus:border-brown focus:outline-none"
                 />
               </div>
             </div>
           </div>
         </div>
 
-        <div className="pt-4 border-t border-sand flex justify-end">
+        <div className="pt-4 border-t border-beige flex justify-end">
           <button
             type="submit"
             disabled={saving}
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 min-h-[44px] rounded-xl bg-maroon hover:bg-maroon-hover text-white font-semibold text-sm shadow-sm disabled:opacity-50 cursor-pointer"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 min-h-[44px] rounded-xl bg-brown hover:bg-brown-mid text-white font-semibold text-sm shadow-sm disabled:opacity-50 cursor-pointer"
           >
             {saving ? <Loader2 className="w-4 h-4 animate-spin" /> : <Save className="w-4 h-4" />}
             {saving ? 'Saving...' : 'Save Site Settings'}

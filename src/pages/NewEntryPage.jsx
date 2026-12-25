@@ -804,14 +804,14 @@ export default function NewEntryPage() {
     return (
       <div className="max-w-3xl mx-auto space-y-5">
         {/* Saved Confirmation + Action Toolbar (hidden when printing) */}
-        <div className="no-print bg-emerald-50 border border-emerald-200 rounded-xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="no-print bg-cream border border-tan rounded-xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="flex items-start gap-3">
-            <CheckCircle2 className="w-6 h-6 text-emerald-700 flex-shrink-0 mt-0.5" />
+            <CheckCircle2 className="w-6 h-6 text-brown flex-shrink-0 mt-0.5" />
             <div>
-              <h1 className="font-display text-xl font-bold text-emerald-950">
+              <h1 className="font-display text-xl font-bold text-ink">
                 Bill Saved · {savedBooking.booking_no}
               </h1>
-              <p className="text-xs sm:text-sm text-emerald-800 mt-0.5">
+              <p className="text-xs sm:text-sm text-brown mt-0.5">
                 {savedBooking.customer_name} ({savedBooking.customer_phone}) ·{' '}
                 {receiptItems.length} {receiptItems.length === 1 ? 'item' : 'items'}
               </p>
@@ -821,7 +821,7 @@ export default function NewEntryPage() {
           <button
             type="button"
             onClick={handleResetNewEntry}
-            className="inline-flex items-center justify-center gap-2 px-5 py-2.5 min-h-[44px] bg-maroon hover:bg-maroon-hover text-white font-semibold text-sm rounded-xl shadow-sm transition-colors cursor-pointer"
+            className="inline-flex items-center justify-center gap-2 px-5 py-2.5 min-h-[44px] bg-brown hover:bg-brown-mid text-white font-semibold text-sm rounded-xl shadow-sm transition-colors cursor-pointer"
           >
             <Plus className="w-4 h-4" />
             New Entry
@@ -832,9 +832,9 @@ export default function NewEntryPage() {
           <button
             type="button"
             onClick={() => window.print()}
-            className="inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[44px] bg-surface hover:bg-ivory-soft border border-sand text-ink font-semibold text-sm rounded-xl shadow-xs cursor-pointer"
+            className="inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[44px] bg-surface hover:bg-beige/40 border border-beige text-ink font-semibold text-sm rounded-xl shadow-xs cursor-pointer"
           >
-            <Printer className="w-4 h-4 text-maroon" />
+            <Printer className="w-4 h-4 text-brown" />
             Print Bill
           </button>
 
@@ -842,12 +842,12 @@ export default function NewEntryPage() {
             type="button"
             onClick={handleDownloadPdf}
             disabled={downloadingPdf}
-            className="inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[44px] bg-surface hover:bg-ivory-soft border border-sand text-ink font-semibold text-sm rounded-xl shadow-xs cursor-pointer disabled:opacity-50"
+            className="inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[44px] bg-surface hover:bg-beige/40 border border-beige text-ink font-semibold text-sm rounded-xl shadow-xs cursor-pointer disabled:opacity-50"
           >
             {downloadingPdf ? (
-              <Loader2 className="w-4 h-4 animate-spin text-maroon" />
+              <Loader2 className="w-4 h-4 animate-spin text-brown" />
             ) : (
-              <Download className="w-4 h-4 text-maroon" />
+              <Download className="w-4 h-4 text-brown" />
             )}
             {savedInvoice?.invoice_number
               ? `Download PDF (${savedInvoice.invoice_number})`
@@ -859,7 +859,7 @@ export default function NewEntryPage() {
               href={waShareUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[44px] bg-[#1F7A4D] hover:bg-[#196540] text-white font-semibold text-sm rounded-xl shadow-xs"
+              className="inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[44px] bg-brown hover:bg-brown-mid text-white font-semibold text-sm rounded-xl shadow-xs"
             >
               <MessageCircle className="w-4 h-4" />
               Share on WhatsApp
@@ -868,19 +868,19 @@ export default function NewEntryPage() {
 
           <Link
             to={`/admin/bookings/${savedBooking.id}`}
-            className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 min-h-[44px] bg-gold-light hover:bg-gold/25 border border-gold/50 text-ink font-semibold text-sm rounded-xl"
+            className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 min-h-[44px] bg-beige hover:bg-tan/25 border border-tan/50 text-ink font-semibold text-sm rounded-xl"
           >
             View / Manage Booking
           </Link>
         </div>
 
         {pdfFallbackUrl && (
-          <div className="no-print bg-amber-50 border border-amber-200 rounded-xl p-3.5 flex flex-wrap items-center justify-between gap-2 text-xs">
-            <span className="text-amber-950 font-medium">PDF ready to save:</span>
+          <div className="no-print bg-beige/60 border border-tan rounded-xl p-3.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+            <span className="text-ink font-medium">PDF ready to save:</span>
             <a
               href={pdfFallbackUrl.url}
               download={pdfFallbackUrl.filename}
-              className="px-3 py-1.5 rounded-lg bg-amber-200 text-amber-950 font-bold"
+              className="px-3 py-1.5 rounded-lg bg-beige/60 text-ink font-bold"
             >
               Save {pdfFallbackUrl.filename}
             </a>
@@ -890,17 +890,17 @@ export default function NewEntryPage() {
         {/* Official Printable Bill */}
         <article
           data-testid="printable-bill"
-          className="print-bill-sheet bg-surface rounded-xl border border-sand shadow-sm overflow-hidden"
+          className="print-bill-sheet bg-surface rounded-xl border border-beige shadow-sm overflow-hidden"
         >
           {/* Bill Brand Header */}
-          <div className="p-5 sm:p-7 border-b-2 border-maroon bg-ivory/60 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="p-5 sm:p-7 border-b-2 border-brown bg-cream/60 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="flex items-center gap-3.5">
               <BrandLogo variant="circle" size="circle" />
               <div>
-                <h2 className="font-display text-xl sm:text-2xl font-bold text-maroon tracking-wide">
+                <h2 className="font-display text-xl sm:text-2xl font-bold text-brown tracking-wide">
                   {shopName}
                 </h2>
-                <p className="text-xs font-medium text-gold-dark">{shopTagline}</p>
+                <p className="text-xs font-medium text-brown-mid">{shopTagline}</p>
                 <p className="text-[11px] text-ink-muted mt-1">
                   {[shopPhone, shopInsta].filter(Boolean).join(' · ')}
                 </p>
@@ -914,7 +914,7 @@ export default function NewEntryPage() {
               <TransactionKindBadge kind={savedBooking.kind} />
               <div className="text-sm font-bold text-ink">Bill #{savedBooking.booking_no}</div>
               {savedInvoice?.invoice_number && (
-                <div className="text-xs font-semibold text-maroon">
+                <div className="text-xs font-semibold text-brown">
                   Invoice #{savedInvoice.invoice_number}
                 </div>
               )}
@@ -925,7 +925,7 @@ export default function NewEntryPage() {
           </div>
 
           {/* Customer & Rental Period Row */}
-          <div className="p-5 sm:px-7 grid grid-cols-1 sm:grid-cols-2 gap-4 border-b border-sand bg-surface">
+          <div className="p-5 sm:px-7 grid grid-cols-1 sm:grid-cols-2 gap-4 border-b border-beige bg-surface">
             <div>
               <span className="text-[11px] font-bold uppercase tracking-wider text-ink-muted block">
                 Billed To
@@ -945,7 +945,7 @@ export default function NewEntryPage() {
                 <p className="text-sm font-semibold text-ink mt-0.5">
                   Pickup: {formatHumanDate(savedBooking.rent_date)}
                 </p>
-                <p className="text-sm font-semibold text-maroon">
+                <p className="text-sm font-semibold text-brown">
                   Return Due: {formatHumanDate(savedBooking.due_date)}
                 </p>
               </div>
@@ -957,14 +957,14 @@ export default function NewEntryPage() {
             <div className="overflow-x-auto">
               <table className="w-full text-left text-sm">
                 <thead>
-                  <tr className="border-b border-sand text-[11px] uppercase tracking-wider text-ink-muted">
+                  <tr className="border-b border-beige text-[11px] uppercase tracking-wider text-ink-muted">
                     <th className="pb-2.5 pr-3">Garment</th>
                     <th className="pb-2.5 px-2">Type</th>
                     <th className="pb-2.5 px-2 hidden sm:table-cell">Size</th>
                     <th className="pb-2.5 pl-2 text-right">Amount</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-sand/70">
+                <tbody className="divide-y divide-beige/70">
                   {receiptItems.map((it) => {
                     const p = it.piece || {}
                     const itemKind = it.item_kind === 'sale' ? 'sale' : 'rent'
@@ -980,8 +980,8 @@ export default function NewEntryPage() {
                           <span
                             className={`inline-flex px-2 py-0.5 rounded-full text-[10px] font-bold uppercase border ${
                               itemKind === 'sale'
-                                ? 'bg-maroon-light text-maroon border-maroon-border'
-                                : 'bg-gold-light text-ink border-gold/50'
+                                ? 'bg-cream text-brown border-tan'
+                                : 'bg-beige text-ink border-tan/50'
                             }`}
                           >
                             {itemKind === 'sale' ? 'Buy' : 'Rent'}
@@ -1001,7 +1001,7 @@ export default function NewEntryPage() {
             </div>
 
             {/* Bill Charges & Separate Deposit */}
-            <div className="mt-5 pt-4 border-t border-sand grid grid-cols-1 sm:grid-cols-2 gap-4 items-start">
+            <div className="mt-5 pt-4 border-t border-beige grid grid-cols-1 sm:grid-cols-2 gap-4 items-start">
               <div className="text-xs text-ink-muted space-y-1">
                 {savedBooking.notes && (
                   <p>
@@ -1020,7 +1020,7 @@ export default function NewEntryPage() {
                 )}
               </div>
 
-              <div className="bg-ivory rounded-xl border border-sand p-4 space-y-2 text-sm">
+              <div className="bg-cream rounded-xl border border-beige p-4 space-y-2 text-sm">
                 <div className="flex justify-between text-xs text-ink-muted">
                   <span>Bill Subtotal</span>
                   <span className="font-semibold text-ink">{formatInr(subtotal)}</span>
@@ -1031,13 +1031,13 @@ export default function NewEntryPage() {
                     <span className="font-semibold text-ink">- {formatInr(discount)}</span>
                   </div>
                 )}
-                <div className="flex justify-between pt-2 border-t border-sand font-bold text-ink">
+                <div className="flex justify-between pt-2 border-t border-beige font-bold text-ink">
                   <span>Bill Total (Sale / Rent)</span>
-                  <span className="text-maroon">{formatInr(chargesTotal)}</span>
+                  <span className="text-brown">{formatInr(chargesTotal)}</span>
                 </div>
                 <div className="flex justify-between text-xs text-ink-muted">
                   <span>Paid Towards Bill</span>
-                  <span className="font-semibold text-emerald-800">{formatInr(paidCharges)}</span>
+                  <span className="font-semibold text-brown">{formatInr(paidCharges)}</span>
                 </div>
                 <div className="flex justify-between text-xs text-ink-muted">
                   <span>Balance Due</span>
@@ -1045,10 +1045,10 @@ export default function NewEntryPage() {
                 </div>
 
                 {isRental && depositExpected > 0 && (
-                  <div className="mt-2 pt-2 border-t border-dashed border-gold/60 space-y-1">
+                  <div className="mt-2 pt-2 border-t border-dashed border-tan/60 space-y-1">
                     <div className="flex justify-between text-xs font-bold text-ink">
                       <span>Security Deposit (Refundable)</span>
-                      <span className="text-gold-dark">{formatInr(depositExpected)}</span>
+                      <span className="text-brown-mid">{formatInr(depositExpected)}</span>
                     </div>
                     <div className="flex justify-between text-[11px] text-ink-muted">
                       <span>Deposit Collected</span>
@@ -1075,7 +1075,7 @@ export default function NewEntryPage() {
         <div>
           <Link
             to="/admin/dashboard"
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-ink-muted hover:text-maroon transition-colors mb-1.5"
+            className="inline-flex items-center gap-1.5 text-xs font-semibold text-ink-muted hover:text-brown transition-colors mb-1.5"
           >
             <ArrowLeft className="w-3.5 h-3.5" /> Back to Dashboard
           </Link>
@@ -1086,8 +1086,8 @@ export default function NewEntryPage() {
             One-screen checkout for rentals, sales, or mixed Rent + Buy bills.
           </p>
         </div>
-        <div className="hidden sm:flex items-center gap-2 text-xs text-ink-muted bg-ivory-soft border border-sand px-3 py-1.5 rounded-lg">
-          <Sparkles className="w-3.5 h-3.5 text-gold-dark" />
+        <div className="hidden sm:flex items-center gap-2 text-xs text-ink-muted bg-beige/40 border border-beige px-3 py-1.5 rounded-lg">
+          <Sparkles className="w-3.5 h-3.5 text-brown-mid" />
           <span>Tip: Press Enter in item search to add quickly</span>
         </div>
       </div>
@@ -1097,9 +1097,9 @@ export default function NewEntryPage() {
         <div
           role="alert"
           data-testid="new-entry-error"
-          className="bg-ivory-soft border border-maroon/45 text-ink p-4 rounded-xl flex items-start gap-3 text-sm"
+          className="bg-beige/40 border border-brown/45 text-ink p-4 rounded-xl flex items-start gap-3 text-sm"
         >
-          <AlertCircle className="w-5 h-5 text-maroon flex-shrink-0 mt-0.5" />
+          <AlertCircle className="w-5 h-5 text-brown flex-shrink-0 mt-0.5" />
           <div className="flex-1 font-medium">{submitError}</div>
         </div>
       )}
@@ -1109,10 +1109,10 @@ export default function NewEntryPage() {
           {/* LEFT COLUMN: Customer -> Item Search & Bill Items -> Dates */}
           <div className="lg:col-span-7 space-y-5">
             {/* 1. CUSTOMER CARD */}
-            <section className="bg-surface rounded-xl border border-sand p-4 sm:p-5 shadow-xs space-y-3.5">
+            <section className="bg-surface rounded-xl border border-beige p-4 sm:p-5 shadow-xs space-y-3.5">
               <div className="flex items-center justify-between gap-2">
                 <h2 className="text-xs font-bold uppercase tracking-wider text-ink-muted flex items-center gap-1.5">
-                  <Phone className="w-3.5 h-3.5 text-maroon" />
+                  <Phone className="w-3.5 h-3.5 text-brown" />
                   1. Customer
                 </h2>
                 {lookingUpPhone ? (
@@ -1120,11 +1120,11 @@ export default function NewEntryPage() {
                     <Loader2 className="w-3 h-3 animate-spin" /> Checking...
                   </span>
                 ) : matchedCustomer ? (
-                  <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200">
+                  <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-cream text-brown border border-tan">
                     <UserCheck className="w-3 h-3" /> Existing customer · Auto-filled
                   </span>
                 ) : phoneDigits.length === 10 ? (
-                  <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-ivory-soft text-ink-muted border border-sand">
+                  <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-beige/40 text-ink-muted border border-beige">
                     <UserPlus className="w-3 h-3" /> New customer
                   </span>
                 ) : null}
@@ -1134,7 +1134,7 @@ export default function NewEntryPage() {
                 {/* Mobile Number */}
                 <div className="relative">
                   <label htmlFor="entry-mobile" className="block text-xs font-semibold text-ink mb-1">
-                    Mobile Number <span className="text-maroon">*</span>
+                    Mobile Number <span className="text-brown">*</span>
                   </label>
                   <input
                     ref={phoneInputRef}
@@ -1158,17 +1158,17 @@ export default function NewEntryPage() {
                       }
                     }}
                     placeholder="10-digit mobile number"
-                    className="w-full px-3.5 py-2.5 min-h-[44px] rounded-xl border border-sand text-base lg:text-sm text-ink focus:ring-2 focus:ring-maroon/25 focus:border-maroon focus:outline-none"
+                    className="w-full px-3.5 py-2.5 min-h-[44px] rounded-xl border border-beige text-base lg:text-sm text-ink focus:ring-2 focus:ring-brown/25 focus:border-brown focus:outline-none"
                   />
 
                   {customerSuggestions.length > 0 && !matchedCustomer && (
-                    <div className="absolute z-30 left-0 right-0 mt-1 bg-surface border border-sand rounded-xl shadow-lg divide-y divide-sand overflow-hidden">
+                    <div className="absolute z-30 left-0 right-0 mt-1 bg-surface border border-beige rounded-xl shadow-lg divide-y divide-beige overflow-hidden">
                       {customerSuggestions.map((cust) => (
                         <button
                           key={cust.id}
                           type="button"
                           onClick={() => handlePickSuggestedCustomer(cust)}
-                          className="w-full px-3.5 py-2.5 text-left hover:bg-ivory-soft flex items-center justify-between gap-2 text-xs cursor-pointer"
+                          className="w-full px-3.5 py-2.5 text-left hover:bg-beige/40 flex items-center justify-between gap-2 text-xs cursor-pointer"
                         >
                           <span className="font-semibold text-ink truncate">{cust.full_name}</span>
                           <span className="font-mono text-ink-muted shrink-0">{cust.phone}</span>
@@ -1181,7 +1181,7 @@ export default function NewEntryPage() {
                 {/* Customer Name */}
                 <div>
                   <label htmlFor="entry-name" className="block text-xs font-semibold text-ink mb-1">
-                    Customer Name <span className="text-maroon">*</span>
+                    Customer Name <span className="text-brown">*</span>
                   </label>
                   <input
                     ref={nameInputRef}
@@ -1200,7 +1200,7 @@ export default function NewEntryPage() {
                       }
                     }}
                     placeholder="Full name"
-                    className="w-full px-3.5 py-2.5 min-h-[44px] rounded-xl border border-sand text-base lg:text-sm text-ink focus:ring-2 focus:ring-maroon/25 focus:border-maroon focus:outline-none"
+                    className="w-full px-3.5 py-2.5 min-h-[44px] rounded-xl border border-beige text-base lg:text-sm text-ink focus:ring-2 focus:ring-brown/25 focus:border-brown focus:outline-none"
                   />
                 </div>
               </div>
@@ -1209,7 +1209,7 @@ export default function NewEntryPage() {
                 <button
                   type="button"
                   onClick={() => setShowAddressField((v) => !v)}
-                  className="text-xs font-semibold text-gold-dark hover:text-maroon cursor-pointer"
+                  className="text-xs font-semibold text-brown-mid hover:text-brown cursor-pointer"
                 >
                   {showAddressField ? 'Hide optional address' : '+ Add address (optional)'}
                 </button>
@@ -1238,14 +1238,14 @@ export default function NewEntryPage() {
                     value={customerAddress}
                     onChange={(e) => setCustomerAddress(e.target.value)}
                     placeholder="City / address (optional)"
-                    className="w-full px-3.5 py-2 min-h-[42px] rounded-xl border border-sand text-base lg:text-sm text-ink focus:ring-2 focus:ring-maroon/25 focus:border-maroon focus:outline-none"
+                    className="w-full px-3.5 py-2 min-h-[42px] rounded-xl border border-beige text-base lg:text-sm text-ink focus:ring-2 focus:ring-brown/25 focus:border-brown focus:outline-none"
                   />
                 </div>
               )}
             </section>
 
             {/* 2. ITEM SEARCH + LINE ITEMS CARD */}
-            <section className="bg-surface rounded-xl border border-sand p-4 sm:p-5 shadow-xs space-y-4">
+            <section className="bg-surface rounded-xl border border-beige p-4 sm:p-5 shadow-xs space-y-4">
               <div className="flex items-center justify-between gap-2">
                 <h2 className="text-xs font-bold uppercase tracking-wider text-ink-muted">
                   2. Garment Items ({billItems.length})
@@ -1274,17 +1274,17 @@ export default function NewEntryPage() {
                   onKeyDown={handleItemSearchKeyDown}
                   placeholder="Type item code (SKU) or name... Press Enter to add"
                   aria-label="Search garment by SKU code or name"
-                  className="w-full pl-10 pr-10 py-2.5 min-h-[46px] rounded-xl border border-sand text-base lg:text-sm text-ink focus:ring-2 focus:ring-maroon/25 focus:border-maroon focus:outline-none"
+                  className="w-full pl-10 pr-10 py-2.5 min-h-[46px] rounded-xl border border-beige text-base lg:text-sm text-ink focus:ring-2 focus:ring-brown/25 focus:border-brown focus:outline-none"
                 />
                 {searchingPieces && (
-                  <Loader2 className="w-4 h-4 animate-spin text-maroon absolute right-3.5 top-1/2 -translate-y-1/2" />
+                  <Loader2 className="w-4 h-4 animate-spin text-brown absolute right-3.5 top-1/2 -translate-y-1/2" />
                 )}
 
                 {searchDropdownOpen && (
                   <div
                     role="listbox"
                     aria-label="Matching garments"
-                    className="absolute z-30 left-0 right-0 mt-1.5 bg-surface border border-sand rounded-xl shadow-xl max-h-72 overflow-y-auto divide-y divide-sand"
+                    className="absolute z-30 left-0 right-0 mt-1.5 bg-surface border border-beige rounded-xl shadow-xl max-h-72 overflow-y-auto divide-y divide-beige"
                   >
                     {searchResults.length === 0 ? (
                       <div className="p-4 text-xs text-ink-muted text-center">
@@ -1321,14 +1321,14 @@ export default function NewEntryPage() {
                             }}
                             className={`w-full px-3.5 py-2.5 text-left flex items-center justify-between gap-3 transition-colors ${
                               disabled
-                                ? 'bg-ivory/40 opacity-65 cursor-not-allowed'
+                                ? 'bg-cream/40 opacity-65 cursor-not-allowed'
                                 : highlighted
-                                  ? 'bg-maroon-light/60 cursor-pointer'
-                                  : 'hover:bg-ivory cursor-pointer'
+                                  ? 'bg-beige/50 cursor-pointer'
+                                  : 'hover:bg-cream cursor-pointer'
                             }`}
                           >
                             <div className="flex items-center gap-2.5 min-w-0">
-                              <div className="w-9 h-9 rounded-lg bg-maroon-deep overflow-hidden border border-sand flex items-center justify-center shrink-0">
+                              <div className="w-9 h-9 rounded-lg bg-brown overflow-hidden border border-beige flex items-center justify-center shrink-0">
                                 {piece.photo_url ? (
                                   <img
                                     src={photoUrl(piece.photo_url, 240)}
@@ -1342,7 +1342,7 @@ export default function NewEntryPage() {
                               <div className="min-w-0">
                                 <div className="flex items-center gap-1.5 flex-wrap">
                                   {piece.sku && (
-                                    <span className="font-mono text-[11px] font-bold text-maroon bg-maroon-light/70 px-1.5 py-0.5 rounded">
+                                    <span className="font-mono text-[11px] font-bold text-brown bg-beige/50 px-1.5 py-0.5 rounded">
                                       {piece.sku}
                                     </span>
                                   )}
@@ -1355,7 +1355,7 @@ export default function NewEntryPage() {
                                   <span>·</span>
                                   <span>Size {piece.size || 'Free'}</span>
                                   {hasDateClash && (
-                                    <span className="text-maroon font-semibold">
+                                    <span className="text-brown font-semibold">
                                       · Booked {overlaps[0].booking_no} ({overlaps[0].rent_date} to{' '}
                                       {overlaps[0].due_date})
                                     </span>
@@ -1366,18 +1366,18 @@ export default function NewEntryPage() {
 
                             <div className="text-right shrink-0 space-y-0.5">
                               {alreadyAdded ? (
-                                <span className="inline-block px-2 py-0.5 rounded-full text-[10px] font-bold bg-ivory-soft border border-sand text-ink-muted">
+                                <span className="inline-block px-2 py-0.5 rounded-full text-[10px] font-bold bg-beige/40 border border-beige text-ink-muted">
                                   Added
                                 </span>
                               ) : blockReason ? (
-                                <span className="inline-block px-2 py-0.5 rounded-full text-[10px] font-bold bg-ivory-soft border border-maroon/40 text-maroon-deep">
+                                <span className="inline-block px-2 py-0.5 rounded-full text-[10px] font-bold bg-beige/40 border border-brown/40 text-ink">
                                   {blockReason}
                                 </span>
                               ) : (
                                 <div className="text-[11px] font-semibold text-ink">
                                   {rentVal > 0 && <div>Rent {formatInr(rentVal)}</div>}
                                   {buyVal > 0 && (
-                                    <div className="text-maroon">Buy {formatInr(buyVal)}</div>
+                                    <div className="text-brown">Buy {formatInr(buyVal)}</div>
                                   )}
                                 </div>
                               )}
@@ -1392,7 +1392,7 @@ export default function NewEntryPage() {
 
               {/* Added Line Items */}
               {billItems.length === 0 ? (
-                <div className="p-5 rounded-xl border border-dashed border-sand bg-ivory/40 text-center text-xs text-ink-muted">
+                <div className="p-5 rounded-xl border border-dashed border-beige bg-cream/40 text-center text-xs text-ink-muted">
                   Search by item code or name above and press <strong className="text-ink">Enter</strong> (or tap) to add garments to this bill.
                 </div>
               ) : (
@@ -1409,13 +1409,13 @@ export default function NewEntryPage() {
                         data-testid={`bill-item-${p.sku || p.id}`}
                         className={`p-3.5 rounded-xl border space-y-2.5 ${
                           conflictText
-                            ? 'bg-ivory-soft border-maroon/50'
-                            : 'bg-ivory/50 border-sand'
+                            ? 'bg-beige/40 border-brown/50'
+                            : 'bg-cream/50 border-beige'
                         }`}
                       >
                         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                           <div className="flex items-center gap-3 min-w-0">
-                            <div className="w-11 h-11 rounded-lg bg-maroon-deep overflow-hidden border border-sand flex items-center justify-center shrink-0">
+                            <div className="w-11 h-11 rounded-lg bg-brown overflow-hidden border border-beige flex items-center justify-center shrink-0">
                               {p.photo_url ? (
                                 <img
                                   src={photoUrl(p.photo_url, 240)}
@@ -1441,7 +1441,7 @@ export default function NewEntryPage() {
                             <div
                               role="group"
                               aria-label={`Mode for ${p.name}`}
-                              className="inline-flex rounded-lg border border-sand bg-surface p-0.5 shrink-0"
+                              className="inline-flex rounded-lg border border-beige bg-surface p-0.5 shrink-0"
                             >
                               <button
                                 type="button"
@@ -1451,7 +1451,7 @@ export default function NewEntryPage() {
                                   !canRent
                                     ? 'opacity-40 cursor-not-allowed text-ink-muted'
                                     : line.mode === 'rent'
-                                      ? 'bg-gold text-ink shadow-xs cursor-pointer'
+                                      ? 'bg-tan text-ink shadow-xs cursor-pointer'
                                       : 'text-ink-muted hover:text-ink cursor-pointer'
                                 }`}
                               >
@@ -1465,7 +1465,7 @@ export default function NewEntryPage() {
                                   !canBuy
                                     ? 'opacity-40 cursor-not-allowed text-ink-muted'
                                     : line.mode === 'sale'
-                                      ? 'bg-maroon text-white shadow-xs cursor-pointer'
+                                      ? 'bg-brown text-white shadow-xs cursor-pointer'
                                       : 'text-ink-muted hover:text-ink cursor-pointer'
                                 }`}
                               >
@@ -1484,7 +1484,7 @@ export default function NewEntryPage() {
                                 aria-label={`Price for ${p.name}`}
                                 value={line.price}
                                 onChange={(e) => handleUpdateItemPrice(p.id, e.target.value)}
-                                className="w-full pl-7 pr-2.5 py-1.5 min-h-[38px] rounded-lg border border-sand bg-surface text-sm font-bold text-ink text-right focus:ring-2 focus:ring-maroon/25 focus:border-maroon focus:outline-none"
+                                className="w-full pl-7 pr-2.5 py-1.5 min-h-[38px] rounded-lg border border-beige bg-surface text-sm font-bold text-ink text-right focus:ring-2 focus:ring-brown/25 focus:border-brown focus:outline-none"
                               />
                             </div>
 
@@ -1492,7 +1492,7 @@ export default function NewEntryPage() {
                               type="button"
                               aria-label={`Remove ${p.name}`}
                               onClick={() => handleRemoveItem(p.id)}
-                              className="p-2 min-h-[38px] min-w-[38px] rounded-lg text-ink-muted hover:text-maroon hover:bg-ivory-soft transition-colors cursor-pointer"
+                              className="p-2 min-h-[38px] min-w-[38px] rounded-lg text-ink-muted hover:text-brown hover:bg-beige/40 transition-colors cursor-pointer"
                             >
                               <Trash2 className="w-4 h-4" />
                             </button>
@@ -1500,8 +1500,8 @@ export default function NewEntryPage() {
                         </div>
 
                         {conflictText && (
-                          <div className="flex items-center gap-1.5 text-xs font-semibold text-ink pt-1 border-t border-maroon/25">
-                            <AlertTriangle className="w-3.5 h-3.5 text-maroon shrink-0" />
+                          <div className="flex items-center gap-1.5 text-xs font-semibold text-ink pt-1 border-t border-brown/25">
+                            <AlertTriangle className="w-3.5 h-3.5 text-brown shrink-0" />
                             <span>{conflictText}</span>
                           </div>
                         )}
@@ -1514,10 +1514,10 @@ export default function NewEntryPage() {
 
             {/* 3. RENTAL DATES CARD (Auto-shown whenever bill has any Rent item) */}
             {hasRentItems && (
-              <section className="bg-surface rounded-xl border border-sand p-4 sm:p-5 shadow-xs space-y-3">
+              <section className="bg-surface rounded-xl border border-beige p-4 sm:p-5 shadow-xs space-y-3">
                 <div className="flex items-center justify-between gap-2">
                   <h2 className="text-xs font-bold uppercase tracking-wider text-ink-muted flex items-center gap-1.5">
-                    <Calendar className="w-3.5 h-3.5 text-maroon" />
+                    <Calendar className="w-3.5 h-3.5 text-brown" />
                     3. Rental Dates
                   </h2>
                   <span className="text-[11px] text-ink-muted">
@@ -1528,19 +1528,19 @@ export default function NewEntryPage() {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
                     <label htmlFor="entry-pickup-date" className="block text-xs font-semibold text-ink mb-1">
-                      Pickup Date <span className="text-maroon">*</span>
+                      Pickup Date <span className="text-brown">*</span>
                     </label>
                     <input
                       id="entry-pickup-date"
                       type="date"
                       value={rentDate}
                       onChange={(e) => handleRentDateChange(e.target.value)}
-                      className="w-full px-3.5 py-2.5 min-h-[44px] rounded-xl border border-sand bg-surface text-base lg:text-sm text-ink focus:ring-2 focus:ring-maroon/25 focus:border-maroon focus:outline-none"
+                      className="w-full px-3.5 py-2.5 min-h-[44px] rounded-xl border border-beige bg-surface text-base lg:text-sm text-ink focus:ring-2 focus:ring-brown/25 focus:border-brown focus:outline-none"
                     />
                   </div>
                   <div>
                     <label htmlFor="entry-return-date" className="block text-xs font-semibold text-ink mb-1">
-                      Return Due Date <span className="text-maroon">*</span>
+                      Return Due Date <span className="text-brown">*</span>
                     </label>
                     <input
                       id="entry-return-date"
@@ -1552,7 +1552,7 @@ export default function NewEntryPage() {
                         setDueDate(e.target.value)
                         setSubmitError(null)
                       }}
-                      className="w-full px-3.5 py-2.5 min-h-[44px] rounded-xl border border-sand bg-surface text-base lg:text-sm text-ink focus:ring-2 focus:ring-maroon/25 focus:border-maroon focus:outline-none"
+                      className="w-full px-3.5 py-2.5 min-h-[44px] rounded-xl border border-beige bg-surface text-base lg:text-sm text-ink focus:ring-2 focus:ring-brown/25 focus:border-brown focus:outline-none"
                     />
                   </div>
                 </div>
@@ -1562,8 +1562,8 @@ export default function NewEntryPage() {
 
           {/* RIGHT COLUMN: Live Totals, Separate Security Deposit & 1-Tap Payment */}
           <div className="lg:col-span-5 lg:sticky lg:top-6 space-y-5">
-            <section className="bg-surface rounded-xl border border-sand p-4 sm:p-5 shadow-xs space-y-4">
-              <div className="flex items-center justify-between border-b border-sand pb-3">
+            <section className="bg-surface rounded-xl border border-beige p-4 sm:p-5 shadow-xs space-y-4">
+              <div className="flex items-center justify-between border-b border-beige pb-3">
                 <h2 className="text-xs font-bold uppercase tracking-wider text-ink-muted">
                   Payment &amp; Bill Summary
                 </h2>
@@ -1608,13 +1608,13 @@ export default function NewEntryPage() {
                       setSubmitError(null)
                     }}
                     placeholder="0"
-                    className="w-28 px-3 py-1.5 min-h-[38px] rounded-lg border border-sand bg-surface text-sm font-semibold text-ink text-right focus:ring-2 focus:ring-maroon/25 focus:border-maroon focus:outline-none"
+                    className="w-28 px-3 py-1.5 min-h-[38px] rounded-lg border border-beige bg-surface text-sm font-semibold text-ink text-right focus:ring-2 focus:ring-brown/25 focus:border-brown focus:outline-none"
                   />
                 </div>
 
-                <div className="flex items-center justify-between pt-2.5 border-t border-sand">
+                <div className="flex items-center justify-between pt-2.5 border-t border-beige">
                   <span className="font-bold text-ink">Net Bill Amount</span>
-                  <span className="font-extrabold text-xl text-maroon" data-testid="net-bill-amount">
+                  <span className="font-extrabold text-xl text-brown" data-testid="net-bill-amount">
                     {formatInr(financials.netBill)}
                   </span>
                 </div>
@@ -1637,7 +1637,7 @@ export default function NewEntryPage() {
                         setSubmitError(null)
                       }}
                       placeholder="0"
-                      className="w-28 px-3 py-1.5 min-h-[40px] rounded-lg border border-sand bg-surface text-sm font-bold text-ink text-right focus:ring-2 focus:ring-maroon/25 focus:border-maroon focus:outline-none"
+                      className="w-28 px-3 py-1.5 min-h-[40px] rounded-lg border border-beige bg-surface text-sm font-bold text-ink text-right focus:ring-2 focus:ring-brown/25 focus:border-brown focus:outline-none"
                     />
                   </div>
 
@@ -1646,33 +1646,33 @@ export default function NewEntryPage() {
                     <button
                       type="button"
                       onClick={() => setAdvanceInput(String(financials.netBill))}
-                      className="px-2.5 py-1 rounded-lg bg-ivory-soft hover:bg-sand/40 border border-sand text-[11px] font-semibold text-ink cursor-pointer"
+                      className="px-2.5 py-1 rounded-lg bg-beige/40 hover:bg-beige/40 border border-beige text-[11px] font-semibold text-ink cursor-pointer"
                     >
                       Full ({formatInr(financials.netBill)})
                     </button>
                     <button
                       type="button"
                       onClick={() => setAdvanceInput(String(Math.round(financials.netBill / 2)))}
-                      className="px-2.5 py-1 rounded-lg bg-ivory-soft hover:bg-sand/40 border border-sand text-[11px] font-semibold text-ink cursor-pointer"
+                      className="px-2.5 py-1 rounded-lg bg-beige/40 hover:bg-beige/40 border border-beige text-[11px] font-semibold text-ink cursor-pointer"
                     >
                       50% ({formatInr(Math.round(financials.netBill / 2))})
                     </button>
                     <button
                       type="button"
                       onClick={() => setAdvanceInput('')}
-                      className="px-2.5 py-1 rounded-lg bg-ivory-soft hover:bg-sand/40 border border-sand text-[11px] font-semibold text-ink-muted cursor-pointer"
+                      className="px-2.5 py-1 rounded-lg bg-beige/40 hover:bg-beige/40 border border-beige text-[11px] font-semibold text-ink-muted cursor-pointer"
                     >
                       ₹0
                     </button>
                   </div>
                 </div>
 
-                <div className="flex items-center justify-between pt-1.5 border-t border-sand/60">
+                <div className="flex items-center justify-between pt-1.5 border-t border-beige/60">
                   <span className="text-ink-muted font-medium">Balance Due (Charges)</span>
                   <span
                     data-testid="balance-due"
                     className={`font-bold ${
-                      financials.balanceDue > 0 ? 'text-amber-800' : 'text-emerald-700'
+                      financials.balanceDue > 0 ? 'text-ink' : 'text-brown'
                     }`}
                   >
                     {formatInr(financials.balanceDue)}
@@ -1684,11 +1684,11 @@ export default function NewEntryPage() {
               {hasRentItems && (
                 <div
                   data-testid="separate-deposit-panel"
-                  className="p-3.5 rounded-xl bg-ivory border border-gold/50 space-y-2.5"
+                  className="p-3.5 rounded-xl bg-cream border border-tan/50 space-y-2.5"
                 >
                   <div className="flex items-center justify-between gap-2">
                     <span className="text-xs font-bold text-ink flex items-center gap-1.5">
-                      <ShieldCheck className="w-4 h-4 text-gold-dark shrink-0" />
+                      <ShieldCheck className="w-4 h-4 text-brown-mid shrink-0" />
                       Security Deposit (Refundable)
                     </span>
                     <input
@@ -1704,7 +1704,7 @@ export default function NewEntryPage() {
                         setDepositInput(e.target.value)
                         setSubmitError(null)
                       }}
-                      className="w-28 px-3 py-1.5 min-h-[38px] rounded-lg border border-gold/50 bg-surface text-sm font-bold text-ink text-right focus:ring-2 focus:ring-gold focus:outline-none"
+                      className="w-28 px-3 py-1.5 min-h-[38px] rounded-lg border border-tan/50 bg-surface text-sm font-bold text-ink text-right focus:ring-2 focus:ring-tan focus:outline-none"
                     />
                   </div>
 
@@ -1718,8 +1718,8 @@ export default function NewEntryPage() {
                         onClick={() => setDepositCollectedNow((v) => !v)}
                         className={`px-2.5 py-1 rounded-full text-[11px] font-semibold border shrink-0 cursor-pointer transition-colors ${
                           depositCollectedNow
-                            ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
-                            : 'bg-surface text-ink-muted border-sand'
+                            ? 'bg-cream text-brown border-tan'
+                            : 'bg-surface text-ink-muted border-beige'
                         }`}
                       >
                         {depositCollectedNow ? 'Collecting Now ✓' : 'Collect at Pickup'}
@@ -1746,8 +1746,8 @@ export default function NewEntryPage() {
                         onClick={() => setPaymentMethod(mode.value)}
                         className={`px-2 py-2.5 min-h-[44px] rounded-xl text-xs font-bold border transition-colors cursor-pointer ${
                           active
-                            ? 'bg-maroon text-white border-maroon shadow-xs'
-                            : 'bg-ivory-soft text-ink border-sand hover:border-maroon/40'
+                            ? 'bg-brown text-white border-brown shadow-xs'
+                            : 'bg-beige/40 text-ink border-beige hover:border-brown/40'
                         }`}
                       >
                         {mode.label}
@@ -1758,7 +1758,7 @@ export default function NewEntryPage() {
               </div>
 
               {/* Collect Now Cash-Drawer Breakdown */}
-              <div className="p-3 rounded-xl bg-ivory-soft border border-sand flex items-center justify-between text-xs">
+              <div className="p-3 rounded-xl bg-beige/40 border border-beige flex items-center justify-between text-xs">
                 <span className="font-semibold text-ink">
                   Collect Now ({PAYMENT_MODES.find((m) => m.value === paymentMethod)?.label})
                 </span>
@@ -1773,7 +1773,7 @@ export default function NewEntryPage() {
                   <button
                     type="button"
                     onClick={() => setShowNotesField(true)}
-                    className="text-xs font-semibold text-gold-dark hover:text-maroon cursor-pointer"
+                    className="text-xs font-semibold text-brown-mid hover:text-brown cursor-pointer"
                   >
                     + Add bill note (alteration / ID note)
                   </button>
@@ -1783,7 +1783,7 @@ export default function NewEntryPage() {
                     value={notesInput}
                     onChange={(e) => setNotesInput(e.target.value)}
                     placeholder="Alteration, special instructions, or note..."
-                    className="w-full px-3.5 py-2 min-h-[42px] rounded-xl border border-sand text-base lg:text-sm text-ink focus:ring-2 focus:ring-maroon/25 focus:border-maroon focus:outline-none"
+                    className="w-full px-3.5 py-2 min-h-[42px] rounded-xl border border-beige text-base lg:text-sm text-ink focus:ring-2 focus:ring-brown/25 focus:border-brown focus:outline-none"
                   />
                 )}
               </div>
@@ -1793,7 +1793,7 @@ export default function NewEntryPage() {
                 type="submit"
                 disabled={isSubmitting}
                 data-testid="save-bill-btn"
-                className="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 min-h-[48px] bg-maroon hover:bg-maroon-hover text-white font-bold text-sm rounded-xl shadow-sm transition-colors disabled:opacity-60 cursor-pointer"
+                className="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 min-h-[48px] bg-brown hover:bg-brown-mid text-white font-bold text-sm rounded-xl shadow-sm transition-colors disabled:opacity-60 cursor-pointer"
               >
                 {isSubmitting ? (
                   <>

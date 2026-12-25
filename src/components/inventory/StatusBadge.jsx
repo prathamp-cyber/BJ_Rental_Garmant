@@ -4,24 +4,24 @@ export default function StatusBadge({ status }) {
   const statusConfigs = {
     available: {
       label: 'Available',
-      bg: 'bg-emerald-50 text-emerald-800 border-emerald-200',
-      dot: 'bg-emerald-600',
+      bg: 'bg-cream text-brown border-tan',
+      dot: 'bg-brown',
     },
     rented: {
       label: 'Rented Out',
-      bg: 'bg-amber-50 text-amber-900 border-amber-200',
-      dot: 'bg-amber-600',
+      bg: 'bg-beige text-ink border-tan',
+      dot: 'bg-brown-mid',
     },
     in_cleaning: {
       label: 'In Cleaning',
-      bg: 'bg-sky-50 text-sky-900 border-sky-200',
-      dot: 'bg-sky-600',
+      bg: 'bg-brown text-cream border-brown',
+      dot: 'bg-beige',
     },
   }
 
   const config = statusConfigs[status] || {
     label: status,
-    bg: 'bg-ivory-soft text-ink border-sand',
+    bg: 'bg-beige/40 text-ink border-tan/50',
     dot: 'bg-ink-muted',
   }
 

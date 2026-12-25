@@ -416,7 +416,7 @@ export default function WebsiteHeroPage() {
               openCreateForm()
             }}
             disabled={limitReached}
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 min-h-[44px] bg-maroon hover:bg-maroon-hover text-white font-semibold text-sm rounded-xl shadow-sm transition-colors disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-2.5 min-h-[44px] bg-brown hover:bg-brown-mid text-white font-semibold text-sm rounded-xl shadow-sm transition-colors disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
           >
             <Plus className="w-4 h-4" /> Add Hero Banner
           </button>
@@ -426,21 +426,21 @@ export default function WebsiteHeroPage() {
       {limitReached && !formOpen && (
         <div
           role="status"
-          className="bg-amber-50 border border-amber-200 text-amber-900 px-4 py-3 rounded-xl flex items-center gap-2.5 text-sm font-medium"
+          className="bg-beige/60 border border-tan text-ink px-4 py-3 rounded-xl flex items-center gap-2.5 text-sm font-medium"
         >
-          <AlertCircle className="w-4 h-4 text-amber-700 flex-shrink-0" />
+          <AlertCircle className="w-4 h-4 text-ink flex-shrink-0" />
           <span>Maximum 5 banners reached. Remove an existing banner to add another.</span>
         </div>
       )}
 
       {loadError && (
-        <div className="bg-ivory-soft border border-maroon/40 text-ink p-4 rounded-xl flex items-center gap-3 text-sm font-medium">
-          <AlertCircle className="w-5 h-5 text-maroon flex-shrink-0" />
+        <div className="bg-beige/40 border border-brown/40 text-ink p-4 rounded-xl flex items-center gap-3 text-sm font-medium">
+          <AlertCircle className="w-5 h-5 text-brown flex-shrink-0" />
           <span className="flex-1">{loadError}</span>
           <button
             type="button"
             onClick={loadData}
-            className="px-3.5 py-2 min-h-[44px] bg-surface border border-sand hover:bg-ivory rounded-lg text-xs font-semibold cursor-pointer"
+            className="px-3.5 py-2 min-h-[44px] bg-surface border border-beige hover:bg-cream rounded-lg text-xs font-semibold cursor-pointer"
           >
             Retry
           </button>
@@ -451,16 +451,16 @@ export default function WebsiteHeroPage() {
       {formOpen && (
         <form
           onSubmit={handleSubmit}
-          className="bg-surface rounded-xl border border-sand p-5 sm:p-7 shadow-sm space-y-6"
+          className="bg-surface rounded-xl border border-beige p-5 sm:p-7 shadow-sm space-y-6"
         >
-          <div className="flex items-center justify-between border-b border-sand pb-4">
+          <div className="flex items-center justify-between border-b border-beige pb-4">
             <h2 className="font-display text-2xl font-bold text-ink">
               {editingId ? 'Edit Hero Banner' : 'Create Hero Banner'}
             </h2>
             <button
               type="button"
               onClick={() => setFormOpen(false)}
-              className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-lg text-ink-muted hover:text-maroon hover:bg-ivory-soft cursor-pointer"
+              className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-lg text-ink-muted hover:text-brown hover:bg-beige/40 cursor-pointer"
               aria-label="Close form"
             >
               <X className="w-5 h-5" />
@@ -468,8 +468,8 @@ export default function WebsiteHeroPage() {
           </div>
 
           {formError && (
-            <div className="bg-ivory-soft border border-maroon/40 text-ink p-3.5 rounded-xl flex items-center gap-2.5 text-sm font-medium">
-              <AlertCircle className="w-4 h-4 text-maroon flex-shrink-0" />
+            <div className="bg-beige/40 border border-brown/40 text-ink p-3.5 rounded-xl flex items-center gap-2.5 text-sm font-medium">
+              <AlertCircle className="w-4 h-4 text-brown flex-shrink-0" />
               <span>{formError}</span>
             </div>
           )}
@@ -481,10 +481,10 @@ export default function WebsiteHeroPage() {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label className="block text-sm font-semibold text-ink mb-1.5">
-                    Desktop Banner Image <span className="text-maroon">*</span>
+                    Desktop Banner Image <span className="text-brown">*</span>
                   </label>
                   {formData.image_url ? (
-                    <div className="relative aspect-[16/9] rounded-xl overflow-hidden border border-sand bg-maroon-deep">
+                    <div className="relative aspect-[16/9] rounded-xl overflow-hidden border border-beige bg-brown">
                       <img
                         src={photoUrl(formData.image_url, 800)}
                         alt="Desktop banner"
@@ -499,20 +499,20 @@ export default function WebsiteHeroPage() {
                           }
                           setFormData((prev) => ({ ...prev, image_url: '', image_key: '' }))
                         }}
-                        className="absolute top-2 right-2 w-11 h-11 flex items-center justify-center bg-maroon text-white rounded-full shadow cursor-pointer"
+                        className="absolute top-2 right-2 w-11 h-11 flex items-center justify-center bg-brown text-white rounded-full shadow cursor-pointer"
                         aria-label="Remove desktop image"
                       >
                         <X className="w-4 h-4" />
                       </button>
                     </div>
                   ) : (
-                    <label className="flex flex-col items-center justify-center border-2 border-dashed border-sand rounded-xl p-5 text-center hover:border-maroon bg-ivory cursor-pointer min-h-[120px]">
+                    <label className="flex flex-col items-center justify-center border-2 border-dashed border-beige rounded-xl p-5 text-center hover:border-brown bg-cream cursor-pointer min-h-[120px]">
                       {uploadingDesktop ? (
-                        <Loader2 className="w-6 h-6 animate-spin text-maroon mb-1" />
+                        <Loader2 className="w-6 h-6 animate-spin text-brown mb-1" />
                       ) : (
                         <Upload className="w-6 h-6 text-ink-muted mb-1" />
                       )}
-                      <span className="text-xs font-semibold text-maroon">
+                      <span className="text-xs font-semibold text-brown">
                         {uploadingDesktop
                           ? `Uploading image...${typeof desktopProgress === 'number' ? ` (${desktopProgress}%)` : ''}`
                           : 'Upload Desktop Image'}
@@ -535,7 +535,7 @@ export default function WebsiteHeroPage() {
                     Mobile Image (Optional)
                   </label>
                   {formData.mobile_image_url ? (
-                    <div className="relative aspect-[16/9] rounded-xl overflow-hidden border border-sand bg-maroon-deep">
+                    <div className="relative aspect-[16/9] rounded-xl overflow-hidden border border-beige bg-brown">
                       <img
                         src={photoUrl(formData.mobile_image_url, 600)}
                         alt="Mobile banner"
@@ -554,20 +554,20 @@ export default function WebsiteHeroPage() {
                             mobile_image_key: '',
                           }))
                         }}
-                        className="absolute top-2 right-2 w-11 h-11 flex items-center justify-center bg-maroon text-white rounded-full shadow cursor-pointer"
+                        className="absolute top-2 right-2 w-11 h-11 flex items-center justify-center bg-brown text-white rounded-full shadow cursor-pointer"
                         aria-label="Remove mobile image"
                       >
                         <X className="w-4 h-4" />
                       </button>
                     </div>
                   ) : (
-                    <label className="flex flex-col items-center justify-center border-2 border-dashed border-sand rounded-xl p-5 text-center hover:border-maroon bg-ivory cursor-pointer min-h-[120px]">
+                    <label className="flex flex-col items-center justify-center border-2 border-dashed border-beige rounded-xl p-5 text-center hover:border-brown bg-cream cursor-pointer min-h-[120px]">
                       {uploadingMobile ? (
-                        <Loader2 className="w-6 h-6 animate-spin text-maroon mb-1" />
+                        <Loader2 className="w-6 h-6 animate-spin text-brown mb-1" />
                       ) : (
                         <Upload className="w-6 h-6 text-ink-muted mb-1" />
                       )}
-                      <span className="text-xs font-semibold text-maroon">
+                      <span className="text-xs font-semibold text-brown">
                         {uploadingMobile
                           ? `Uploading image...${typeof mobileProgress === 'number' ? ` (${mobileProgress}%)` : ''}`
                           : 'Upload Mobile Crop'}
@@ -592,7 +592,7 @@ export default function WebsiteHeroPage() {
                 <select
                   value={formData.placement || 'homepage'}
                   onChange={(e) => setFormData((p) => ({ ...p, placement: e.target.value }))}
-                  className="w-full px-3.5 py-2.5 min-h-[44px] rounded-xl border border-sand text-base lg:text-sm text-ink bg-surface focus:ring-2 focus:ring-maroon/25 focus:border-maroon focus:outline-none"
+                  className="w-full px-3.5 py-2.5 min-h-[44px] rounded-xl border border-beige text-base lg:text-sm text-ink bg-surface focus:ring-2 focus:ring-brown/25 focus:border-brown focus:outline-none"
                 >
                   {placementOptions.map((opt) => (
                     <option key={opt.value} value={opt.value}>
@@ -610,7 +610,7 @@ export default function WebsiteHeroPage() {
               <div>
                 <label className="block text-sm font-semibold text-ink mb-1">
                   {formData.placement !== 'homepage' ? 'Banner Title / Alt Label' : 'Headline'}{' '}
-                  <span className="text-maroon">*</span>
+                  <span className="text-brown">*</span>
                 </label>
                 <input
                   type="text"
@@ -618,7 +618,7 @@ export default function WebsiteHeroPage() {
                   onChange={(e) => setFormData((p) => ({ ...p, headline: e.target.value }))}
                   placeholder="e.g. Bridal & Reception Collection 2026"
                   maxLength={200}
-                  className="w-full px-3.5 py-2.5 min-h-[44px] rounded-xl border border-sand text-base lg:text-sm text-ink focus:ring-2 focus:ring-maroon/25 focus:border-maroon focus:outline-none"
+                  className="w-full px-3.5 py-2.5 min-h-[44px] rounded-xl border border-beige text-base lg:text-sm text-ink focus:ring-2 focus:ring-brown/25 focus:border-brown focus:outline-none"
                 />
               </div>
 
@@ -630,7 +630,7 @@ export default function WebsiteHeroPage() {
                   onChange={(e) => setFormData((p) => ({ ...p, subheadline: e.target.value }))}
                   placeholder="e.g. Handcrafted cholis, gowns & Indo-Western sarees"
                   maxLength={400}
-                  className="w-full px-3.5 py-2.5 min-h-[44px] rounded-xl border border-sand text-base lg:text-sm text-ink focus:ring-2 focus:ring-maroon/25 focus:border-maroon focus:outline-none"
+                  className="w-full px-3.5 py-2.5 min-h-[44px] rounded-xl border border-beige text-base lg:text-sm text-ink focus:ring-2 focus:ring-brown/25 focus:border-brown focus:outline-none"
                 />
               </div>
 
@@ -644,7 +644,7 @@ export default function WebsiteHeroPage() {
                     onChange={(e) => setFormData((p) => ({ ...p, cta_label: e.target.value }))}
                     placeholder="e.g. Explore Collection"
                     maxLength={80}
-                    className="w-full px-3.5 py-2.5 min-h-[44px] rounded-xl border border-sand text-base lg:text-sm text-ink focus:ring-2 focus:ring-maroon/25 focus:border-maroon focus:outline-none"
+                    className="w-full px-3.5 py-2.5 min-h-[44px] rounded-xl border border-beige text-base lg:text-sm text-ink focus:ring-2 focus:ring-brown/25 focus:border-brown focus:outline-none"
                   />
                 </div>
 
@@ -659,7 +659,7 @@ export default function WebsiteHeroPage() {
                         link_value: '',
                       }))
                     }
-                    className="w-full px-3.5 py-2.5 min-h-[44px] rounded-xl border border-sand text-base lg:text-sm bg-surface text-ink focus:ring-2 focus:ring-maroon/25 focus:border-maroon focus:outline-none"
+                    className="w-full px-3.5 py-2.5 min-h-[44px] rounded-xl border border-beige text-base lg:text-sm bg-surface text-ink focus:ring-2 focus:ring-brown/25 focus:border-brown focus:outline-none"
                   >
                     {LINK_TYPE_OPTIONS.map((opt) => (
                       <option key={opt.value} value={opt.value}>
@@ -678,7 +678,7 @@ export default function WebsiteHeroPage() {
                   <select
                     value={formData.link_value}
                     onChange={(e) => setFormData((p) => ({ ...p, link_value: e.target.value }))}
-                    className="w-full px-3.5 py-2.5 min-h-[44px] rounded-xl border border-sand text-base lg:text-sm bg-surface text-ink"
+                    className="w-full px-3.5 py-2.5 min-h-[44px] rounded-xl border border-beige text-base lg:text-sm bg-surface text-ink"
                   >
                     <option value="">-- Choose Category --</option>
                     {categories.map((cat) => (
@@ -698,7 +698,7 @@ export default function WebsiteHeroPage() {
                   <select
                     value={formData.link_value}
                     onChange={(e) => setFormData((p) => ({ ...p, link_value: e.target.value }))}
-                    className="w-full px-3.5 py-2.5 min-h-[44px] rounded-xl border border-sand text-base lg:text-sm bg-surface text-ink"
+                    className="w-full px-3.5 py-2.5 min-h-[44px] rounded-xl border border-beige text-base lg:text-sm bg-surface text-ink"
                   >
                     <option value="">-- Choose Garment --</option>
                     {pieceOptions.map((pc) => (
@@ -718,7 +718,7 @@ export default function WebsiteHeroPage() {
                     value={formData.link_value}
                     onChange={(e) => setFormData((p) => ({ ...p, link_value: e.target.value }))}
                     placeholder="/catalogue?listingType=sale or https://..."
-                    className="w-full px-3.5 py-2.5 min-h-[44px] rounded-xl border border-sand text-base lg:text-sm text-ink"
+                    className="w-full px-3.5 py-2.5 min-h-[44px] rounded-xl border border-beige text-base lg:text-sm text-ink"
                   />
                 </div>
               )}
@@ -733,7 +733,7 @@ export default function WebsiteHeroPage() {
                     type="datetime-local"
                     value={formData.starts_at}
                     onChange={(e) => setFormData((p) => ({ ...p, starts_at: e.target.value }))}
-                    className="w-full px-3.5 py-2.5 min-h-[44px] rounded-xl border border-sand text-base lg:text-sm text-ink"
+                    className="w-full px-3.5 py-2.5 min-h-[44px] rounded-xl border border-beige text-base lg:text-sm text-ink"
                   />
                 </div>
                 <div>
@@ -744,7 +744,7 @@ export default function WebsiteHeroPage() {
                     type="datetime-local"
                     value={formData.ends_at}
                     onChange={(e) => setFormData((p) => ({ ...p, ends_at: e.target.value }))}
-                    className="w-full px-3.5 py-2.5 min-h-[44px] rounded-xl border border-sand text-base lg:text-sm text-ink"
+                    className="w-full px-3.5 py-2.5 min-h-[44px] rounded-xl border border-beige text-base lg:text-sm text-ink"
                   />
                 </div>
               </div>
@@ -754,7 +754,7 @@ export default function WebsiteHeroPage() {
                   type="checkbox"
                   checked={formData.is_active}
                   onChange={(e) => setFormData((p) => ({ ...p, is_active: e.target.checked }))}
-                  className="w-5 h-5 accent-maroon rounded cursor-pointer"
+                  className="w-5 h-5 accent-brown rounded cursor-pointer"
                 />
                 <span className="text-sm font-semibold text-ink">
                   Banner Active (shown during schedule window)
@@ -764,7 +764,7 @@ export default function WebsiteHeroPage() {
 
             {/* Live Banner Preview */}
             <div className="lg:col-span-5 space-y-2.5">
-              <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-gold-dark">
+              <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-brown-mid">
                 <Eye className="w-4 h-4" />
               <span>
                 {formData.placement !== 'homepage'
@@ -773,7 +773,7 @@ export default function WebsiteHeroPage() {
               </span>
             </div>
             {formData.placement !== 'homepage' ? (
-              <div className="relative rounded-2xl overflow-hidden border border-sand bg-maroon-deep shadow-md">
+              <div className="relative rounded-2xl overflow-hidden border border-beige bg-brown shadow-md">
                 <div className="absolute top-0 inset-x-0 z-10 px-4 py-2 bg-gradient-to-b from-black/55 to-transparent flex items-center justify-between text-[11px] font-semibold text-white/90">
                   <span>{SHOP_CONFIG.name}</span>
                   <span>Transparent Navbar Area</span>
@@ -785,13 +785,13 @@ export default function WebsiteHeroPage() {
                     className="w-full h-auto block"
                   />
                 ) : (
-                  <div className="aspect-[16/6] flex items-center justify-center text-xs text-ivory/75">
+                  <div className="aspect-[16/6] flex items-center justify-center text-xs text-cream/75">
                     Upload a desktop banner image to preview
                   </div>
                 )}
               </div>
             ) : (
-                <div className="relative aspect-[16/10] w-full rounded-2xl overflow-hidden border border-sand bg-maroon-deep shadow-md flex items-end">
+                <div className="relative aspect-[16/10] w-full rounded-2xl overflow-hidden border border-beige bg-brown shadow-md flex items-end">
                   {formData.image_url && (
                     <img
                       src={photoUrl(formData.image_url, 900)}
@@ -801,20 +801,20 @@ export default function WebsiteHeroPage() {
                   )}
                   {/* Gradient contrast overlay */}
                   <div className="absolute inset-0 bg-gradient-to-t from-[#2B1D14] via-[#4A2E1F]/70 to-[#2B1D14]/20" />
-                  <div className="relative z-10 p-5 sm:p-6 space-y-2 text-ivory max-w-md">
-                    <span className="inline-block text-[10px] font-bold uppercase tracking-[0.2em] text-gold-light">
+                  <div className="relative z-10 p-5 sm:p-6 space-y-2 text-cream max-w-md">
+                    <span className="inline-block text-[10px] font-bold uppercase tracking-[0.2em] text-beige">
                       {SHOP_CONFIG.name} Showcase
                     </span>
                     <h3 className="font-display text-2xl sm:text-3xl font-bold leading-tight text-white">
                       {formData.headline.trim() || 'Your Hero Headline'}
                     </h3>
                     {formData.subheadline.trim() && (
-                      <p className="text-xs sm:text-sm text-ivory/90 line-clamp-2">
+                      <p className="text-xs sm:text-sm text-cream/90 line-clamp-2">
                         {formData.subheadline.trim()}
                       </p>
                     )}
                     {formData.cta_label.trim() && (
-                      <span className="inline-flex items-center mt-2 px-4 py-1.5 rounded-lg bg-gold-light text-ink text-xs font-bold shadow">
+                      <span className="inline-flex items-center mt-2 px-4 py-1.5 rounded-lg bg-beige text-ink text-xs font-bold shadow">
                         {formData.cta_label.trim()} &rarr;
                       </span>
                     )}
@@ -824,18 +824,18 @@ export default function WebsiteHeroPage() {
             </div>
           </div>
 
-          <div className="pt-4 border-t border-sand flex flex-col-reverse sm:flex-row justify-end gap-3">
+          <div className="pt-4 border-t border-beige flex flex-col-reverse sm:flex-row justify-end gap-3">
             <button
               type="button"
               onClick={() => setFormOpen(false)}
-              className="w-full sm:w-auto px-5 py-2.5 min-h-[44px] rounded-xl border border-sand text-sm font-semibold text-ink hover:bg-ivory-soft cursor-pointer"
+              className="w-full sm:w-auto px-5 py-2.5 min-h-[44px] rounded-xl border border-beige text-sm font-semibold text-ink hover:bg-beige/40 cursor-pointer"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={saving || uploadingDesktop || uploadingMobile}
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-2.5 min-h-[44px] rounded-xl bg-maroon hover:bg-maroon-hover text-white font-semibold text-sm disabled:opacity-50 cursor-pointer"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-2.5 min-h-[44px] rounded-xl bg-brown hover:bg-brown-mid text-white font-semibold text-sm disabled:opacity-50 cursor-pointer"
             >
               {saving && <Loader2 className="w-4 h-4 animate-spin" />}
               {editingId ? 'Save Changes' : 'Create Banner'}
@@ -852,8 +852,8 @@ export default function WebsiteHeroPage() {
             onClick={() => setPlacementFilter('ALL')}
             className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold border transition-colors cursor-pointer ${
               placementFilter === 'ALL'
-                ? 'bg-maroon text-white border-maroon'
-                : 'bg-surface text-ink-muted border-sand hover:border-maroon hover:text-maroon'
+                ? 'bg-brown text-white border-brown'
+                : 'bg-surface text-ink-muted border-beige hover:border-brown hover:text-brown'
             }`}
           >
             All Pages ({slides.length})
@@ -868,8 +868,8 @@ export default function WebsiteHeroPage() {
                 onClick={() => setPlacementFilter(opt.value)}
                 className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold border transition-colors cursor-pointer ${
                   placementFilter === opt.value
-                    ? 'bg-maroon text-white border-maroon'
-                    : 'bg-surface text-ink-muted border-sand hover:border-maroon hover:text-maroon'
+                    ? 'bg-brown text-white border-brown'
+                    : 'bg-surface text-ink-muted border-beige hover:border-brown hover:text-brown'
                 }`}
               >
                 {opt.label} ({count})
@@ -882,12 +882,12 @@ export default function WebsiteHeroPage() {
       {/* Existing Slides List */}
       {loading ? (
         <div className="py-16 text-center">
-          <RefreshCw className="w-8 h-8 animate-spin text-maroon mx-auto mb-3" />
+          <RefreshCw className="w-8 h-8 animate-spin text-brown mx-auto mb-3" />
           <p className="text-sm text-ink-muted">Loading hero banners...</p>
         </div>
       ) : filteredSlides.length === 0 ? (
-        <div className="bg-surface rounded-xl border border-sand p-10 text-center max-w-lg mx-auto">
-          <div className="w-12 h-12 rounded-full bg-maroon-light text-maroon flex items-center justify-center mx-auto mb-3">
+        <div className="bg-surface rounded-xl border border-beige p-10 text-center max-w-lg mx-auto">
+          <div className="w-12 h-12 rounded-full bg-cream text-brown flex items-center justify-center mx-auto mb-3">
             <Images className="w-6 h-6" />
           </div>
           <h3 className="font-display text-xl font-bold text-ink">No hero banners yet</h3>
@@ -898,7 +898,7 @@ export default function WebsiteHeroPage() {
             <button
               type="button"
               onClick={openCreateForm}
-              className="inline-flex items-center gap-2 px-5 py-2.5 min-h-[44px] bg-maroon hover:bg-maroon-hover text-white text-sm font-semibold rounded-xl cursor-pointer"
+              className="inline-flex items-center gap-2 px-5 py-2.5 min-h-[44px] bg-brown hover:bg-brown-mid text-white text-sm font-semibold rounded-xl cursor-pointer"
             >
               <Plus className="w-4 h-4" /> Add First Hero Banner
             </button>
@@ -909,9 +909,9 @@ export default function WebsiteHeroPage() {
           {filteredSlides.map((slide, idx) => (
             <div
               key={slide.id}
-              className="bg-surface rounded-xl border border-sand p-4 shadow-sm flex flex-col md:flex-row md:items-center gap-4"
+              className="bg-surface rounded-xl border border-beige p-4 shadow-sm flex flex-col md:flex-row md:items-center gap-4"
             >
-              <div className="relative w-full md:w-48 aspect-[16/9] rounded-lg overflow-hidden border border-sand bg-maroon-deep flex-shrink-0">
+              <div className="relative w-full md:w-48 aspect-[16/9] rounded-lg overflow-hidden border border-beige bg-brown flex-shrink-0">
                 {slide.image_url && (
                   <img
                     src={photoUrl(slide.image_url, 480)}
@@ -932,8 +932,8 @@ export default function WebsiteHeroPage() {
                   <span
                     className={`px-2 py-0.5 rounded-full text-[11px] font-semibold border ${
                       (slide.placement || 'homepage') !== 'homepage'
-                        ? 'bg-maroon-light text-maroon border-maroon-border'
-                        : 'bg-gold-light text-ink border-gold/50'
+                        ? 'bg-cream text-brown border-tan'
+                        : 'bg-beige text-ink border-tan/50'
                     }`}
                   >
                     {getPlacementLabel(slide.placement || 'homepage')}
@@ -941,8 +941,8 @@ export default function WebsiteHeroPage() {
                   <span
                     className={`px-2 py-0.5 rounded-full text-[11px] font-bold border ${
                       slide.is_active
-                        ? 'bg-emerald-50 text-emerald-800 border-emerald-200'
-                        : 'bg-ivory-soft text-ink-muted border-sand'
+                        ? 'bg-cream text-brown border-tan'
+                        : 'bg-beige/40 text-ink-muted border-beige'
                     }`}
                   >
                     {slide.is_active ? 'Active' : 'Paused'}
@@ -977,7 +977,7 @@ export default function WebsiteHeroPage() {
                   type="button"
                   onClick={() => handleMove(idx, -1)}
                   disabled={idx === 0 || actionBusyId === slide.id}
-                  className="p-2 min-w-[44px] min-h-[44px] rounded-lg border border-sand hover:bg-ivory-soft disabled:opacity-40 cursor-pointer flex items-center justify-center"
+                  className="p-2 min-w-[44px] min-h-[44px] rounded-lg border border-beige hover:bg-beige/40 disabled:opacity-40 cursor-pointer flex items-center justify-center"
                   title="Move up"
                   aria-label="Move slide up"
                 >
@@ -987,7 +987,7 @@ export default function WebsiteHeroPage() {
                   type="button"
                   onClick={() => handleMove(idx, 1)}
                   disabled={idx === slides.length - 1 || actionBusyId === slide.id}
-                  className="p-2 min-w-[44px] min-h-[44px] rounded-lg border border-sand hover:bg-ivory-soft disabled:opacity-40 cursor-pointer flex items-center justify-center"
+                  className="p-2 min-w-[44px] min-h-[44px] rounded-lg border border-beige hover:bg-beige/40 disabled:opacity-40 cursor-pointer flex items-center justify-center"
                   title="Move down"
                   aria-label="Move slide down"
                 >
@@ -997,14 +997,14 @@ export default function WebsiteHeroPage() {
                   type="button"
                   onClick={() => handleToggleActive(slide)}
                   disabled={actionBusyId === slide.id}
-                  className="px-3.5 py-2 min-h-[44px] rounded-lg border border-sand text-xs font-semibold hover:bg-ivory-soft cursor-pointer"
+                  className="px-3.5 py-2 min-h-[44px] rounded-lg border border-beige text-xs font-semibold hover:bg-beige/40 cursor-pointer"
                 >
                   {slide.is_active ? 'Pause' : 'Activate'}
                 </button>
                 <button
                   type="button"
                   onClick={() => openEditForm(slide)}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[44px] rounded-lg border border-sand text-xs font-semibold text-ink hover:border-maroon hover:text-maroon cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[44px] rounded-lg border border-beige text-xs font-semibold text-ink hover:border-brown hover:text-brown cursor-pointer"
                 >
                   <Edit3 className="w-3.5 h-3.5" /> Edit
                 </button>
@@ -1014,14 +1014,14 @@ export default function WebsiteHeroPage() {
                       type="button"
                       onClick={() => handleDelete(slide.id)}
                       disabled={actionBusyId === slide.id}
-                      className="px-3.5 py-2 min-h-[44px] rounded-lg bg-maroon-deep hover:bg-maroon text-white text-xs font-semibold cursor-pointer"
+                      className="px-3.5 py-2 min-h-[44px] rounded-lg bg-brown hover:bg-brown text-white text-xs font-semibold cursor-pointer"
                     >
                       Confirm Delete
                     </button>
                     <button
                       type="button"
                       onClick={() => setConfirmDeleteId(null)}
-                      className="px-3 py-2 min-h-[44px] rounded-lg border border-sand text-xs font-semibold cursor-pointer"
+                      className="px-3 py-2 min-h-[44px] rounded-lg border border-beige text-xs font-semibold cursor-pointer"
                     >
                       Cancel
                     </button>
@@ -1030,7 +1030,7 @@ export default function WebsiteHeroPage() {
                   <button
                     type="button"
                     onClick={() => setConfirmDeleteId(slide.id)}
-                    className="p-2 min-w-[44px] min-h-[44px] rounded-lg border border-maroon/35 bg-ivory-soft text-maroon hover:bg-sand/60 cursor-pointer flex items-center justify-center"
+                    className="p-2 min-w-[44px] min-h-[44px] rounded-lg border border-brown/35 bg-beige/40 text-brown hover:bg-beige/60 cursor-pointer flex items-center justify-center"
                     aria-label="Delete slide"
                   >
                     <Trash2 className="w-4 h-4" />

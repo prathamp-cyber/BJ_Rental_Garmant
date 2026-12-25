@@ -40,9 +40,9 @@ export default class SectionErrorBoundary extends Component {
         <section className="py-8 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
           <div
             role="alert"
-            className="bg-surface border border-sand rounded-2xl p-6 text-center max-w-lg mx-auto space-y-3 shadow-xs"
+            className="bg-surface border border-beige rounded-2xl p-6 text-center max-w-lg mx-auto space-y-3 shadow-xs"
           >
-            <div className="w-10 h-10 rounded-full bg-ivory-soft text-maroon flex items-center justify-center mx-auto border border-maroon/35">
+            <div className="w-10 h-10 rounded-full bg-beige/40 text-brown flex items-center justify-center mx-auto border border-brown/35">
               <AlertCircle className="w-5 h-5" />
             </div>
             <h2 className="font-display text-lg font-bold text-ink">
@@ -55,7 +55,7 @@ export default class SectionErrorBoundary extends Component {
             <button
               type="button"
               onClick={this.handleRetry}
-              className="inline-flex items-center gap-2 px-4 py-2 min-h-[44px] rounded-xl bg-maroon hover:bg-maroon-hover text-white text-xs font-semibold cursor-pointer"
+              className="inline-flex items-center gap-2 px-4 py-2 min-h-[44px] rounded-xl bg-brown hover:bg-brown-mid text-white text-xs font-semibold cursor-pointer"
             >
               <RefreshCw className="w-3.5 h-3.5" />
               Try again

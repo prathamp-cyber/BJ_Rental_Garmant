@@ -7,10 +7,10 @@ export function TransactionKindBadge({ kind }) {
     <span
       className={`inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold border ${
         isSale
-          ? 'bg-maroon-light text-maroon border-maroon-border'
+          ? 'bg-beige text-ink border-tan'
           : isMixed
-            ? 'bg-amber-50 text-gold-dark border-gold/60'
-            : 'bg-gold-light text-ink border-gold/50'
+            ? 'bg-beige/70 text-brown-mid border-tan'
+            : 'bg-cream text-brown border-tan/50'
       }`}
     >
       {isSale ? 'Sale' : isMixed ? 'Rent + Buy' : 'Rental'}
@@ -22,15 +22,15 @@ export default function BookingStatusBadge({ kind = 'rent', status, overdueDays 
   if (kind === 'sale') {
     if (status === 'cancelled') {
       return (
-        <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-ivory-soft text-ink-muted border border-sand">
+        <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-beige/40 text-ink-muted border border-tan/40">
           <span className="w-1.5 h-1.5 rounded-full bg-ink-muted" />
           Cancelled
         </span>
       )
     }
     return (
-      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200">
-        <span className="w-1.5 h-1.5 rounded-full bg-emerald-600" />
+      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-cream text-brown border border-tan">
+        <span className="w-1.5 h-1.5 rounded-full bg-brown" />
         Sold
       </span>
     )
@@ -38,8 +38,8 @@ export default function BookingStatusBadge({ kind = 'rent', status, overdueDays 
 
   if (status === 'active' && Number(overdueDays) > 0) {
     return (
-      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold bg-maroon text-white border border-maroon-deep">
-        <span className="w-1.5 h-1.5 rounded-full bg-gold-light" />
+      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold bg-brown text-white border border-ink">
+        <span className="w-1.5 h-1.5 rounded-full bg-beige" />
         Overdue ({overdueDays}d)
       </span>
     )
@@ -47,8 +47,8 @@ export default function BookingStatusBadge({ kind = 'rent', status, overdueDays 
 
   if (status === 'active') {
     return (
-      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-50 text-amber-900 border border-amber-200">
-        <span className="w-1.5 h-1.5 rounded-full bg-amber-600" />
+      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-beige text-ink border border-tan">
+        <span className="w-1.5 h-1.5 rounded-full bg-brown-mid" />
         Active Rental
       </span>
     )
@@ -56,8 +56,8 @@ export default function BookingStatusBadge({ kind = 'rent', status, overdueDays 
 
   if (status === 'reserved') {
     return (
-      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-sky-50 text-sky-900 border border-sky-200">
-        <span className="w-1.5 h-1.5 rounded-full bg-sky-600" />
+      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-beige/70 text-brown border border-tan">
+        <span className="w-1.5 h-1.5 rounded-full bg-brown" />
         Reserved
       </span>
     )
@@ -65,15 +65,15 @@ export default function BookingStatusBadge({ kind = 'rent', status, overdueDays 
 
   if (status === 'returned') {
     return (
-      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200">
-        <span className="w-1.5 h-1.5 rounded-full bg-emerald-600" />
+      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-cream text-brown border border-tan">
+        <span className="w-1.5 h-1.5 rounded-full bg-brown" />
         Returned
       </span>
     )
   }
 
   return (
-    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-ivory-soft text-ink-muted border border-sand">
+    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-beige/40 text-ink-muted border border-tan/40">
       <span className="w-1.5 h-1.5 rounded-full bg-ink-muted" />
       Cancelled
     </span>

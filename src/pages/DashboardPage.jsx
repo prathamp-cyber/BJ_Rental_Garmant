@@ -100,7 +100,7 @@ export default function DashboardPage() {
       {/* Greeting Header */}
       <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
         <div>
-          <p className="text-xs font-medium text-gold-dark mb-1">
+          <p className="text-xs font-medium text-brown-mid mb-1">
             {[SHOP_CONFIG.city, SHOP_CONFIG.instagram].filter(Boolean).join(' · ')}
           </p>
           <h1 className="font-sans text-2xl sm:text-3xl font-semibold text-ink tracking-tight">
@@ -113,29 +113,29 @@ export default function DashboardPage() {
         <div className="flex flex-wrap items-center gap-2.5 self-start lg:self-auto">
           <Link
             to="/admin/new-entry"
-            className="inline-flex items-center justify-center gap-2 px-5 py-2.5 min-h-[44px] bg-maroon hover:bg-maroon-hover text-white font-semibold text-sm rounded-xl shadow-sm transition-colors"
+            className="inline-flex items-center justify-center gap-2 px-5 py-2.5 min-h-[44px] bg-brown hover:bg-brown-mid text-white font-semibold text-sm rounded-xl shadow-sm transition-colors"
           >
             <Plus className="w-4 h-4" />
             New Entry
           </Link>
           <Link
             to="/admin/find-entry"
-            className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 min-h-[44px] bg-ivory-soft hover:bg-sand/60 border border-maroon/40 text-ink font-semibold text-sm rounded-xl shadow-xs transition-colors"
+            className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 min-h-[44px] bg-beige/40 hover:bg-beige/60 border border-brown/40 text-ink font-semibold text-sm rounded-xl shadow-xs transition-colors"
           >
             Find Entry
           </Link>
           <Link
             to="/admin/bookings"
-            className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 min-h-[44px] bg-gold-light hover:bg-gold/25 border border-gold/50 text-ink font-semibold text-sm rounded-xl shadow-xs transition-colors"
+            className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 min-h-[44px] bg-beige hover:bg-tan/25 border border-tan/50 text-ink font-semibold text-sm rounded-xl shadow-xs transition-colors"
           >
             All Bills
           </Link>
           <button
             onClick={fetchDashboardData}
             disabled={loading}
-            className="inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[44px] bg-surface hover:bg-ivory-soft border border-sand text-ink font-semibold text-sm rounded-xl shadow-sm transition-colors disabled:opacity-50 cursor-pointer"
+            className="inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[44px] bg-surface hover:bg-beige/40 border border-beige text-ink font-semibold text-sm rounded-xl shadow-sm transition-colors disabled:opacity-50 cursor-pointer"
           >
-            <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin text-maroon' : 'text-ink-muted'}`} />
+            <RefreshCw className={`w-4 h-4 ${loading ? 'animate-spin text-brown' : 'text-ink-muted'}`} />
             Refresh
           </button>
         </div>
@@ -143,12 +143,12 @@ export default function DashboardPage() {
 
       {/* Top-level Error Banner */}
       {error && (
-        <div className="bg-ivory-soft border border-maroon/40 text-ink p-4 rounded-xl flex items-center gap-3">
-          <AlertCircle className="w-5 h-5 text-maroon flex-shrink-0" />
+        <div className="bg-beige/40 border border-brown/40 text-ink p-4 rounded-xl flex items-center gap-3">
+          <AlertCircle className="w-5 h-5 text-brown flex-shrink-0" />
           <div className="flex-1 text-sm font-medium">{error}</div>
           <button
             onClick={fetchDashboardData}
-            className="px-4 py-2 min-h-[44px] bg-surface border border-sand hover:bg-ivory text-ink font-semibold text-xs rounded-lg transition-colors cursor-pointer"
+            className="px-4 py-2 min-h-[44px] bg-surface border border-beige hover:bg-cream text-ink font-semibold text-xs rounded-lg transition-colors cursor-pointer"
           >
             Retry
           </button>
@@ -161,16 +161,16 @@ export default function DashboardPage() {
         <Link
           to="/admin/inventory"
           aria-label="View all pieces"
-          className="bg-surface p-5 rounded-xl border border-sand shadow-sm flex items-center justify-between gap-3 cursor-pointer hover:border-maroon/40 hover:shadow-md hover:-translate-y-0.5 transition-all group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-maroon focus-visible:ring-offset-2"
+          className="bg-surface p-5 rounded-xl border border-beige shadow-sm flex items-center justify-between gap-3 cursor-pointer hover:border-brown/40 hover:shadow-md hover:-translate-y-0.5 transition-all group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brown focus-visible:ring-offset-2"
         >
           <div className="min-w-0">
             <span className="text-xs font-semibold text-ink-muted uppercase tracking-wider block">Pieces</span>
             <div className="text-2xl font-extrabold text-ink mt-1">
-              {loading ? <span className="text-sand">...</span> : error ? <span className="text-ink-muted">—</span> : stats.totalPieces ?? 0}
+              {loading ? <span className="text-beige">...</span> : error ? <span className="text-ink-muted">—</span> : stats.totalPieces ?? 0}
             </div>
             <span className="text-[11px] text-ink-muted mt-0.5 block">Total collection pieces</span>
           </div>
-          <div className="p-3 rounded-xl bg-maroon-light text-maroon border border-maroon-border flex-shrink-0 transition-colors group-hover:bg-maroon group-hover:text-white">
+          <div className="p-3 rounded-xl bg-cream text-brown border border-tan flex-shrink-0 transition-colors group-hover:bg-brown group-hover:text-white">
             <Shirt className="w-6 h-6" />
           </div>
         </Link>
@@ -179,16 +179,16 @@ export default function DashboardPage() {
         <Link
           to="/admin/inventory?status=available"
           aria-label="View available pieces"
-          className="bg-surface p-5 rounded-xl border border-sand shadow-sm flex items-center justify-between gap-3 cursor-pointer hover:border-emerald-400 hover:shadow-md hover:-translate-y-0.5 transition-all group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-maroon focus-visible:ring-offset-2"
+          className="bg-surface p-5 rounded-xl border border-beige shadow-sm flex items-center justify-between gap-3 cursor-pointer hover:border-tan hover:shadow-md hover:-translate-y-0.5 transition-all group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brown focus-visible:ring-offset-2"
         >
           <div className="min-w-0">
             <span className="text-xs font-semibold text-ink-muted uppercase tracking-wider block">Available now</span>
-            <div className="text-2xl font-extrabold text-emerald-800 mt-1">
-              {loading ? <span className="text-sand">...</span> : error ? <span className="text-ink-muted">—</span> : stats.availablePieces ?? 0}
+            <div className="text-2xl font-extrabold text-brown mt-1">
+              {loading ? <span className="text-beige">...</span> : error ? <span className="text-ink-muted">—</span> : stats.availablePieces ?? 0}
             </div>
-            <span className="text-[11px] text-emerald-800/80 mt-0.5 block font-medium">Ready for sale or rent</span>
+            <span className="text-[11px] text-brown/80 mt-0.5 block font-medium">Ready for sale or rent</span>
           </div>
-          <div className="p-3 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-200 flex-shrink-0 transition-colors group-hover:bg-emerald-700 group-hover:text-white">
+          <div className="p-3 rounded-xl bg-cream text-brown border border-tan flex-shrink-0 transition-colors group-hover:bg-brown group-hover:text-white">
             <CheckCircle2 className="w-6 h-6" />
           </div>
         </Link>
@@ -197,18 +197,18 @@ export default function DashboardPage() {
         <Link
           to="/admin/bookings?kind=rent&status=ACTIVE"
           aria-label="View active rentals"
-          className="bg-surface p-5 rounded-xl border border-sand shadow-sm flex items-center justify-between gap-3 cursor-pointer hover:border-gold hover:shadow-md hover:-translate-y-0.5 transition-all group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-maroon focus-visible:ring-offset-2"
+          className="bg-surface p-5 rounded-xl border border-beige shadow-sm flex items-center justify-between gap-3 cursor-pointer hover:border-tan hover:shadow-md hover:-translate-y-0.5 transition-all group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brown focus-visible:ring-offset-2"
         >
           <div className="min-w-0">
             <span className="text-xs font-semibold text-ink-muted uppercase tracking-wider block">Active rentals</span>
             <div className="text-2xl font-extrabold text-ink mt-1">
-              {loading ? <span className="text-sand">...</span> : error ? <span className="text-ink-muted">—</span> : stats.activeRentals ?? 0}
+              {loading ? <span className="text-beige">...</span> : error ? <span className="text-ink-muted">—</span> : stats.activeRentals ?? 0}
             </div>
             <span className="text-[11px] text-ink-muted mt-0.5 block font-medium">
               {upcomingPickups > 0 ? `${upcomingPickups} pickup${upcomingPickups === 1 ? '' : 's'} in 7d` : 'Reserved or out with client'}
             </span>
           </div>
-          <div className="p-3 rounded-xl bg-gold-light text-ink border border-gold/50 flex-shrink-0 transition-colors group-hover:bg-gold group-hover:text-ink">
+          <div className="p-3 rounded-xl bg-beige text-ink border border-tan/50 flex-shrink-0 transition-colors group-hover:bg-tan group-hover:text-ink">
             <CalendarClock className="w-6 h-6" />
           </div>
         </Link>
@@ -217,18 +217,18 @@ export default function DashboardPage() {
         <Link
           to="/admin/bookings?kind=rent&status=OVERDUE"
           aria-label="View overdue rentals"
-          className={`bg-surface p-5 rounded-xl border shadow-sm flex items-center justify-between gap-3 cursor-pointer hover:shadow-md hover:-translate-y-0.5 transition-all group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-maroon focus-visible:ring-offset-2 ${!loading && !error && overdueCount > 0 ? 'border-maroon bg-ivory-soft hover:border-maroon-hover' : 'border-sand hover:border-maroon/40'}`}
+          className={`bg-surface p-5 rounded-xl border shadow-sm flex items-center justify-between gap-3 cursor-pointer hover:shadow-md hover:-translate-y-0.5 transition-all group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brown focus-visible:ring-offset-2 ${!loading && !error && overdueCount > 0 ? 'border-brown bg-beige/40 hover:border-brown-mid' : 'border-beige hover:border-brown/40'}`}
         >
           <div className="min-w-0">
             <span className="text-xs font-semibold text-ink-muted uppercase tracking-wider block">Overdue rentals</span>
-            <div className={`text-2xl font-extrabold mt-1 ${!error && overdueCount > 0 ? 'text-maroon-deep' : 'text-emerald-800'}`}>
-              {loading ? <span className="text-sand">...</span> : error ? <span className="text-ink-muted">—</span> : overdueCount}
+            <div className={`text-2xl font-extrabold mt-1 ${!error && overdueCount > 0 ? 'text-ink' : 'text-brown'}`}>
+              {loading ? <span className="text-beige">...</span> : error ? <span className="text-ink-muted">—</span> : overdueCount}
             </div>
-            <span className={`text-[11px] mt-0.5 block font-medium ${!error && overdueCount > 0 ? 'text-maroon' : 'text-emerald-800/80'}`}>
+            <span className={`text-[11px] mt-0.5 block font-medium ${!error && overdueCount > 0 ? 'text-brown' : 'text-brown/80'}`}>
               {error ? 'Unable to check' : overdueCount > 0 ? 'Follow up on return' : 'All rentals on time'}
             </span>
           </div>
-          <div className={`p-3 rounded-xl border flex-shrink-0 transition-colors ${!error && overdueCount > 0 ? 'bg-maroon text-white border-maroon-deep group-hover:bg-maroon-hover' : 'bg-emerald-50 text-emerald-800 border-emerald-200 group-hover:bg-emerald-700 group-hover:text-white'}`}>
+          <div className={`p-3 rounded-xl border flex-shrink-0 transition-colors ${!error && overdueCount > 0 ? 'bg-brown text-white border-ink group-hover:bg-brown-mid' : 'bg-cream text-brown border-tan group-hover:bg-brown group-hover:text-white'}`}>
             <AlertTriangle className="w-6 h-6" />
           </div>
         </Link>
@@ -237,18 +237,18 @@ export default function DashboardPage() {
         <Link
           to="/admin/bookings?kind=sale&period=this_month"
           aria-label="View sales this month"
-          className="bg-surface p-5 rounded-xl border border-sand shadow-sm flex items-center justify-between gap-3 cursor-pointer hover:border-maroon/40 hover:shadow-md hover:-translate-y-0.5 transition-all group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-maroon focus-visible:ring-offset-2"
+          className="bg-surface p-5 rounded-xl border border-beige shadow-sm flex items-center justify-between gap-3 cursor-pointer hover:border-brown/40 hover:shadow-md hover:-translate-y-0.5 transition-all group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brown focus-visible:ring-offset-2"
         >
           <div className="min-w-0">
             <span className="text-xs font-semibold text-ink-muted uppercase tracking-wider block">Sales this month</span>
             <div className="text-2xl font-extrabold text-ink mt-1">
-              {loading ? <span className="text-sand">...</span> : error ? <span className="text-ink-muted">—</span> : stats.salesThisMonth ?? 0}
+              {loading ? <span className="text-beige">...</span> : error ? <span className="text-ink-muted">—</span> : stats.salesThisMonth ?? 0}
             </div>
-            <span className="text-[11px] text-gold-dark mt-0.5 block font-semibold">
+            <span className="text-[11px] text-brown-mid mt-0.5 block font-semibold">
               {loading ? '...' : error ? '—' : `${formatRupees(stats.salesAmountThisMonth)} billed`}
             </span>
           </div>
-          <div className="p-3 rounded-xl bg-ivory-soft text-maroon border border-sand flex-shrink-0 transition-colors group-hover:bg-maroon group-hover:text-white">
+          <div className="p-3 rounded-xl bg-beige/40 text-brown border border-beige flex-shrink-0 transition-colors group-hover:bg-brown group-hover:text-white">
             <ShoppingBag className="w-6 h-6" />
           </div>
         </Link>
@@ -257,18 +257,18 @@ export default function DashboardPage() {
         <Link
           to="/admin/bookings?kind=rent&deposit=held"
           aria-label="View rentals with deposits held"
-          className="bg-surface p-5 rounded-xl border border-sand shadow-sm flex items-center justify-between gap-3 cursor-pointer hover:border-gold hover:shadow-md hover:-translate-y-0.5 transition-all group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-maroon focus-visible:ring-offset-2"
+          className="bg-surface p-5 rounded-xl border border-beige shadow-sm flex items-center justify-between gap-3 cursor-pointer hover:border-tan hover:shadow-md hover:-translate-y-0.5 transition-all group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brown focus-visible:ring-offset-2"
         >
           <div className="min-w-0">
             <span className="text-xs font-semibold text-ink-muted uppercase tracking-wider block">Deposits held</span>
             <div className="text-2xl font-extrabold text-ink mt-1">
-              {loading ? <span className="text-sand">...</span> : error ? <span className="text-ink-muted">—</span> : formatRupees(stats.depositsHeld)}
+              {loading ? <span className="text-beige">...</span> : error ? <span className="text-ink-muted">—</span> : formatRupees(stats.depositsHeld)}
             </div>
             <span className="text-[11px] text-ink-muted mt-0.5 block font-medium">
               Refundable security held
             </span>
           </div>
-          <div className="p-3 rounded-xl bg-gold-light text-ink border border-gold/50 flex-shrink-0 transition-colors group-hover:bg-gold group-hover:text-ink">
+          <div className="p-3 rounded-xl bg-beige text-ink border border-tan/50 flex-shrink-0 transition-colors group-hover:bg-tan group-hover:text-ink">
             <ShieldCheck className="w-6 h-6" />
           </div>
         </Link>
@@ -277,20 +277,20 @@ export default function DashboardPage() {
         <Link
           to="/admin/website/enquiries?status=new"
           aria-label="View new enquiries"
-          className="bg-surface p-5 rounded-xl border border-sand shadow-sm flex items-center justify-between gap-3 cursor-pointer hover:border-maroon/40 hover:shadow-md hover:-translate-y-0.5 transition-all group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-maroon focus-visible:ring-offset-2"
+          className="bg-surface p-5 rounded-xl border border-beige shadow-sm flex items-center justify-between gap-3 cursor-pointer hover:border-brown/40 hover:shadow-md hover:-translate-y-0.5 transition-all group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brown focus-visible:ring-offset-2"
         >
           <div className="min-w-0">
             <span className="text-xs font-semibold text-ink-muted uppercase tracking-wider block">
               New enquiries
             </span>
-            <div className={`text-2xl font-extrabold mt-1 ${!error && stats.newEnquiries > 0 ? 'text-maroon' : 'text-ink'}`}>
-              {loading ? <span className="text-sand">...</span> : error ? <span className="text-ink-muted">—</span> : stats.newEnquiries ?? 0}
+            <div className={`text-2xl font-extrabold mt-1 ${!error && stats.newEnquiries > 0 ? 'text-brown' : 'text-ink'}`}>
+              {loading ? <span className="text-beige">...</span> : error ? <span className="text-ink-muted">—</span> : stats.newEnquiries ?? 0}
             </div>
-            <span className={`text-[11px] mt-0.5 block font-medium ${!error && stats.newEnquiries > 0 ? 'text-maroon' : 'text-ink-muted'}`}>
+            <span className={`text-[11px] mt-0.5 block font-medium ${!error && stats.newEnquiries > 0 ? 'text-brown' : 'text-ink-muted'}`}>
               {error ? 'Unable to load count' : stats.newEnquiries > 0 ? 'Open inbox to reply to leads' : 'Inbox caught up'}
             </span>
           </div>
-          <div className={`p-3 rounded-xl flex-shrink-0 transition-colors ${!error && stats.newEnquiries > 0 ? 'bg-maroon-light text-maroon border border-maroon-border group-hover:bg-maroon group-hover:text-white' : 'bg-ivory-soft text-ink-muted border border-sand group-hover:text-maroon'}`}>
+          <div className={`p-3 rounded-xl flex-shrink-0 transition-colors ${!error && stats.newEnquiries > 0 ? 'bg-cream text-brown border border-tan group-hover:bg-brown group-hover:text-white' : 'bg-beige/40 text-ink-muted border border-beige group-hover:text-brown'}`}>
             <MessageSquare className="w-6 h-6" />
           </div>
         </Link>
@@ -299,30 +299,30 @@ export default function DashboardPage() {
         <Link
           to="/admin/website/reviews?status=pending"
           aria-label="View pending reviews"
-          className="bg-surface p-5 rounded-xl border border-sand shadow-sm flex items-center justify-between gap-3 cursor-pointer hover:border-maroon/40 hover:shadow-md hover:-translate-y-0.5 transition-all group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-maroon focus-visible:ring-offset-2"
+          className="bg-surface p-5 rounded-xl border border-beige shadow-sm flex items-center justify-between gap-3 cursor-pointer hover:border-brown/40 hover:shadow-md hover:-translate-y-0.5 transition-all group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brown focus-visible:ring-offset-2"
         >
           <div className="min-w-0">
             <span className="text-xs font-semibold text-ink-muted uppercase tracking-wider block">
               Pending reviews
             </span>
-            <div className={`text-2xl font-extrabold mt-1 ${!error && stats.pendingReviews > 0 ? 'text-maroon' : 'text-ink'}`}>
-              {loading ? <span className="text-sand">...</span> : error ? <span className="text-ink-muted">—</span> : stats.pendingReviews ?? 0}
+            <div className={`text-2xl font-extrabold mt-1 ${!error && stats.pendingReviews > 0 ? 'text-brown' : 'text-ink'}`}>
+              {loading ? <span className="text-beige">...</span> : error ? <span className="text-ink-muted">—</span> : stats.pendingReviews ?? 0}
             </div>
-            <span className={`text-[11px] mt-0.5 block font-medium ${!error && stats.pendingReviews > 0 ? 'text-maroon' : 'text-ink-muted'}`}>
+            <span className={`text-[11px] mt-0.5 block font-medium ${!error && stats.pendingReviews > 0 ? 'text-brown' : 'text-ink-muted'}`}>
               {error ? 'Unable to load count' : stats.pendingReviews > 0 ? 'Approve or reject submissions' : 'All reviews moderated'}
             </span>
           </div>
-          <div className={`p-3 rounded-xl flex-shrink-0 transition-colors ${!error && stats.pendingReviews > 0 ? 'bg-gold-light text-ink border border-gold/50 group-hover:bg-maroon group-hover:text-white group-hover:border-maroon' : 'bg-ivory-soft text-ink-muted border border-sand group-hover:text-maroon'}`}>
+          <div className={`p-3 rounded-xl flex-shrink-0 transition-colors ${!error && stats.pendingReviews > 0 ? 'bg-beige text-ink border border-tan/50 group-hover:bg-brown group-hover:text-white group-hover:border-brown' : 'bg-beige/40 text-ink-muted border border-beige group-hover:text-brown'}`}>
             <Star className="w-6 h-6" />
           </div>
         </Link>
       </div>
 
       {/* Overdue Rentals Alert Table */}
-      <section className="bg-surface rounded-xl border border-sand shadow-sm overflow-hidden">
-        <div className="px-5 py-4 border-b border-sand flex flex-wrap items-center justify-between gap-3 bg-ivory-soft/60">
+      <section className="bg-surface rounded-xl border border-beige shadow-sm overflow-hidden">
+        <div className="px-5 py-4 border-b border-beige flex flex-wrap items-center justify-between gap-3 bg-beige/40">
           <div className="flex items-center gap-2.5">
-            <Clock className={`w-5 h-5 ${overdueBookings.length > 0 ? 'text-maroon' : 'text-emerald-700'}`} />
+            <Clock className={`w-5 h-5 ${overdueBookings.length > 0 ? 'text-brown' : 'text-brown'}`} />
             <div>
               <h2 className="font-display text-lg font-bold text-ink">Overdue Rentals</h2>
               <p className="text-xs text-ink-muted">Rentals past their scheduled return date</p>
@@ -331,14 +331,14 @@ export default function DashboardPage() {
           <div className="flex items-center gap-2">
             <span className={`inline-flex items-center px-2.5 py-1 rounded-full text-xs font-bold border ${
               overdueBookings.length > 0
-                ? 'bg-maroon text-white border-maroon-deep'
-                : 'bg-emerald-50 text-emerald-800 border-emerald-200'
+                ? 'bg-brown text-white border-ink'
+                : 'bg-cream text-brown border-tan'
             }`}>
               {loading ? 'Checking...' : `${overdueBookings.length} Overdue`}
             </span>
             <Link
               to="/admin/bookings?kind=rent"
-              className="text-xs font-semibold text-maroon hover:underline inline-flex items-center gap-1 px-2 py-1"
+              className="text-xs font-semibold text-brown hover:underline inline-flex items-center gap-1 px-2 py-1"
             >
               All rentals <ArrowRight className="w-3.5 h-3.5" />
             </Link>
@@ -348,10 +348,10 @@ export default function DashboardPage() {
         {loading ? (
           <div className="p-6 text-sm text-ink-muted">Loading overdue rentals...</div>
         ) : error ? (
-          <div className="p-6 text-sm text-maroon font-medium">Unable to load overdue rentals right now.</div>
+          <div className="p-6 text-sm text-brown font-medium">Unable to load overdue rentals right now.</div>
         ) : overdueBookings.length === 0 ? (
-          <div className="p-6 flex items-center gap-3 text-sm text-emerald-800 bg-emerald-50/40">
-            <CheckCircle2 className="w-5 h-5 text-emerald-700 flex-shrink-0" />
+          <div className="p-6 flex items-center gap-3 text-sm text-brown bg-cream">
+            <CheckCircle2 className="w-5 h-5 text-brown flex-shrink-0" />
             <div>
               <span className="font-semibold">All rentals are on schedule.</span>{' '}
               <span className="text-ink-muted">No unreturned pieces are past their due date.</span>
@@ -360,7 +360,7 @@ export default function DashboardPage() {
         ) : (
           <>
             {/* Mobile card layout (< sm) */}
-            <div className="divide-y divide-sand sm:hidden">
+            <div className="divide-y divide-beige sm:hidden">
               {overdueBookings.map((b) => {
                 const pieceLabel = b.piece?.name || b.items?.[0]?.piece_name || 'Garment Piece'
                 const daysLate = Number(b.financials?.overdue_days || 0)
@@ -375,7 +375,7 @@ export default function DashboardPage() {
                           </div>
                         )}
                       </div>
-                      <span className="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-bold bg-maroon text-white border border-maroon-deep flex-shrink-0">
+                      <span className="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-bold bg-brown text-white border border-ink flex-shrink-0">
                         {daysLate > 0 ? `${daysLate}d overdue` : 'Overdue'}
                       </span>
                     </div>
@@ -385,7 +385,7 @@ export default function DashboardPage() {
                     </div>
                     <Link
                       to={`/admin/bookings/${b.id}`}
-                      className="inline-flex items-center justify-center gap-1.5 w-full min-h-[40px] px-3 py-2 rounded-lg bg-maroon-light hover:bg-maroon text-maroon hover:text-white text-xs font-semibold transition-colors"
+                      className="inline-flex items-center justify-center gap-1.5 w-full min-h-[40px] px-3 py-2 rounded-lg bg-cream hover:bg-brown text-brown hover:text-white text-xs font-semibold transition-colors"
                     >
                       Record Return / View <ArrowRight className="w-3.5 h-3.5" />
                     </Link>
@@ -398,7 +398,7 @@ export default function DashboardPage() {
             <div className="hidden sm:block overflow-x-auto">
               <table className="w-full text-left border-collapse text-sm">
                 <thead>
-                  <tr className="border-b border-sand text-[11px] uppercase tracking-wider text-ink-muted bg-ivory-soft/40">
+                  <tr className="border-b border-beige text-[11px] uppercase tracking-wider text-ink-muted bg-beige/40">
                     <th className="py-3 px-5 font-semibold">Customer</th>
                     <th className="py-3 px-4 font-semibold">Piece / Booking</th>
                     <th className="py-3 px-4 font-semibold">Due Date</th>
@@ -406,7 +406,7 @@ export default function DashboardPage() {
                     <th className="py-3 px-5 font-semibold text-right">Action</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-sand">
+                <tbody className="divide-y divide-beige">
                   {overdueBookings.map((b) => {
                     const pieceLabel = b.piece?.name || b.items?.[0]?.piece_name || 'Garment Piece'
                     const daysLate = Number(b.financials?.overdue_days || 0)
@@ -421,7 +421,7 @@ export default function DashboardPage() {
                             navigate(`/admin/bookings/${b.id}`)
                           }
                         }}
-                        className="hover:bg-ivory-soft/50 transition-colors cursor-pointer focus-visible:outline-none focus-visible:bg-ivory-soft"
+                        className="hover:bg-beige/40 transition-colors cursor-pointer focus-visible:outline-none focus-visible:bg-beige/40"
                       >
                         <td className="py-3.5 px-5">
                           <div className="font-semibold text-ink">{b.customer_name}</div>
@@ -437,7 +437,7 @@ export default function DashboardPage() {
                           {formatShortDate(b.due_date)}
                         </td>
                         <td className="py-3.5 px-4">
-                          <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-maroon text-white border border-maroon-deep">
+                          <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-brown text-white border border-ink">
                             {daysLate > 0 ? `${daysLate} day${daysLate === 1 ? '' : 's'}` : 'Overdue'}
                           </span>
                         </td>
@@ -445,7 +445,7 @@ export default function DashboardPage() {
                           <Link
                             to={`/admin/bookings/${b.id}`}
                             onClick={(e) => e.stopPropagation()}
-                            className="inline-flex items-center gap-1 px-3 py-1.5 min-h-[36px] rounded-lg bg-maroon-light hover:bg-maroon text-maroon hover:text-white text-xs font-semibold transition-colors"
+                            className="inline-flex items-center gap-1 px-3 py-1.5 min-h-[36px] rounded-lg bg-cream hover:bg-brown text-brown hover:text-white text-xs font-semibold transition-colors"
                           >
                             Manage <ArrowRight className="w-3.5 h-3.5" />
                           </Link>
@@ -461,7 +461,7 @@ export default function DashboardPage() {
       </section>
 
       {!loading && !error && stats.totalPieces === 0 && (
-        <div className="bg-surface border border-sand rounded-xl p-6 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="bg-surface border border-beige rounded-xl p-6 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="space-y-1">
             <h2 className="font-display text-xl font-bold text-ink">
               Prepare your storefront catalogue
@@ -472,7 +472,7 @@ export default function DashboardPage() {
           </div>
           <Link
             to="/admin/inventory/new"
-            className="inline-flex items-center justify-center px-5 py-2.5 min-h-[44px] rounded-xl bg-maroon hover:bg-maroon-hover text-white text-sm font-semibold shadow-xs flex-shrink-0"
+            className="inline-flex items-center justify-center px-5 py-2.5 min-h-[44px] rounded-xl bg-brown hover:bg-brown-mid text-white text-sm font-semibold shadow-xs flex-shrink-0"
           >
             Add First Piece
           </Link>

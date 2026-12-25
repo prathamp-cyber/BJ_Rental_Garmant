@@ -29,10 +29,10 @@ export default function ImageUploadHint({ placement = 'product', meta = null }) 
             · {meta.width} × {meta.height} px · {meta.sizeLabel} · {meta.ratioLabel}
           </span>
           {meta.matchesRecommendation ? (
-            <span className="ml-1.5 text-emerald-700 font-medium">· Matches recommendation</span>
+            <span className="ml-1.5 text-brown font-medium">· Matches recommendation</span>
           ) : (
             meta.warning && (
-              <p className="text-amber-700 mt-0.5">{meta.warning}</p>
+              <p className="text-ink mt-0.5">{meta.warning}</p>
             )
           )}
         </div>

@@ -85,15 +85,15 @@ export default function CallbackModal({ open, onClose, pieceSlug, pieceName, int
     >
       <div
         ref={dialogRef}
-        className={`overlay-panel w-full max-w-md max-h-[calc(100dvh-2rem-env(safe-area-inset-top)-env(safe-area-inset-bottom))] flex flex-col overflow-hidden bg-ivory rounded-2xl border border-gold/40 shadow-2xl ${
+        className={`overlay-panel w-full max-w-md max-h-[calc(100dvh-2rem-env(safe-area-inset-top)-env(safe-area-inset-bottom))] flex flex-col overflow-hidden bg-cream rounded-2xl border border-tan/40 shadow-2xl ${
           isVisible
             ? 'opacity-100 translate-y-0 scale-100'
             : 'opacity-0 translate-y-3 scale-[0.98]'
         }`}
       >
-        <div className="shrink-0 flex items-start justify-between gap-3 border-b border-sand px-5 pt-5 pb-3 sm:px-6 sm:pt-6">
+        <div className="shrink-0 flex items-start justify-between gap-3 border-b border-beige px-5 pt-5 pb-3 sm:px-6 sm:pt-6">
           <div>
-            <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-gold-dark">
+            <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-brown-mid">
               {intent === 'buy'
                 ? 'Purchase Enquiry'
                 : intent === 'rent'
@@ -112,7 +112,7 @@ export default function CallbackModal({ open, onClose, pieceSlug, pieceName, int
             type="button"
             onClick={onClose}
             aria-label="Close modal"
-            className="btn-interactive shrink-0 p-2 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl text-ink-muted hover:text-maroon hover:bg-maroon-light cursor-pointer"
+            className="btn-interactive shrink-0 p-2 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl text-ink-muted hover:text-brown hover:bg-cream cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>

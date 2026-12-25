@@ -142,7 +142,7 @@ function LightboxModal({ open, photos, activeIndex, onChangeIndex, onClose, prod
           className="max-h-[76dvh] w-auto max-w-full object-contain rounded-xl shadow-2xl"
         />
         {photos.length > 1 && (
-          <span className="text-xs font-medium text-ivory/80">
+          <span className="text-xs font-medium text-cream/80">
             {activeIndex + 1} / {photos.length}
           </span>
         )}
@@ -332,12 +332,12 @@ export default function ProductPage() {
     return (
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 animate-pulse">
-          <div className="lg:col-span-6 aspect-[4/5] rounded-2xl bg-ivory-soft" />
+          <div className="lg:col-span-6 aspect-[4/5] rounded-2xl bg-beige/40" />
           <div className="lg:col-span-6 space-y-4 py-4">
-            <div className="h-4 w-28 bg-ivory-soft rounded" />
-            <div className="h-10 w-3/4 bg-ivory-soft rounded" />
-            <div className="h-24 w-full bg-ivory-soft rounded-xl" />
-            <div className="h-12 w-full bg-ivory-soft rounded-xl" />
+            <div className="h-4 w-28 bg-beige/40 rounded" />
+            <div className="h-10 w-3/4 bg-beige/40 rounded" />
+            <div className="h-24 w-full bg-beige/40 rounded-xl" />
+            <div className="h-12 w-full bg-beige/40 rounded-xl" />
           </div>
         </div>
       </div>
@@ -357,7 +357,7 @@ export default function ProductPage() {
         </p>
         <Link
           to="/collections"
-          className="inline-flex items-center justify-center px-6 py-3 min-h-[44px] rounded-full bg-maroon hover:bg-maroon-hover text-white text-sm font-semibold"
+          className="inline-flex items-center justify-center px-6 py-3 min-h-[44px] rounded-full bg-brown hover:bg-brown-mid text-white text-sm font-semibold"
         >
           Browse Collections
         </Link>
@@ -368,13 +368,13 @@ export default function ProductPage() {
   if (error || !product) {
     return (
       <div className="max-w-lg mx-auto px-4 py-16">
-        <div className="bg-ivory-soft border border-maroon/40 text-ink p-6 rounded-2xl text-center space-y-4">
-          <AlertCircle className="w-8 h-8 mx-auto text-maroon" />
+        <div className="bg-beige/40 border border-brown/40 text-ink p-6 rounded-2xl text-center space-y-4">
+          <AlertCircle className="w-8 h-8 mx-auto text-brown" />
           <p className="text-sm font-medium">{error || 'Unable to load product.'}</p>
           <button
             type="button"
             onClick={() => loadProduct({ forceRevalidate: true })}
-            className="inline-flex items-center gap-2 px-5 py-2.5 min-h-[44px] rounded-xl bg-surface border border-sand hover:bg-ivory text-ink font-semibold text-sm cursor-pointer"
+            className="inline-flex items-center gap-2 px-5 py-2.5 min-h-[44px] rounded-xl bg-surface border border-beige hover:bg-cream text-ink font-semibold text-sm cursor-pointer"
           >
             <RefreshCw className="w-4 h-4" />
             Retry
@@ -534,11 +534,11 @@ export default function ProductPage() {
 
       {/* Breadcrumb */}
       <nav aria-label="Breadcrumb" className="text-xs sm:text-sm text-ink-muted flex items-center gap-1 overflow-x-auto no-scrollbar whitespace-nowrap">
-        <Link to="/" className="hover:text-maroon min-h-[44px] inline-flex items-center px-1.5 rounded-lg">
+        <Link to="/" className="hover:text-brown min-h-[44px] inline-flex items-center px-1.5 rounded-lg">
           Home
         </Link>
         <span aria-hidden="true">/</span>
-        <Link to="/collections" className="hover:text-maroon min-h-[44px] inline-flex items-center px-1.5 rounded-lg">
+        <Link to="/collections" className="hover:text-brown min-h-[44px] inline-flex items-center px-1.5 rounded-lg">
           Collections
         </Link>
         {product.category && product.category_slug && (
@@ -546,7 +546,7 @@ export default function ProductPage() {
             <span aria-hidden="true">/</span>
             <Link
               to={`/collections/${encodeURIComponent(product.category_slug)}`}
-              className="hover:text-maroon min-h-[44px] inline-flex items-center px-1.5 rounded-lg"
+              className="hover:text-brown min-h-[44px] inline-flex items-center px-1.5 rounded-lg"
             >
               {product.category}
             </Link>
@@ -561,7 +561,7 @@ export default function ProductPage() {
         {/* Gallery */}
         <div className="lg:col-span-6 space-y-3">
           <div
-            className="relative aspect-[4/5] w-full rounded-2xl overflow-hidden border border-sand bg-ivory-soft shadow-sm"
+            className="relative aspect-[4/5] w-full rounded-2xl overflow-hidden border border-beige bg-beige/40 shadow-sm"
             onTouchStart={(e) => {
               touchStartX.current = e.touches[0]?.clientX ?? null
             }}
@@ -615,7 +615,7 @@ export default function ProductPage() {
                 type="button"
                 onClick={() => setLightboxOpen(true)}
                 aria-label="Enlarge photo"
-                className="absolute bottom-3 right-3 w-11 h-11 rounded-full bg-surface/90 hover:bg-surface text-ink border border-sand flex items-center justify-center shadow cursor-pointer"
+                className="absolute bottom-3 right-3 w-11 h-11 rounded-full bg-surface/90 hover:bg-surface text-ink border border-beige flex items-center justify-center shadow cursor-pointer"
               >
                 <Expand className="w-4 h-4" />
               </button>
@@ -629,7 +629,7 @@ export default function ProductPage() {
                     setActivePhotoIdx((prev) => (prev - 1 + gallery.length) % gallery.length)
                   }
                   aria-label="Previous photo"
-                  className="absolute left-3 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-surface/90 hover:bg-surface text-ink border border-sand flex items-center justify-center shadow cursor-pointer"
+                  className="absolute left-3 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-surface/90 hover:bg-surface text-ink border border-beige flex items-center justify-center shadow cursor-pointer"
                 >
                   <ChevronLeft className="w-5 h-5" />
                 </button>
@@ -637,7 +637,7 @@ export default function ProductPage() {
                   type="button"
                   onClick={() => setActivePhotoIdx((prev) => (prev + 1) % gallery.length)}
                   aria-label="Next photo"
-                  className="absolute right-3 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-surface/90 hover:bg-surface text-ink border border-sand flex items-center justify-center shadow cursor-pointer"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-surface/90 hover:bg-surface text-ink border border-beige flex items-center justify-center shadow cursor-pointer"
                 >
                   <ChevronRight className="w-5 h-5" />
                 </button>
@@ -656,8 +656,8 @@ export default function ProductPage() {
                   aria-current={idx === activePhotoIdx}
                   className={`relative w-16 h-20 rounded-xl overflow-hidden border-2 flex-shrink-0 cursor-pointer transition-[opacity,border-color,box-shadow] duration-200 ${
                     idx === activePhotoIdx
-                      ? 'border-maroon ring-2 ring-maroon/20'
-                      : 'border-sand opacity-75 hover:opacity-100'
+                      ? 'border-brown ring-2 ring-brown/20'
+                      : 'border-beige opacity-75 hover:opacity-100'
                   }`}
                 >
                   <OptimizedImage
@@ -681,17 +681,17 @@ export default function ProductPage() {
               {product.category && product.category_slug && (
                 <Link
                   to={`/collections/${encodeURIComponent(product.category_slug)}`}
-                  className="text-xs font-semibold text-gold-dark hover:text-maroon transition-colors inline-flex items-center px-1 -ml-1 rounded-lg"
+                  className="text-xs font-semibold text-brown-mid hover:text-brown transition-colors inline-flex items-center px-1 -ml-1 rounded-lg"
                 >
                   {product.category}
                 </Link>
               )}
               {isNewArrival(product.published_at, 14) && (
-                <span className="px-2.5 py-0.5 rounded-full bg-gold-light text-ink border border-gold/50 text-[11px] font-semibold">
+                <span className="px-2.5 py-0.5 rounded-full bg-beige text-ink border border-tan/50 text-[11px] font-semibold">
                   New
                 </span>
               )}
-              <span className="px-2.5 py-0.5 rounded-full bg-maroon-light text-maroon border border-maroon-border text-xs font-medium">
+              <span className="px-2.5 py-0.5 rounded-full bg-cream text-brown border border-tan text-xs font-medium">
                 {listingText}
               </span>
             </div>
@@ -703,8 +703,8 @@ export default function ProductPage() {
 
           {/* Mode Switch or Static Mode Badge & Buy / Rent Panel */}
           {product.is_sold_out ? (
-            <div className="rounded-2xl border border-maroon-border bg-ivory-soft p-4 sm:p-5 space-y-4">
-              <div className="inline-flex items-center px-3 py-1 rounded-full bg-ink text-ivory text-xs font-bold uppercase tracking-wider">
+            <div className="rounded-2xl border border-tan bg-beige/40 p-4 sm:p-5 space-y-4">
+              <div className="inline-flex items-center px-3 py-1 rounded-full bg-ink text-cream text-xs font-bold uppercase tracking-wider">
                 Sold out - ask us for similar
               </div>
               <p className="text-sm text-ink-muted">
@@ -714,7 +714,7 @@ export default function ProductPage() {
                 <button
                   type="button"
                   onClick={() => setCallbackOpen(true)}
-                  className="btn-interactive w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 min-h-[48px] rounded-xl bg-maroon hover:bg-maroon-hover text-white font-semibold text-sm sm:text-base shadow-sm cursor-pointer"
+                  className="btn-interactive w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 min-h-[48px] rounded-xl bg-brown hover:bg-brown-mid text-white font-semibold text-sm sm:text-base shadow-sm cursor-pointer"
                 >
                   <PhoneCall className="w-4 h-4" />
                   <span>Ask us for similar</span>
@@ -725,7 +725,7 @@ export default function ProductPage() {
                       href={waHref}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="btn-interactive inline-flex items-center justify-center gap-2 px-5 py-3 min-h-[46px] rounded-xl border border-maroon text-maroon bg-maroon-light hover:bg-maroon hover:text-white font-semibold text-sm"
+                      className="btn-interactive inline-flex items-center justify-center gap-2 px-5 py-3 min-h-[46px] rounded-xl border border-brown text-brown bg-cream hover:bg-brown hover:text-white font-semibold text-sm"
                     >
                       <MessageCircle className="w-4 h-4" />
                       <span>WhatsApp Us</span>
@@ -734,11 +734,11 @@ export default function ProductPage() {
                   {callHref && (
                     <a
                       href={callHref}
-                      className={`btn-interactive inline-flex items-center justify-center gap-2 px-5 py-3 min-h-[46px] rounded-xl border border-sand bg-surface hover:bg-ivory-soft text-ink font-semibold text-sm ${
+                      className={`btn-interactive inline-flex items-center justify-center gap-2 px-5 py-3 min-h-[46px] rounded-xl border border-beige bg-surface hover:bg-beige/40 text-ink font-semibold text-sm ${
                         waHref ? '' : 'sm:col-span-2'
                       }`}
                     >
-                      <Phone className="w-4 h-4 text-maroon" />
+                      <Phone className="w-4 h-4 text-brown" />
                       <span>Call Showroom</span>
                     </a>
                   )}
@@ -762,14 +762,14 @@ export default function ProductPage() {
                 <div className="accordion-grid-inner">
                   <div
                     key={activeMode}
-                    className="mode-panel-swap rounded-2xl border border-sand bg-surface p-4 sm:p-5 space-y-4 shadow-xs min-h-[210px]"
+                    className="mode-panel-swap rounded-2xl border border-beige bg-surface p-4 sm:p-5 space-y-4 shadow-xs min-h-[210px]"
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <span
                         className={`inline-flex items-center px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider ${
                           activeMode === 'rent'
-                            ? 'bg-maroon-light text-maroon border border-maroon-border'
-                            : 'bg-gold text-ink'
+                            ? 'bg-cream text-brown border border-tan'
+                            : 'bg-tan text-ink'
                         }`}
                       >
                         {activeMode === 'rent' ? 'Available on rent' : 'Available to buy'}
@@ -789,7 +789,7 @@ export default function ProductPage() {
                         ref={sizeSelectorRef}
                         className={`space-y-2.5 pt-1 rounded-xl transition-colors ${
                           sizeError
-                            ? 'border border-maroon/50 bg-ivory-soft p-3 -mx-1'
+                            ? 'border border-brown/50 bg-beige/40 p-3 -mx-1'
                             : ''
                         }`}
                       >
@@ -797,13 +797,13 @@ export default function ProductPage() {
                           <div className="flex items-center gap-2">
                             <span
                               className={`text-xs font-bold uppercase tracking-wider ${
-                                sizeError ? 'text-maroon' : 'text-ink-muted'
+                                sizeError ? 'text-brown' : 'text-ink-muted'
                               }`}
                             >
                               Select Size
                             </span>
                             {selectedSizeValid ? (
-                              <span className="text-xs font-semibold text-maroon">
+                              <span className="text-xs font-semibold text-brown">
                                 · {selectedSize}
                               </span>
                             ) : (
@@ -817,7 +817,7 @@ export default function ProductPage() {
                           <button
                             type="button"
                             onClick={() => setSizeGuideOpen(true)}
-                            className="inline-flex items-center gap-1 text-xs font-semibold text-maroon hover:underline cursor-pointer"
+                            className="inline-flex items-center gap-1 text-xs font-semibold text-brown hover:underline cursor-pointer"
                           >
                             <Ruler className="w-3.5 h-3.5" />
                             <span>Size Guide</span>
@@ -843,12 +843,12 @@ export default function ProductPage() {
                                 title={opt.available ? `Select size ${opt.size}` : `${opt.size} is unavailable`}
                                 className={`min-w-[48px] px-3.5 py-2 min-h-[42px] rounded-xl border text-xs sm:text-sm font-semibold transition-all ${
                                   !opt.available
-                                    ? 'border-sand/70 bg-ivory-soft/70 text-ink-muted/60 line-through cursor-not-allowed opacity-60'
+                                    ? 'border-beige/70 bg-beige/40 text-ink-muted/60 line-through cursor-not-allowed opacity-60'
                                     : isSelected
-                                      ? 'border-maroon bg-maroon text-white shadow-xs cursor-pointer'
+                                      ? 'border-brown bg-brown text-white shadow-xs cursor-pointer'
                                       : sizeError
-                                        ? 'border-maroon/50 bg-surface text-ink hover:border-maroon hover:text-maroon cursor-pointer'
-                                        : 'border-sand bg-surface text-ink hover:border-maroon hover:text-maroon cursor-pointer'
+                                        ? 'border-brown/50 bg-surface text-ink hover:border-brown hover:text-brown cursor-pointer'
+                                        : 'border-beige bg-surface text-ink hover:border-brown hover:text-brown cursor-pointer'
                                 }`}
                               >
                                 {opt.size}
@@ -859,7 +859,7 @@ export default function ProductPage() {
                         {sizeError && (
                           <p
                             role="alert"
-                            className="text-xs font-semibold text-maroon flex items-center gap-1.5 pt-0.5"
+                            className="text-xs font-semibold text-brown flex items-center gap-1.5 pt-0.5"
                           >
                             <AlertCircle className="w-3.5 h-3.5 shrink-0" />
                             <span>{sizeError}</span>
@@ -883,7 +883,7 @@ export default function ProductPage() {
                                     setSizeError('')
                                     setUnavailableHintSize('')
                                   }}
-                                  className="px-2 py-0.5 rounded-md bg-ivory-soft border border-sand hover:border-maroon text-ink font-semibold cursor-pointer"
+                                  className="px-2 py-0.5 rounded-md bg-beige/40 border border-beige hover:border-brown text-ink font-semibold cursor-pointer"
                                 >
                                   {o.size}
                                 </button>
@@ -902,8 +902,8 @@ export default function ProductPage() {
                           onClick={() => handlePurchaseAction('buy')}
                           className={`btn-interactive w-full inline-flex items-center justify-center gap-2.5 px-6 py-3.5 min-h-[48px] rounded-xl font-semibold text-sm sm:text-base shadow-sm transition-colors cursor-pointer ${
                             selectedSizeValid
-                              ? 'bg-maroon hover:bg-maroon-hover text-white'
-                              : 'bg-maroon/40 text-white/85'
+                              ? 'bg-brown hover:bg-brown-mid text-white'
+                              : 'bg-brown/40 text-white/85'
                           }`}
                         >
                           <ShoppingBag className="w-5 h-5" />
@@ -918,7 +918,7 @@ export default function ProductPage() {
                               target="_blank"
                               rel="noopener noreferrer"
                               onClick={() => trackWhatsAppClick('product_page', `${product.slug}:${activeMode}`)}
-                              className="btn-interactive inline-flex items-center justify-center gap-2 px-5 py-3 min-h-[46px] rounded-xl border border-maroon text-maroon bg-maroon-light hover:bg-maroon hover:text-white font-semibold text-sm"
+                              className="btn-interactive inline-flex items-center justify-center gap-2 px-5 py-3 min-h-[46px] rounded-xl border border-brown text-brown bg-cream hover:bg-brown hover:text-white font-semibold text-sm"
                             >
                               <MessageCircle className="w-4 h-4" />
                               <span>WhatsApp</span>
@@ -928,11 +928,11 @@ export default function ProductPage() {
                             <a
                               href={callHref}
                               onClick={() => trackPhoneClick(`product_${product.slug}`)}
-                              className={`btn-interactive inline-flex items-center justify-center gap-2 px-5 py-3 min-h-[46px] rounded-xl border border-sand bg-ivory hover:bg-ivory-soft text-ink font-semibold text-sm ${
+                              className={`btn-interactive inline-flex items-center justify-center gap-2 px-5 py-3 min-h-[46px] rounded-xl border border-beige bg-cream hover:bg-beige/40 text-ink font-semibold text-sm ${
                                 waHref ? '' : 'sm:col-span-2'
                               }`}
                             >
-                              <Phone className="w-4 h-4 text-maroon" />
+                              <Phone className="w-4 h-4 text-brown" />
                               <span>Call Showroom</span>
                             </a>
                           )}
@@ -947,8 +947,8 @@ export default function ProductPage() {
                           onClick={() => handlePurchaseAction('rent')}
                           className={`btn-interactive w-full inline-flex items-center justify-center gap-2.5 px-6 py-3.5 min-h-[48px] rounded-xl font-semibold text-sm sm:text-base shadow-sm transition-colors cursor-pointer ${
                             selectedSizeValid
-                              ? 'bg-maroon hover:bg-maroon-hover text-white'
-                              : 'bg-maroon/40 text-white/85'
+                              ? 'bg-brown hover:bg-brown-mid text-white'
+                              : 'bg-brown/40 text-white/85'
                           }`}
                         >
                           <PhoneCall className="w-5 h-5" />
@@ -963,7 +963,7 @@ export default function ProductPage() {
                               target="_blank"
                               rel="noopener noreferrer"
                               onClick={() => trackWhatsAppClick('product_page', `${product.slug}:${activeMode}`)}
-                              className="btn-interactive inline-flex items-center justify-center gap-2 px-5 py-3 min-h-[46px] rounded-xl border border-maroon text-maroon bg-maroon-light hover:bg-maroon hover:text-white font-semibold text-sm"
+                              className="btn-interactive inline-flex items-center justify-center gap-2 px-5 py-3 min-h-[46px] rounded-xl border border-brown text-brown bg-cream hover:bg-brown hover:text-white font-semibold text-sm"
                             >
                               <MessageCircle className="w-4 h-4" />
                               <span>Enquire on WhatsApp</span>
@@ -974,22 +974,22 @@ export default function ProductPage() {
                             <a
                               href={callHref}
                               onClick={() => trackPhoneClick(`product_${product.slug}`)}
-                              className={`btn-interactive inline-flex items-center justify-center gap-2 px-5 py-3 min-h-[46px] rounded-xl border border-sand bg-ivory hover:bg-ivory-soft text-ink font-semibold text-sm ${
+                              className={`btn-interactive inline-flex items-center justify-center gap-2 px-5 py-3 min-h-[46px] rounded-xl border border-beige bg-cream hover:bg-beige/40 text-ink font-semibold text-sm ${
                                 waHref ? '' : 'sm:col-span-2'
                               }`}
                             >
-                              <Phone className="w-4 h-4 text-maroon" />
+                              <Phone className="w-4 h-4 text-brown" />
                               <span>Call Showroom</span>
                             </a>
                           ) : (
                             <button
                               type="button"
                               onClick={() => setCallbackOpen(true)}
-                              className={`btn-interactive inline-flex items-center justify-center gap-2 px-5 py-3 min-h-[46px] rounded-xl border border-sand bg-ivory hover:bg-ivory-soft text-ink font-semibold text-sm cursor-pointer ${
+                              className={`btn-interactive inline-flex items-center justify-center gap-2 px-5 py-3 min-h-[46px] rounded-xl border border-beige bg-cream hover:bg-beige/40 text-ink font-semibold text-sm cursor-pointer ${
                                 waHref ? '' : 'sm:col-span-2'
                               }`}
                             >
-                              <PhoneCall className="w-4 h-4 text-maroon" />
+                              <PhoneCall className="w-4 h-4 text-brown" />
                               <span>Request a callback</span>
                             </button>
                           )}
@@ -1003,7 +1003,7 @@ export default function ProductPage() {
           )}
 
           {/* Expandable Product Information */}
-          <div className="divide-y divide-sand border-y border-sand">
+          <div className="divide-y divide-beige border-y border-beige">
             {product.description && (
               <details open className="group py-3.5">
                 <summary className="flex items-center justify-between gap-3 cursor-pointer list-none text-sm font-semibold text-ink">
@@ -1076,8 +1076,8 @@ export default function ProductPage() {
                         key={opt.size}
                         className={`inline-flex items-center px-2.5 py-0.5 rounded-md border text-xs font-semibold ${
                           opt.available
-                            ? 'bg-ivory-soft border-sand text-ink'
-                            : 'bg-ivory-soft/50 border-sand/60 text-ink-muted/60 line-through'
+                            ? 'bg-beige/40 border-beige text-ink'
+                            : 'bg-beige/40 border-beige/60 text-ink-muted/60 line-through'
                         }`}
                       >
                         {opt.size}
@@ -1087,7 +1087,7 @@ export default function ProductPage() {
                   <button
                     type="button"
                     onClick={() => setSizeGuideOpen(true)}
-                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-maroon hover:underline cursor-pointer"
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-brown hover:underline cursor-pointer"
                   >
                     <Ruler className="w-3.5 h-3.5" />
                     <span>Open Size &amp; Fit Guide</span>
@@ -1118,7 +1118,7 @@ export default function ProductPage() {
               <button
                 type="button"
                 onClick={() => setCallbackOpen(true)}
-                className="btn-interactive inline-flex items-center gap-2 px-4 py-2 min-h-[44px] rounded-xl text-xs font-semibold text-maroon hover:bg-maroon-light cursor-pointer"
+                className="btn-interactive inline-flex items-center gap-2 px-4 py-2 min-h-[44px] rounded-xl text-xs font-semibold text-brown hover:bg-cream cursor-pointer"
               >
                 <PhoneCall className="w-4 h-4" />
                 <span>Request a callback</span>
@@ -1129,12 +1129,12 @@ export default function ProductPage() {
               <button
                 type="button"
                 onClick={handleShare}
-                className="btn-interactive inline-flex items-center gap-2 px-4 py-2 min-h-[44px] rounded-xl text-xs font-semibold text-ink-muted hover:text-maroon hover:bg-ivory-soft cursor-pointer"
+                className="btn-interactive inline-flex items-center gap-2 px-4 py-2 min-h-[44px] rounded-xl text-xs font-semibold text-ink-muted hover:text-brown hover:bg-beige/40 cursor-pointer"
               >
                 {copiedLink ? (
                   <>
-                    <Check className="w-4 h-4 text-emerald-700" />
-                    <span className="text-emerald-800">Link copied to clipboard</span>
+                    <Check className="w-4 h-4 text-brown" />
+                    <span className="text-brown">Link copied to clipboard</span>
                   </>
                 ) : (
                   <>
@@ -1144,7 +1144,7 @@ export default function ProductPage() {
                 )}
               </button>
               {shareError && (
-                <p role="status" className="text-xs font-semibold text-maroon mt-1 px-1">
+                <p role="status" className="text-xs font-semibold text-brown mt-1 px-1">
                   {shareError}
                 </p>
               )}

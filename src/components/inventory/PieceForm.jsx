@@ -803,9 +803,9 @@ export default function PieceForm({
   return (
     <form
       onSubmit={handleSubmit}
-      className="bg-surface rounded-xl border border-sand p-5 sm:p-8 shadow-sm space-y-6"
+      className="bg-surface rounded-xl border border-beige p-5 sm:p-8 shadow-sm space-y-6"
     >
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-sand pb-4">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-beige pb-4">
         <div>
           <h2 className="font-display text-2xl font-bold text-ink">{title}</h2>
           <p className="text-sm text-ink-muted">
@@ -816,14 +816,14 @@ export default function PieceForm({
           <button
             type="button"
             onClick={onCancel}
-            className="inline-flex items-center justify-center gap-1.5 text-sm font-medium text-ink hover:text-maroon bg-ivory-soft border border-sand px-3.5 py-2 rounded-xl transition-colors min-h-[44px] self-start sm:self-auto cursor-pointer"
+            className="inline-flex items-center justify-center gap-1.5 text-sm font-medium text-ink hover:text-brown bg-beige/40 border border-beige px-3.5 py-2 rounded-xl transition-colors min-h-[44px] self-start sm:self-auto cursor-pointer"
           >
             <ArrowLeft className="w-4 h-4" /> Cancel
           </button>
         ) : (
           <Link
             to="/admin/inventory"
-            className="inline-flex items-center justify-center gap-1.5 text-sm font-medium text-ink hover:text-maroon bg-ivory-soft border border-sand px-3.5 py-2 rounded-xl transition-colors min-h-[44px] self-start sm:self-auto"
+            className="inline-flex items-center justify-center gap-1.5 text-sm font-medium text-ink hover:text-brown bg-beige/40 border border-beige px-3.5 py-2 rounded-xl transition-colors min-h-[44px] self-start sm:self-auto"
           >
             <ArrowLeft className="w-4 h-4" /> Cancel
           </Link>
@@ -833,7 +833,7 @@ export default function PieceForm({
       {/* Name Input */}
       <div>
         <label className="block text-sm font-semibold text-ink mb-1">
-          Garment / Piece Name <span className="text-maroon">*</span>
+          Garment / Piece Name <span className="text-brown">*</span>
         </label>
         <input
           type="text"
@@ -841,24 +841,24 @@ export default function PieceForm({
           value={formData.name}
           onChange={handleChange}
           placeholder="e.g. Champagne Embroidered Bridal Choli"
-          className={`w-full px-3.5 py-3 min-h-[44px] rounded-xl border text-base lg:text-sm text-ink focus:ring-2 focus:ring-maroon/25 focus:border-maroon focus:outline-none transition-colors ${
-            errors.name ? 'border-maroon focus:ring-maroon/20' : 'border-sand'
+          className={`w-full px-3.5 py-3 min-h-[44px] rounded-xl border text-base lg:text-sm text-ink focus:ring-2 focus:ring-brown/25 focus:border-brown focus:outline-none transition-colors ${
+            errors.name ? 'border-brown focus:ring-brown/20' : 'border-beige'
           }`}
         />
-        {errors.name && <p className="text-xs font-semibold text-maroon mt-1">{errors.name}</p>}
+        {errors.name && <p className="text-xs font-semibold text-brown mt-1">{errors.name}</p>}
       </div>
 
       {/* Category & Colour Row */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
           <label className="block text-sm font-semibold text-ink mb-1">
-            Category <span className="text-maroon">*</span>
+            Category <span className="text-brown">*</span>
           </label>
           <select
             name="category"
             value={formData.category}
             onChange={handleChange}
-            className="w-full px-3.5 py-3 min-h-[44px] rounded-xl border border-sand text-base lg:text-sm text-ink focus:ring-2 focus:ring-maroon/25 focus:border-maroon focus:outline-none bg-surface"
+            className="w-full px-3.5 py-3 min-h-[44px] rounded-xl border border-beige text-base lg:text-sm text-ink focus:ring-2 focus:ring-brown/25 focus:border-brown focus:outline-none bg-surface"
           >
             {categoryOptions.map((cat) => (
               <option key={cat} value={cat}>
@@ -873,10 +873,10 @@ export default function PieceForm({
               value={formData.customCategory}
               onChange={handleChange}
               placeholder="Specify custom category"
-              className="mt-2 w-full px-3.5 py-3 min-h-[44px] rounded-xl border border-sand text-base lg:text-sm text-ink focus:ring-2 focus:ring-maroon/25 focus:border-maroon focus:outline-none"
+              className="mt-2 w-full px-3.5 py-3 min-h-[44px] rounded-xl border border-beige text-base lg:text-sm text-ink focus:ring-2 focus:ring-brown/25 focus:border-brown focus:outline-none"
             />
           )}
-          {errors.category && <p className="text-xs font-semibold text-maroon mt-1">{errors.category}</p>}
+          {errors.category && <p className="text-xs font-semibold text-brown mt-1">{errors.category}</p>}
         </div>
 
         {/* Colour (optional) */}
@@ -890,8 +890,8 @@ export default function PieceForm({
             value={formData.color}
             onChange={handleChange}
             maxLength={60}
-            placeholder="e.g. Maroon & Gold (optional)"
-            className="w-full px-3.5 py-3 min-h-[44px] rounded-xl border border-sand text-base lg:text-sm text-ink focus:ring-2 focus:ring-maroon/25 focus:border-maroon focus:outline-none transition-colors"
+            placeholder="e.g. Antique Gold & Ivory (optional)"
+            className="w-full px-3.5 py-3 min-h-[44px] rounded-xl border border-beige text-base lg:text-sm text-ink focus:ring-2 focus:ring-brown/25 focus:border-brown focus:outline-none transition-colors"
           />
         </div>
       </div>
@@ -909,7 +909,7 @@ export default function PieceForm({
               <button
                 type="button"
                 onClick={() => setFormData((prev) => ({ ...prev, available_sizes: [] }))}
-                className="text-xs font-semibold text-ink-muted hover:text-maroon underline underline-offset-2 cursor-pointer"
+                className="text-xs font-semibold text-ink-muted hover:text-brown underline underline-offset-2 cursor-pointer"
               >
                 Clear sizes
               </button>
@@ -933,8 +933,8 @@ export default function PieceForm({
                   onClick={() => togglePresetSize(sz)}
                   className={`px-3 py-1.5 min-h-[38px] rounded-lg border text-xs font-semibold transition-colors cursor-pointer ${
                     selected
-                      ? 'bg-maroon text-ivory border-maroon shadow-xs'
-                      : 'bg-ivory-soft/60 text-ink border-sand hover:border-maroon/45 hover:text-maroon'
+                      ? 'bg-brown text-cream border-brown shadow-xs'
+                      : 'bg-beige/40 text-ink border-beige hover:border-brown/45 hover:text-brown'
                   }`}
                 >
                   {sz}
@@ -957,19 +957,19 @@ export default function PieceForm({
               }}
               maxLength={40}
               placeholder="Add custom size (e.g. Chest 40, Custom 41)"
-              className="flex-1 px-3.5 py-2 min-h-[42px] rounded-xl border border-sand text-base lg:text-sm text-ink focus:ring-2 focus:ring-maroon/25 focus:border-maroon focus:outline-none"
+              className="flex-1 px-3.5 py-2 min-h-[42px] rounded-xl border border-beige text-base lg:text-sm text-ink focus:ring-2 focus:ring-brown/25 focus:border-brown focus:outline-none"
             />
             <button
               type="button"
               onClick={handleAddCustomSize}
-              className="px-4 py-2 min-h-[42px] rounded-xl border border-sand bg-ivory hover:border-maroon hover:text-maroon text-xs sm:text-sm font-semibold text-ink transition-colors cursor-pointer"
+              className="px-4 py-2 min-h-[42px] rounded-xl border border-beige bg-cream hover:border-brown hover:text-brown text-xs sm:text-sm font-semibold text-ink transition-colors cursor-pointer"
             >
               Add Size
             </button>
           </div>
 
           {formData.available_sizes.length > 0 && (
-            <div className="mt-3 p-3 rounded-xl border border-sand bg-ivory/60 space-y-2">
+            <div className="mt-3 p-3 rounded-xl border border-beige bg-cream/60 space-y-2">
               <div className="flex items-center justify-between gap-2">
                 <span className="text-[11px] font-semibold uppercase tracking-wider text-ink-muted">
                   Size Availability (click status to toggle)
@@ -983,8 +983,8 @@ export default function PieceForm({
                       key={sz}
                       className={`inline-flex items-center gap-1.5 pl-2.5 pr-1.5 py-1 rounded-lg border text-xs font-semibold transition-colors ${
                         isAvail
-                          ? 'bg-emerald-50 text-emerald-900 border-emerald-200'
-                          : 'bg-gray-100 text-gray-500 border-gray-300'
+                          ? 'bg-cream text-ink border-tan'
+                          : 'bg-beige/40 text-ink-muted border-beige'
                       }`}
                     >
                       <button
@@ -997,7 +997,7 @@ export default function PieceForm({
                         <span className={isAvail ? '' : 'line-through'}>{sz}</span>
                         <span
                           className={`text-[10px] px-1.5 py-0.5 rounded font-bold ${
-                            isAvail ? 'bg-emerald-600 text-white' : 'bg-gray-400 text-white'
+                            isAvail ? 'bg-brown text-white' : 'bg-beige text-ink'
                           }`}
                         >
                           {isAvail ? 'Available' : 'Unavailable'}
@@ -1017,7 +1017,7 @@ export default function PieceForm({
               </div>
             </div>
           )}
-          {errors.size && <p className="text-xs font-semibold text-maroon mt-1">{errors.size}</p>}
+          {errors.size && <p className="text-xs font-semibold text-brown mt-1">{errors.size}</p>}
       </div>
 
       {/* AVAILABILITY, INDEPENDENT RENT/SELL PRICING & INVENTORY */}
@@ -1025,12 +1025,12 @@ export default function PieceForm({
         const showRentCard = Boolean(formData.available_for_rent)
         const showSaleCard = Boolean(formData.available_for_sale)
         return (
-          <div className="space-y-5 pt-3 border-t border-sand">
+          <div className="space-y-5 pt-3 border-t border-beige">
             {/* AVAILABILITY */}
             <div className="space-y-3">
               <div>
                 <h3 className="text-xs font-bold uppercase tracking-[0.14em] text-ink-muted">
-                  Availability <span className="text-maroon">*</span>
+                  Availability <span className="text-brown">*</span>
                 </h3>
                 <p className="text-xs text-ink-muted mt-0.5">
                   Select one or both options. One garment record can appear in Rent, Sell, or both sections simultaneously.
@@ -1041,8 +1041,8 @@ export default function PieceForm({
                 <label
                   className={`flex items-center justify-between gap-3 p-3.5 rounded-xl border cursor-pointer transition-colors ${
                     showRentCard
-                      ? 'bg-gold-light/60 border-gold text-ink'
-                      : 'bg-surface border-sand text-ink-muted hover:border-gold/60'
+                      ? 'bg-beige/60 border-tan text-ink'
+                      : 'bg-surface border-beige text-ink-muted hover:border-tan/60'
                   }`}
                 >
                   <div>
@@ -1054,15 +1054,15 @@ export default function PieceForm({
                     name="available_for_rent"
                     checked={showRentCard}
                     onChange={() => toggleAvailability('rent')}
-                    className="w-5 h-5 accent-maroon rounded cursor-pointer"
+                    className="w-5 h-5 accent-brown rounded cursor-pointer"
                   />
                 </label>
 
                 <label
                   className={`flex items-center justify-between gap-3 p-3.5 rounded-xl border cursor-pointer transition-colors ${
                     showSaleCard
-                      ? 'bg-maroon-light/70 border-maroon-border text-ink'
-                      : 'bg-surface border-sand text-ink-muted hover:border-maroon-border'
+                      ? 'bg-beige/50 border-tan text-ink'
+                      : 'bg-surface border-beige text-ink-muted hover:border-tan'
                   }`}
                 >
                   <div>
@@ -1074,30 +1074,30 @@ export default function PieceForm({
                     name="available_for_sale"
                     checked={showSaleCard}
                     onChange={() => toggleAvailability('sale')}
-                    className="w-5 h-5 accent-maroon rounded cursor-pointer"
+                    className="w-5 h-5 accent-brown rounded cursor-pointer"
                   />
                 </label>
               </div>
 
               {errors.availability && (
-                <p className="text-xs text-maroon font-semibold">{errors.availability}</p>
+                <p className="text-xs text-brown font-semibold">{errors.availability}</p>
               )}
 
               {/* Live "How customers will see it" badge preview (no price) */}
-              <div className="flex flex-wrap items-center gap-2 text-xs text-ink-muted bg-ivory/70 border border-sand rounded-xl px-3.5 py-2.5">
+              <div className="flex flex-wrap items-center gap-2 text-xs text-ink-muted bg-cream/70 border border-beige rounded-xl px-3.5 py-2.5">
                 <span className="font-semibold text-ink">How customers will see it:</span>
                 {showRentCard && (
-                  <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-gold-light text-ink border border-gold/50">
+                  <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-beige text-ink border border-tan/50">
                     Rent
                   </span>
                 )}
                 {showSaleCard && (
-                  <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-maroon-light text-maroon border border-maroon-border">
+                  <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-cream text-brown border border-tan">
                     Buy
                   </span>
                 )}
                 {!showRentCard && !showSaleCard && (
-                  <span className="text-maroon font-semibold">Select at least one mode</span>
+                  <span className="text-brown font-semibold">Select at least one mode</span>
                 )}
               </div>
             </div>
@@ -1105,14 +1105,14 @@ export default function PieceForm({
             {/* RENT PRICING (dynamically shown when Rent is enabled) */}
             <div className={`accordion-grid ${showRentCard ? 'is-open' : ''}`} aria-hidden={!showRentCard}>
               <div className="accordion-grid-inner">
-                <div className="p-4 rounded-xl border border-sand bg-ivory/50 space-y-3">
-                  <h4 className="text-xs font-bold uppercase tracking-[0.14em] text-gold-dark">
+                <div className="p-4 rounded-xl border border-beige bg-cream/50 space-y-3">
+                  <h4 className="text-xs font-bold uppercase tracking-[0.14em] text-brown-mid">
                     Rent Pricing
                   </h4>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                       <label className="block text-sm font-semibold text-ink mb-1">
-                        Rental Price (₹) <span className="text-maroon">*</span>
+                        Rental Price (₹) <span className="text-brown">*</span>
                       </label>
                       <div className="relative">
                         <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-ink-muted font-bold text-sm">
@@ -1128,15 +1128,15 @@ export default function PieceForm({
                           placeholder="0"
                           min="0"
                           step="50"
-                          className={`w-full pl-8 pr-4 py-2.5 min-h-[44px] rounded-xl border text-base lg:text-sm text-ink bg-surface focus:ring-2 focus:ring-maroon/25 focus:border-maroon focus:outline-none ${
-                            errors.rent_price ? 'border-maroon focus:ring-maroon/20' : 'border-sand'
+                          className={`w-full pl-8 pr-4 py-2.5 min-h-[44px] rounded-xl border text-base lg:text-sm text-ink bg-surface focus:ring-2 focus:ring-brown/25 focus:border-brown focus:outline-none ${
+                            errors.rent_price ? 'border-brown focus:ring-brown/20' : 'border-beige'
                           }`}
                         />
                       </div>
                       <p className="text-xs text-ink-muted mt-1">
                         Rental rate per booking.
                       </p>
-                      {errors.rent_price && <p className="text-xs font-semibold text-maroon mt-1">{errors.rent_price}</p>}
+                      {errors.rent_price && <p className="text-xs font-semibold text-brown mt-1">{errors.rent_price}</p>}
                     </div>
 
                     <div>
@@ -1157,8 +1157,8 @@ export default function PieceForm({
                           placeholder="0"
                           min="0"
                           step="50"
-                          className={`w-full pl-8 pr-4 py-2.5 min-h-[44px] rounded-xl border text-base lg:text-sm text-ink bg-surface focus:ring-2 focus:ring-maroon/25 focus:border-maroon focus:outline-none ${
-                            errors.default_deposit ? 'border-maroon focus:ring-maroon/20' : 'border-sand'
+                          className={`w-full pl-8 pr-4 py-2.5 min-h-[44px] rounded-xl border text-base lg:text-sm text-ink bg-surface focus:ring-2 focus:ring-brown/25 focus:border-brown focus:outline-none ${
+                            errors.default_deposit ? 'border-brown focus:ring-brown/20' : 'border-beige'
                           }`}
                         />
                       </div>
@@ -1166,7 +1166,7 @@ export default function PieceForm({
                         Applies only to rental transactions.
                       </p>
                       {errors.default_deposit && (
-                        <p className="text-xs font-semibold text-maroon mt-1">{errors.default_deposit}</p>
+                        <p className="text-xs font-semibold text-brown mt-1">{errors.default_deposit}</p>
                       )}
                     </div>
                   </div>
@@ -1177,14 +1177,14 @@ export default function PieceForm({
             {/* SELL PRICING (dynamically shown when Sell is enabled) */}
             <div className={`accordion-grid ${showSaleCard ? 'is-open' : ''}`} aria-hidden={!showSaleCard}>
               <div className="accordion-grid-inner">
-                <div className="p-4 rounded-xl border border-sand bg-ivory/50 space-y-3">
-                  <h4 className="text-xs font-bold uppercase tracking-[0.14em] text-maroon">
+                <div className="p-4 rounded-xl border border-beige bg-cream/50 space-y-3">
+                  <h4 className="text-xs font-bold uppercase tracking-[0.14em] text-brown">
                     Sell Pricing
                   </h4>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                       <label className="block text-sm font-semibold text-ink mb-1">
-                        Selling Price (₹) <span className="text-maroon">*</span>
+                        Selling Price (₹) <span className="text-brown">*</span>
                       </label>
                       <div className="relative">
                         <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-ink-muted font-bold text-sm">
@@ -1200,12 +1200,12 @@ export default function PieceForm({
                           placeholder="0"
                           min="0"
                           step="50"
-                          className={`w-full pl-8 pr-4 py-2.5 min-h-[44px] rounded-xl border text-base lg:text-sm text-ink bg-surface focus:ring-2 focus:ring-maroon/25 focus:border-maroon focus:outline-none ${
-                            errors.sale_price ? 'border-maroon focus:ring-maroon/20' : 'border-sand'
+                          className={`w-full pl-8 pr-4 py-2.5 min-h-[44px] rounded-xl border text-base lg:text-sm text-ink bg-surface focus:ring-2 focus:ring-brown/25 focus:border-brown focus:outline-none ${
+                            errors.sale_price ? 'border-brown focus:ring-brown/20' : 'border-beige'
                           }`}
                         />
                       </div>
-                      {errors.sale_price && <p className="text-xs font-semibold text-maroon mt-1">{errors.sale_price}</p>}
+                      {errors.sale_price && <p className="text-xs font-semibold text-brown mt-1">{errors.sale_price}</p>}
                     </div>
 
                     <div>
@@ -1226,8 +1226,8 @@ export default function PieceForm({
                           placeholder="0"
                           min="0"
                           step="50"
-                          className={`w-full pl-8 pr-4 py-2.5 min-h-[44px] rounded-xl border text-base lg:text-sm text-ink bg-surface focus:ring-2 focus:ring-maroon/25 focus:border-maroon focus:outline-none ${
-                            errors.sale_discount ? 'border-maroon focus:ring-maroon/20' : 'border-sand'
+                          className={`w-full pl-8 pr-4 py-2.5 min-h-[44px] rounded-xl border text-base lg:text-sm text-ink bg-surface focus:ring-2 focus:ring-brown/25 focus:border-brown focus:outline-none ${
+                            errors.sale_discount ? 'border-brown focus:ring-brown/20' : 'border-beige'
                           }`}
                         />
                       </div>
@@ -1235,7 +1235,7 @@ export default function PieceForm({
                         Pre-filled on new sale orders.
                       </p>
                       {errors.sale_discount && (
-                        <p className="text-xs font-semibold text-maroon mt-1">{errors.sale_discount}</p>
+                        <p className="text-xs font-semibold text-brown mt-1">{errors.sale_discount}</p>
                       )}
                     </div>
                   </div>
@@ -1251,7 +1251,7 @@ export default function PieceForm({
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div>
                   <label className="block text-sm font-semibold text-ink mb-1">
-                    Stock Quantity <span className="text-maroon">*</span>
+                    Stock Quantity <span className="text-brown">*</span>
                   </label>
                   <input
                     type="number"
@@ -1261,12 +1261,12 @@ export default function PieceForm({
                     step="1"
                     value={formData.stock_quantity}
                     onChange={handleChange}
-                    className={`w-full px-3.5 py-3 min-h-[44px] rounded-xl border text-base lg:text-sm text-ink bg-surface focus:ring-2 focus:ring-maroon/25 focus:border-maroon focus:outline-none ${
-                      errors.stock_quantity ? 'border-maroon focus:ring-maroon/20' : 'border-sand'
+                    className={`w-full px-3.5 py-3 min-h-[44px] rounded-xl border text-base lg:text-sm text-ink bg-surface focus:ring-2 focus:ring-brown/25 focus:border-brown focus:outline-none ${
+                      errors.stock_quantity ? 'border-brown focus:ring-brown/20' : 'border-beige'
                     }`}
                   />
                   {errors.stock_quantity && (
-                    <p className="text-xs font-semibold text-maroon mt-1">{errors.stock_quantity}</p>
+                    <p className="text-xs font-semibold text-brown mt-1">{errors.stock_quantity}</p>
                   )}
                 </div>
 
@@ -1281,7 +1281,7 @@ export default function PieceForm({
                     onChange={handleChange}
                     maxLength={60}
                     placeholder={`e.g. ${SHOP_CONFIG.skuPrefix}0042`}
-                    className="w-full px-3.5 py-3 min-h-[44px] rounded-xl border border-sand text-base lg:text-sm text-ink font-mono bg-surface focus:ring-2 focus:ring-maroon/25 focus:border-maroon focus:outline-none"
+                    className="w-full px-3.5 py-3 min-h-[44px] rounded-xl border border-beige text-base lg:text-sm text-ink font-mono bg-surface focus:ring-2 focus:ring-brown/25 focus:border-brown focus:outline-none"
                   />
                 </div>
 
@@ -1291,7 +1291,7 @@ export default function PieceForm({
                     name="status"
                     value={formData.status}
                     onChange={handleChange}
-                    className="w-full px-3.5 py-3 min-h-[44px] rounded-xl border border-sand text-base lg:text-sm text-ink focus:ring-2 focus:ring-maroon/25 focus:border-maroon focus:outline-none bg-surface"
+                    className="w-full px-3.5 py-3 min-h-[44px] rounded-xl border border-beige text-base lg:text-sm text-ink focus:ring-2 focus:ring-brown/25 focus:border-brown focus:outline-none bg-surface"
                   >
                     <option value="available">Available</option>
                     <option value="rented">Rented Out</option>
@@ -1305,7 +1305,7 @@ export default function PieceForm({
       })()}
 
       {/* Multi-Photo Gallery Manager */}
-      <div className="space-y-3 pt-2 border-t border-sand">
+      <div className="space-y-3 pt-2 border-t border-beige">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
           <div>
             <label className="block text-sm font-semibold text-ink">
@@ -1316,7 +1316,7 @@ export default function PieceForm({
             </p>
             <ImageUploadHint placement="product" />
           </div>
-          <label className="inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[44px] bg-maroon-light hover:bg-maroon text-maroon hover:text-white border border-maroon-border font-semibold text-sm rounded-xl transition-colors cursor-pointer self-start sm:self-auto">
+          <label className="inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[44px] bg-cream hover:bg-brown text-brown hover:text-white border border-tan font-semibold text-sm rounded-xl transition-colors cursor-pointer self-start sm:self-auto">
             <Upload className="w-4 h-4" />
             <span>Add Photos</span>
             <input
@@ -1331,9 +1331,9 @@ export default function PieceForm({
         </div>
 
         {photos.length === 0 ? (
-          <label className="block border-2 border-dashed border-sand rounded-xl p-6 text-center hover:border-maroon transition-colors bg-ivory cursor-pointer">
+          <label className="block border-2 border-dashed border-beige rounded-xl p-6 text-center hover:border-brown transition-colors bg-cream cursor-pointer">
             <Upload className="w-8 h-8 text-ink-muted mx-auto mb-2" />
-            <span className="text-sm font-semibold text-maroon hover:text-maroon-hover">
+            <span className="text-sm font-semibold text-brown hover:text-brown-mid">
               Choose garment photos
             </span>
             <p className="text-xs text-ink-muted mt-1">
@@ -1352,10 +1352,10 @@ export default function PieceForm({
             {photos.map((item, idx) => (
               <div
                 key={item.localId}
-                className="flex flex-col sm:flex-row sm:items-center gap-3 p-3 rounded-xl border border-sand bg-ivory/60"
+                className="flex flex-col sm:flex-row sm:items-center gap-3 p-3 rounded-xl border border-beige bg-cream/60"
               >
                 <div className="flex items-center gap-3 min-w-0">
-                  <div className="relative w-20 h-20 rounded-lg overflow-hidden border border-sand bg-maroon-deep flex-shrink-0 flex items-center justify-center">
+                  <div className="relative w-20 h-20 rounded-lg overflow-hidden border border-beige bg-brown flex-shrink-0 flex items-center justify-center">
                     {item.previewUrl ? (
                       <img
                         src={item.previewUrl}
@@ -1363,10 +1363,10 @@ export default function PieceForm({
                         className="w-full h-full object-cover"
                       />
                     ) : (
-                      <AlertCircle className="w-6 h-6 text-gold-light" />
+                      <AlertCircle className="w-6 h-6 text-beige" />
                     )}
                     {coverPhoto?.localId === item.localId && item.status === 'ready' && (
-                      <span className="absolute top-1 left-1 px-1.5 py-0.5 rounded bg-maroon text-white text-[10px] font-bold uppercase tracking-wider shadow">
+                      <span className="absolute top-1 left-1 px-1.5 py-0.5 rounded bg-brown text-white text-[10px] font-bold uppercase tracking-wider shadow">
                         Cover
                       </span>
                     )}
@@ -1378,7 +1378,7 @@ export default function PieceForm({
                       type="button"
                       onClick={() => movePhoto(idx, -1)}
                       disabled={idx === 0}
-                      className="p-2 min-w-[44px] min-h-[44px] rounded-lg border border-sand bg-surface text-ink disabled:opacity-40 cursor-pointer flex items-center justify-center"
+                      className="p-2 min-w-[44px] min-h-[44px] rounded-lg border border-beige bg-surface text-ink disabled:opacity-40 cursor-pointer flex items-center justify-center"
                       aria-label="Move photo up"
                     >
                       <ArrowUp className="w-4 h-4" />
@@ -1387,7 +1387,7 @@ export default function PieceForm({
                       type="button"
                       onClick={() => movePhoto(idx, 1)}
                       disabled={idx === photos.length - 1}
-                      className="p-2 min-w-[44px] min-h-[44px] rounded-lg border border-sand bg-surface text-ink disabled:opacity-40 cursor-pointer flex items-center justify-center"
+                      className="p-2 min-w-[44px] min-h-[44px] rounded-lg border border-beige bg-surface text-ink disabled:opacity-40 cursor-pointer flex items-center justify-center"
                       aria-label="Move photo down"
                     >
                       <ArrowDown className="w-4 h-4" />
@@ -1395,7 +1395,7 @@ export default function PieceForm({
                     <button
                       type="button"
                       onClick={() => removePhotoAt(item.localId)}
-                      className="p-2 min-w-[44px] min-h-[44px] rounded-lg border border-maroon/35 bg-ivory-soft text-maroon cursor-pointer flex items-center justify-center"
+                      className="p-2 min-w-[44px] min-h-[44px] rounded-lg border border-brown/35 bg-beige/40 text-brown cursor-pointer flex items-center justify-center"
                       aria-label="Remove photo"
                     >
                       <X className="w-4 h-4" />
@@ -1407,7 +1407,7 @@ export default function PieceForm({
                   <div className="flex items-center justify-between gap-2">
                     <div className="flex items-center gap-2 text-xs">
                       {item.status === 'uploading' && (
-                        <span className="inline-flex items-center gap-1.5 font-semibold text-maroon">
+                        <span className="inline-flex items-center gap-1.5 font-semibold text-brown">
                           <Loader2 className="w-3.5 h-3.5 animate-spin" />
                           <span>{item.stage || 'Uploading image...'}</span>
                           {typeof item.progress === 'number' && (
@@ -1416,12 +1416,12 @@ export default function PieceForm({
                         </span>
                       )}
                       {item.status === 'ready' && (
-                        <span className="font-semibold text-emerald-800">
+                        <span className="font-semibold text-brown">
                           {coverPhoto?.localId === item.localId ? 'Cover Photo' : `Photo #${idx + 1}`} · Image uploaded successfully.
                         </span>
                       )}
                       {item.status === 'error' && (
-                        <span className="font-semibold text-maroon flex items-center gap-1">
+                        <span className="font-semibold text-brown flex items-center gap-1">
                           <AlertCircle className="w-3.5 h-3.5 flex-shrink-0" />
                           <span>{item.error || 'Image upload failed. Please try again.'}</span>
                         </span>
@@ -1432,7 +1432,7 @@ export default function PieceForm({
                       <button
                         type="button"
                         onClick={() => handleRetryPhoto(item.localId)}
-                        className="inline-flex items-center gap-1 px-2.5 py-2 min-h-[44px] text-xs font-semibold text-maroon hover:underline cursor-pointer"
+                        className="inline-flex items-center gap-1 px-2.5 py-2 min-h-[44px] text-xs font-semibold text-brown hover:underline cursor-pointer"
                       >
                         <RotateCcw className="w-3 h-3" /> Retry
                       </button>
@@ -1441,7 +1441,7 @@ export default function PieceForm({
 
                   {item.status === 'uploading' && (
                     <div
-                      className="w-full h-1.5 rounded-full bg-sand overflow-hidden"
+                      className="w-full h-1.5 rounded-full bg-beige overflow-hidden"
                       role="progressbar"
                       aria-valuemin={0}
                       aria-valuemax={100}
@@ -1449,11 +1449,11 @@ export default function PieceForm({
                     >
                       {typeof item.progress === 'number' ? (
                         <div
-                          className="h-full bg-maroon rounded-full transition-[width] duration-200"
+                          className="h-full bg-brown rounded-full transition-[width] duration-200"
                           style={{ width: `${Math.max(4, item.progress)}%` }}
                         />
                       ) : (
-                        <div className="h-full w-full bg-maroon/65 animate-pulse rounded-full" />
+                        <div className="h-full w-full bg-brown/65 animate-pulse rounded-full" />
                       )}
                     </div>
                   )}
@@ -1469,7 +1469,7 @@ export default function PieceForm({
                         value={item.alt_text}
                         onChange={(e) => updateAltText(item.localId, e.target.value)}
                         placeholder={formData.name.trim() || 'Alt text (defaults to piece name)'}
-                        className="w-full px-3 py-2 min-h-[44px] rounded-lg border border-sand bg-surface text-base lg:text-xs text-ink focus:ring-2 focus:ring-maroon/20 focus:border-maroon focus:outline-none"
+                        className="w-full px-3 py-2 min-h-[44px] rounded-lg border border-beige bg-surface text-base lg:text-xs text-ink focus:ring-2 focus:ring-brown/20 focus:border-brown focus:outline-none"
                       />
                     </div>
                   )}
@@ -1481,7 +1481,7 @@ export default function PieceForm({
                     type="button"
                     onClick={() => movePhoto(idx, -1)}
                     disabled={idx === 0}
-                    className="p-2 min-w-[44px] min-h-[44px] rounded-lg border border-sand bg-surface text-ink hover:bg-ivory-soft disabled:opacity-40 cursor-pointer flex items-center justify-center"
+                    className="p-2 min-w-[44px] min-h-[44px] rounded-lg border border-beige bg-surface text-ink hover:bg-beige/40 disabled:opacity-40 cursor-pointer flex items-center justify-center"
                     title="Move up"
                     aria-label="Move photo up"
                   >
@@ -1491,7 +1491,7 @@ export default function PieceForm({
                     type="button"
                     onClick={() => movePhoto(idx, 1)}
                     disabled={idx === photos.length - 1}
-                    className="p-2 min-w-[44px] min-h-[44px] rounded-lg border border-sand bg-surface text-ink hover:bg-ivory-soft disabled:opacity-40 cursor-pointer flex items-center justify-center"
+                    className="p-2 min-w-[44px] min-h-[44px] rounded-lg border border-beige bg-surface text-ink hover:bg-beige/40 disabled:opacity-40 cursor-pointer flex items-center justify-center"
                     title="Move down"
                     aria-label="Move photo down"
                   >
@@ -1500,7 +1500,7 @@ export default function PieceForm({
                   <button
                     type="button"
                     onClick={() => removePhotoAt(item.localId)}
-                    className="p-2 min-w-[44px] min-h-[44px] rounded-lg border border-maroon/35 bg-ivory-soft text-maroon hover:bg-sand/60 cursor-pointer flex items-center justify-center"
+                    className="p-2 min-w-[44px] min-h-[44px] rounded-lg border border-brown/35 bg-beige/40 text-brown hover:bg-beige/60 cursor-pointer flex items-center justify-center"
                     title="Remove photo"
                     aria-label="Remove photo"
                   >
@@ -1511,15 +1511,15 @@ export default function PieceForm({
             ))}
           </div>
         )}
-        {errors.photo && <p className="text-xs font-semibold text-maroon mt-1">{errors.photo}</p>}
+        {errors.photo && <p className="text-xs font-semibold text-brown mt-1">{errors.photo}</p>}
       </div>
 
       {/* Website Listing + Live Public Preview */}
-      <div className="pt-4 border-t border-sand grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <div className="pt-4 border-t border-beige grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         {/* Website Listing Controls */}
         <div className="lg:col-span-7 space-y-5">
           <div className="flex items-center gap-2">
-            <Globe className="w-5 h-5 text-maroon" />
+            <Globe className="w-5 h-5 text-brown" />
             <div>
               <h3 className="font-display text-xl font-bold text-ink leading-tight">
                 Website Listing
@@ -1531,7 +1531,7 @@ export default function PieceForm({
           </div>
 
           {/* Published Toggle */}
-          <div className="p-4 rounded-xl border border-sand bg-ivory/70 space-y-2">
+          <div className="p-4 rounded-xl border border-beige bg-cream/70 space-y-2">
             <div className="flex items-center justify-between gap-4">
               <div>
                 <div className="text-sm font-semibold text-ink">Publish on website</div>
@@ -1562,8 +1562,8 @@ export default function PieceForm({
                 <span
                   className={`relative inline-flex h-7 w-12 items-center rounded-full border transition-colors ${
                     formData.is_published
-                      ? 'bg-maroon border-maroon'
-                      : 'bg-sand border-sand'
+                      ? 'bg-brown border-brown'
+                      : 'bg-beige border-beige'
                   }`}
                 >
                   <span
@@ -1575,22 +1575,22 @@ export default function PieceForm({
               </button>
             </div>
             {readyPhotos.length === 0 && (
-              <p className="text-xs font-medium text-amber-800 bg-amber-50 border border-amber-200 rounded-lg px-3 py-2">
+              <p className="text-xs font-medium text-ink bg-beige/60 border border-tan rounded-lg px-3 py-2">
                 No photo uploaded yet — a placeholder will be shown on the website until you add photos.
               </p>
             )}
-            {errors.publish && <p className="text-xs text-maroon font-medium">{errors.publish}</p>}
+            {errors.publish && <p className="text-xs text-brown font-medium">{errors.publish}</p>}
           </div>
 
           {/* Mode Badges on Website Preview (no prices) */}
           <div className="flex flex-wrap gap-1.5 pt-0.5">
             {(formData.listing_type === 'sale' || formData.listing_type === 'both') && (
-              <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-maroon-light text-maroon border border-maroon-border">
+              <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-cream text-brown border border-tan">
                 Buy
               </span>
             )}
             {(formData.listing_type === 'rent' || formData.listing_type === 'both') && (
-              <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-gold-light text-ink border border-gold/50">
+              <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-beige text-ink border border-tan/50">
                 Rent
               </span>
             )}
@@ -1598,10 +1598,10 @@ export default function PieceForm({
 
           {/* Featured & Sold out toggles */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <label className="flex items-center justify-between gap-3 p-3.5 rounded-xl border border-sand bg-surface cursor-pointer hover:border-gold transition-colors">
+            <label className="flex items-center justify-between gap-3 p-3.5 rounded-xl border border-beige bg-surface cursor-pointer hover:border-tan transition-colors">
               <div>
                 <div className="text-sm font-semibold text-ink flex items-center gap-1.5">
-                  <Star className="w-4 h-4 text-gold-dark" />
+                  <Star className="w-4 h-4 text-brown-mid" />
                   Featured
                 </div>
                 <div className="text-xs text-ink-muted">Highlight on home page</div>
@@ -1612,11 +1612,11 @@ export default function PieceForm({
                 onChange={(e) =>
                   setFormData((prev) => ({ ...prev, is_featured: e.target.checked }))
                 }
-                className="w-5 h-5 accent-maroon rounded cursor-pointer"
+                className="w-5 h-5 accent-brown rounded cursor-pointer"
               />
             </label>
 
-            <label className="flex items-center justify-between gap-3 p-3.5 rounded-xl border border-sand bg-surface cursor-pointer hover:border-maroon-border transition-colors">
+            <label className="flex items-center justify-between gap-3 p-3.5 rounded-xl border border-beige bg-surface cursor-pointer hover:border-tan transition-colors">
               <div>
                 <div className="text-sm font-semibold text-ink">Sold out</div>
                 <div className="text-xs text-ink-muted">Show sold out tag publicly</div>
@@ -1627,7 +1627,7 @@ export default function PieceForm({
                 onChange={(e) =>
                   setFormData((prev) => ({ ...prev, is_sold_out: e.target.checked }))
                 }
-                className="w-5 h-5 accent-maroon rounded cursor-pointer"
+                className="w-5 h-5 accent-brown rounded cursor-pointer"
               />
             </label>
           </div>
@@ -1643,7 +1643,7 @@ export default function PieceForm({
               </label>
               <span
                 className={`text-xs font-medium ${
-                  formData.public_description.length >= 580 ? 'text-maroon' : 'text-ink-muted'
+                  formData.public_description.length >= 580 ? 'text-brown' : 'text-ink-muted'
                 }`}
               >
                 {formData.public_description.length} / 600
@@ -1657,20 +1657,20 @@ export default function PieceForm({
               value={formData.public_description}
               onChange={handleChange}
               placeholder="Describe the fabric, embroidery, styling notes, or occasions (no prices)."
-              className="w-full px-3.5 py-2.5 rounded-xl border border-sand text-base lg:text-sm text-ink focus:ring-2 focus:ring-maroon/25 focus:border-maroon focus:outline-none"
+              className="w-full px-3.5 py-2.5 rounded-xl border border-beige text-base lg:text-sm text-ink focus:ring-2 focus:ring-brown/25 focus:border-brown focus:outline-none"
             />
           </div>
         </div>
 
         {/* Live Public Preview Mini Card */}
         <div className="lg:col-span-5">
-          <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-gold-dark mb-2.5">
+          <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-brown-mid mb-2.5">
             <Eye className="w-4 h-4" />
             <span>Public Website Preview</span>
           </div>
-          <div className="bg-ivory rounded-2xl border border-sand p-3.5 shadow-sm max-w-sm">
-            <div className="bg-surface rounded-xl border border-sand overflow-hidden">
-              <div className="relative aspect-[4/3] w-full bg-maroon-deep overflow-hidden flex items-center justify-center">
+          <div className="bg-cream rounded-2xl border border-beige p-3.5 shadow-sm max-w-sm">
+            <div className="bg-surface rounded-xl border border-beige overflow-hidden">
+              <div className="relative aspect-[4/3] w-full bg-brown overflow-hidden flex items-center justify-center">
                 {coverPhoto?.previewUrl ? (
                   <img
                     src={coverPhoto.previewUrl}
@@ -1682,14 +1682,14 @@ export default function PieceForm({
 
                 <div className="absolute top-2.5 left-2.5 flex flex-wrap gap-1.5">
                   {formData.is_featured && (
-                    <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-gold-light text-ink border border-gold/50 shadow-xs">
+                    <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-beige text-ink border border-tan/50 shadow-xs">
                       Featured
                     </span>
                   )}
                 </div>
 
                 {formData.is_sold_out && (
-                  <span className="absolute bottom-2.5 right-2.5 px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-ink text-ivory shadow">
+                  <span className="absolute bottom-2.5 right-2.5 px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider bg-ink text-cream shadow">
                     Sold Out
                   </span>
                 )}
@@ -1697,7 +1697,7 @@ export default function PieceForm({
 
               <div className="p-4 space-y-2">
                 <div className="flex items-center justify-between gap-2 text-[11px]">
-                  <span className="inline-flex items-center gap-1 text-maroon bg-maroon-light border border-maroon-border px-2 py-0.5 rounded font-semibold uppercase tracking-wider">
+                  <span className="inline-flex items-center gap-1 text-brown bg-cream border border-tan px-2 py-0.5 rounded font-semibold uppercase tracking-wider">
                     <Tag className="w-3 h-3" />
                     {displayCategory}
                   </span>
@@ -1718,15 +1718,15 @@ export default function PieceForm({
                   </p>
                 )}
 
-                <div className="pt-2 border-t border-sand flex items-center justify-between text-xs">
+                <div className="pt-2 border-t border-beige flex items-center justify-between text-xs">
                   <span
                     className={`font-semibold ${
-                      formData.is_published ? 'text-emerald-800' : 'text-ink-muted'
+                      formData.is_published ? 'text-brown' : 'text-ink-muted'
                     }`}
                   >
                     {formData.is_published ? 'Live on website' : 'Hidden draft'}
                   </span>
-                  <span className="font-semibold text-maroon">Enquire &rarr;</span>
+                  <span className="font-semibold text-brown">Enquire &rarr;</span>
                 </div>
               </div>
             </div>
@@ -1735,19 +1735,19 @@ export default function PieceForm({
       </div>
 
       {/* Submit Button (sticky mobile bar) */}
-      <div className="sticky bottom-0 z-20 -mx-5 sm:mx-0 px-5 sm:px-0 py-3 sm:py-0 sm:pt-4 bg-surface/95 sm:bg-transparent backdrop-blur-md sm:backdrop-blur-none border-t border-sand flex flex-col-reverse sm:flex-row justify-end gap-3">
+      <div className="sticky bottom-0 z-20 -mx-5 sm:mx-0 px-5 sm:px-0 py-3 sm:py-0 sm:pt-4 bg-surface/95 sm:bg-transparent backdrop-blur-md sm:backdrop-blur-none border-t border-beige flex flex-col-reverse sm:flex-row justify-end gap-3">
         {onCancel ? (
           <button
             type="button"
             onClick={onCancel}
-            className="w-full sm:w-auto inline-flex items-center justify-center px-5 py-3 rounded-xl border border-sand text-sm font-semibold text-ink hover:bg-ivory-soft transition-colors min-h-[44px] cursor-pointer"
+            className="w-full sm:w-auto inline-flex items-center justify-center px-5 py-3 rounded-xl border border-beige text-sm font-semibold text-ink hover:bg-beige/40 transition-colors min-h-[44px] cursor-pointer"
           >
             Cancel
           </button>
         ) : (
           <Link
             to="/admin/inventory"
-            className="w-full sm:w-auto inline-flex items-center justify-center px-5 py-3 rounded-xl border border-sand text-sm font-semibold text-ink hover:bg-ivory-soft transition-colors min-h-[44px]"
+            className="w-full sm:w-auto inline-flex items-center justify-center px-5 py-3 rounded-xl border border-beige text-sm font-semibold text-ink hover:bg-beige/40 transition-colors min-h-[44px]"
           >
             Cancel
           </Link>
@@ -1755,7 +1755,7 @@ export default function PieceForm({
         <button
           type="submit"
           disabled={isSubmitting || uploadingCount > 0}
-          className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-maroon hover:bg-maroon-hover text-white font-semibold text-sm transition-colors shadow-sm disabled:opacity-50 min-h-[44px] cursor-pointer"
+          className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-brown hover:bg-brown-mid text-white font-semibold text-sm transition-colors shadow-sm disabled:opacity-50 min-h-[44px] cursor-pointer"
         >
           {isSubmitting ? (
             <>

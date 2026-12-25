@@ -10,14 +10,14 @@ export default function ProtectedRoute() {
   if (loading) {
     return (
       <div
-        className="min-h-[100dvh] bg-ivory flex items-center justify-center p-4"
+        className="min-h-[100dvh] bg-cream flex items-center justify-center p-4"
         role="status"
         aria-live="polite"
       >
         <div className="flex flex-col items-center gap-3 text-center">
           <BrandLogo size="circle" variant="circle" />
           <div className="inline-flex items-center gap-2 text-sm font-medium text-ink-muted">
-            <Loader2 className="w-4 h-4 animate-spin text-maroon" />
+            <Loader2 className="w-4 h-4 animate-spin text-brown" />
             <span>Checking session...</span>
           </div>
         </div>

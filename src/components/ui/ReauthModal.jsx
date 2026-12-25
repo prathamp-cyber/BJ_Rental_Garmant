@@ -89,9 +89,9 @@ export default function ReauthModal({
       aria-modal="true"
       aria-labelledby="reauth-modal-title"
     >
-      <div className="w-full max-w-md bg-surface rounded-2xl border border-sand shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-200 my-auto">
-        <div className="p-5 sm:p-6 border-b border-sand flex items-start gap-3 bg-amber-50/60">
-          <div className="w-10 h-10 rounded-full bg-amber-100 text-amber-800 flex items-center justify-center flex-shrink-0 border border-amber-200">
+      <div className="w-full max-w-md bg-surface rounded-2xl border border-beige shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-200 my-auto">
+        <div className="p-5 sm:p-6 border-b border-beige flex items-start gap-3 bg-beige/60">
+          <div className="w-10 h-10 rounded-full bg-beige/60 text-ink flex items-center justify-center flex-shrink-0 border border-tan">
             <ShieldAlert className="w-5 h-5" />
           </div>
           <div className="min-w-0">
@@ -108,9 +108,9 @@ export default function ReauthModal({
           {error && (
             <div
               role="alert"
-              className="bg-ivory-soft border border-maroon/40 text-ink p-3 rounded-xl flex items-start gap-2.5 text-xs font-semibold"
+              className="bg-beige/40 border border-brown/40 text-ink p-3 rounded-xl flex items-start gap-2.5 text-xs font-semibold"
             >
-              <AlertCircle className="w-4 h-4 flex-shrink-0 mt-0.5 text-maroon" />
+              <AlertCircle className="w-4 h-4 flex-shrink-0 mt-0.5 text-brown" />
               <span>{error}</span>
             </div>
           )}
@@ -134,15 +134,15 @@ export default function ReauthModal({
                 aria-invalid={Boolean(fieldErrors.email)}
                 aria-describedby={fieldErrors.email ? 'reauth-email-error' : undefined}
                 placeholder="owner@example.com"
-                className={`w-full pl-10 pr-4 py-2.5 bg-ivory-soft border rounded-xl text-sm text-ink placeholder:text-ink-muted/60 focus:outline-none focus:ring-2 min-h-[44px] ${
+                className={`w-full pl-10 pr-4 py-2.5 bg-beige/40 border rounded-xl text-sm text-ink placeholder:text-ink-muted/60 focus:outline-none focus:ring-2 min-h-[44px] ${
                   fieldErrors.email
-                    ? 'border-maroon focus:border-maroon-deep focus:ring-maroon/20'
-                    : 'border-sand focus:ring-maroon/20 focus:border-maroon'
+                    ? 'border-brown focus:border-ink focus:ring-brown/20'
+                    : 'border-beige focus:ring-brown/20 focus:border-brown'
                 }`}
               />
             </div>
             {fieldErrors.email && (
-              <p id="reauth-email-error" role="alert" className="mt-1.5 text-xs font-semibold text-maroon">
+              <p id="reauth-email-error" role="alert" className="mt-1.5 text-xs font-semibold text-brown">
                 {fieldErrors.email}
               </p>
             )}
@@ -168,10 +168,10 @@ export default function ReauthModal({
                 aria-invalid={Boolean(fieldErrors.password)}
                 aria-describedby={fieldErrors.password ? 'reauth-password-error' : undefined}
                 placeholder="Enter password"
-                className={`w-full pl-10 pr-11 py-2.5 bg-ivory-soft border rounded-xl text-sm text-ink placeholder:text-ink-muted/60 focus:outline-none focus:ring-2 min-h-[44px] ${
+                className={`w-full pl-10 pr-11 py-2.5 bg-beige/40 border rounded-xl text-sm text-ink placeholder:text-ink-muted/60 focus:outline-none focus:ring-2 min-h-[44px] ${
                   fieldErrors.password
-                    ? 'border-maroon focus:border-maroon-deep focus:ring-maroon/20'
-                    : 'border-sand focus:ring-maroon/20 focus:border-maroon'
+                    ? 'border-brown focus:border-ink focus:ring-brown/20'
+                    : 'border-beige focus:ring-brown/20 focus:border-brown'
                 }`}
               />
               <button
@@ -184,7 +184,7 @@ export default function ReauthModal({
               </button>
             </div>
             {fieldErrors.password && (
-              <p id="reauth-password-error" role="alert" className="mt-1.5 text-xs font-semibold text-maroon">
+              <p id="reauth-password-error" role="alert" className="mt-1.5 text-xs font-semibold text-brown">
                 {fieldErrors.password}
               </p>
             )}
@@ -206,7 +206,7 @@ export default function ReauthModal({
                 value={totpCode}
                 onChange={(e) => setTotpCode(e.target.value.replace(/\D/g, '').slice(0, 6))}
                 placeholder="000000"
-                className="w-full px-4 py-2.5 bg-ivory-soft border border-sand rounded-xl text-sm tracking-[0.35em] text-center text-ink font-semibold focus:outline-none focus:ring-2 focus:ring-maroon/20 focus:border-maroon min-h-[44px]"
+                className="w-full px-4 py-2.5 bg-beige/40 border border-beige rounded-xl text-sm tracking-[0.35em] text-center text-ink font-semibold focus:outline-none focus:ring-2 focus:ring-brown/20 focus:border-brown min-h-[44px]"
               />
             </div>
           )}
@@ -216,14 +216,14 @@ export default function ReauthModal({
               type="button"
               onClick={onSignOutRedirect}
               disabled={submitting}
-              className="px-4 py-2.5 rounded-xl border border-sand text-xs font-semibold text-ink-muted hover:text-ink hover:bg-ivory-soft transition-colors min-h-[44px] cursor-pointer disabled:opacity-50"
+              className="px-4 py-2.5 rounded-xl border border-beige text-xs font-semibold text-ink-muted hover:text-ink hover:bg-beige/40 transition-colors min-h-[44px] cursor-pointer disabled:opacity-50"
             >
               Sign out instead
             </button>
             <button
               type="submit"
               disabled={submitting}
-              className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-maroon hover:bg-maroon-hover text-white text-sm font-semibold shadow-sm transition-colors min-h-[44px] cursor-pointer disabled:opacity-50"
+              className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-brown hover:bg-brown-mid text-white text-sm font-semibold shadow-sm transition-colors min-h-[44px] cursor-pointer disabled:opacity-50"
             >
               {submitting ? (
                 <>

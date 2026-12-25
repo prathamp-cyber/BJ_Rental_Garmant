@@ -13,8 +13,8 @@ export default function BookingTable({ bookings = [] }) {
   const navigate = useNavigate()
   if (bookings.length === 0) {
     return (
-      <div className="bg-surface rounded-xl border border-sand p-8 sm:p-12 text-center shadow-sm">
-        <div className="w-12 h-12 rounded-full bg-maroon-light flex items-center justify-center mx-auto mb-4 text-maroon">
+      <div className="bg-surface rounded-xl border border-beige p-8 sm:p-12 text-center shadow-sm">
+        <div className="w-12 h-12 rounded-full bg-cream flex items-center justify-center mx-auto mb-4 text-brown">
           <Calendar className="w-6 h-6" />
         </div>
         <h3 className="font-display text-xl font-bold text-ink mb-1">No Transactions Found</h3>
@@ -23,7 +23,7 @@ export default function BookingTable({ bookings = [] }) {
         </p>
         <Link
           to="/admin/new-entry"
-          className="inline-flex items-center justify-center gap-2 px-5 py-2.5 min-h-[44px] bg-maroon text-white rounded-xl text-sm font-semibold hover:bg-maroon-hover transition-colors shadow-sm"
+          className="inline-flex items-center justify-center gap-2 px-5 py-2.5 min-h-[44px] bg-brown text-white rounded-xl text-sm font-semibold hover:bg-brown-mid transition-colors shadow-sm"
         >
           New Entry
         </Link>
@@ -44,16 +44,16 @@ export default function BookingTable({ bookings = [] }) {
             <div
               key={booking.id}
               onClick={() => navigate(`/admin/bookings/${booking.id}`)}
-              className="bg-surface rounded-xl border border-sand p-4 shadow-xs space-y-3 cursor-pointer hover:border-maroon/40 transition-colors"
+              className="bg-surface rounded-xl border border-beige p-4 shadow-xs space-y-3 cursor-pointer hover:border-brown/40 transition-colors"
             >
-              <div className="flex items-start justify-between gap-2 border-b border-sand pb-3">
+              <div className="flex items-start justify-between gap-2 border-b border-beige pb-3">
                 <div className="flex items-center gap-2.5 min-w-0">
-                  <div className="w-9 h-9 rounded-full bg-maroon-light text-maroon border border-maroon-border flex items-center justify-center font-bold text-xs flex-shrink-0">
+                  <div className="w-9 h-9 rounded-full bg-cream text-brown border border-tan flex items-center justify-center font-bold text-xs flex-shrink-0">
                     {booking.customer_name?.charAt(0)?.toUpperCase() || 'C'}
                   </div>
                   <div className="min-w-0">
                     <div className="flex items-center gap-1.5">
-                      <span className="font-mono text-[11px] font-bold text-maroon">
+                      <span className="font-mono text-[11px] font-bold text-brown">
                         {booking.booking_no}
                       </span>
                       <span className="font-bold text-ink text-sm truncate">{booking.customer_name}</span>
@@ -75,7 +75,7 @@ export default function BookingTable({ bookings = [] }) {
               </div>
 
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-lg bg-maroon-deep overflow-hidden flex-shrink-0 border border-sand flex items-center justify-center">
+                <div className="w-10 h-10 rounded-lg bg-brown overflow-hidden flex-shrink-0 border border-beige flex items-center justify-center">
                   {piece.photo_url ? (
                     <img
                       src={photoUrl(piece.photo_url, 480)}
@@ -93,7 +93,7 @@ export default function BookingTable({ bookings = [] }) {
                 <div className="flex-1 min-w-0">
                   <Link
                     to={`/admin/inventory/${piece.id}`}
-                    className="font-bold text-ink hover:text-maroon transition-colors text-sm truncate block"
+                    className="font-bold text-ink hover:text-brown transition-colors text-sm truncate block"
                   >
                     {piece.name || 'Unknown Piece'}
                     {itemCount > 1 ? ` (+${itemCount - 1} more)` : ''}
@@ -101,7 +101,7 @@ export default function BookingTable({ bookings = [] }) {
                   <div className="text-xs text-ink-muted flex items-center gap-2">
                     <span className="truncate">{piece.category}</span>
                     <span>•</span>
-                    <span className="font-mono bg-ivory-soft border border-sand px-1.5 py-0.5 rounded text-[11px] text-ink">
+                    <span className="font-mono bg-beige/40 border border-beige px-1.5 py-0.5 rounded text-[11px] text-ink">
                       {piece.size}
                     </span>
                   </div>
@@ -134,7 +134,7 @@ export default function BookingTable({ bookings = [] }) {
                 <Link
                   to={`/admin/bookings/${booking.id}`}
                   onClick={(e) => e.stopPropagation()}
-                  className="inline-flex items-center gap-1 text-xs font-semibold text-maroon hover:text-white bg-maroon-light hover:bg-maroon border border-maroon-border px-4 py-2 rounded-lg transition-colors min-h-[44px]"
+                  className="inline-flex items-center gap-1 text-xs font-semibold text-brown hover:text-white bg-cream hover:bg-brown border border-tan px-4 py-2 rounded-lg transition-colors min-h-[44px]"
                 >
                   Details <ArrowRight className="w-3.5 h-3.5" />
                 </Link>
@@ -145,10 +145,10 @@ export default function BookingTable({ bookings = [] }) {
       </div>
 
       {/* Desktop & Tablet Table View (sm+ screens) */}
-      <div className="hidden sm:block bg-surface rounded-xl border border-sand shadow-sm overflow-hidden">
+      <div className="hidden sm:block bg-surface rounded-xl border border-beige shadow-sm overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-sm text-ink-muted">
-            <thead className="bg-ivory-soft text-xs text-ink uppercase font-semibold border-b border-sand">
+            <thead className="bg-beige/40 text-xs text-ink uppercase font-semibold border-b border-beige">
               <tr>
                 <th className="px-5 py-3.5">Booking / Customer</th>
                 <th className="px-4 py-3.5">Type</th>
@@ -159,7 +159,7 @@ export default function BookingTable({ bookings = [] }) {
                 <th className="px-5 py-3.5 text-right">Action</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-sand">
+            <tbody className="divide-y divide-beige">
               {bookings.map((booking) => {
                 const piece = booking.piece || {}
                 const itemCount = Array.isArray(booking.items) ? booking.items.length : 1
@@ -176,16 +176,16 @@ export default function BookingTable({ bookings = [] }) {
                         navigate(`/admin/bookings/${booking.id}`)
                       }
                     }}
-                    className="hover:bg-ivory/70 transition-colors cursor-pointer focus-visible:outline-none focus-visible:bg-ivory/70"
+                    className="hover:bg-cream/70 transition-colors cursor-pointer focus-visible:outline-none focus-visible:bg-cream/70"
                   >
                     <td className="px-5 py-4 font-medium text-ink">
                       <div className="flex items-center gap-3">
-                        <div className="w-9 h-9 rounded-full bg-maroon-light text-maroon border border-maroon-border flex items-center justify-center font-bold text-xs flex-shrink-0">
+                        <div className="w-9 h-9 rounded-full bg-cream text-brown border border-tan flex items-center justify-center font-bold text-xs flex-shrink-0">
                           {booking.customer_name?.charAt(0)?.toUpperCase() || 'C'}
                         </div>
                         <div>
                           <div className="flex items-center gap-2">
-                            <span className="font-mono text-xs font-bold text-maroon">
+                            <span className="font-mono text-xs font-bold text-brown">
                               {booking.booking_no}
                             </span>
                             <span className="font-bold text-ink">{booking.customer_name}</span>
@@ -204,7 +204,7 @@ export default function BookingTable({ bookings = [] }) {
 
                     <td className="px-4 py-4">
                       <div className="flex items-center gap-3">
-                        <div className="w-10 h-10 rounded-lg bg-maroon-deep overflow-hidden flex-shrink-0 border border-sand flex items-center justify-center">
+                        <div className="w-10 h-10 rounded-lg bg-brown overflow-hidden flex-shrink-0 border border-beige flex items-center justify-center">
                           {piece.photo_url ? (
                             <img
                               src={photoUrl(piece.photo_url, 480)}
@@ -223,7 +223,7 @@ export default function BookingTable({ bookings = [] }) {
                           <Link
                             to={`/admin/inventory/${piece.id}`}
                             onClick={(e) => e.stopPropagation()}
-                            className="font-semibold text-ink hover:text-maroon transition-colors line-clamp-1"
+                            className="font-semibold text-ink hover:text-brown transition-colors line-clamp-1"
                           >
                             {piece.name || 'Unknown Piece'}
                             {itemCount > 1 ? ` (+${itemCount - 1} more)` : ''}
@@ -231,7 +231,7 @@ export default function BookingTable({ bookings = [] }) {
                           <div className="text-xs text-ink-muted flex items-center gap-2">
                             <span>{piece.category}</span>
                             <span>•</span>
-                            <span className="font-mono bg-ivory-soft border border-sand px-1.5 py-0.5 rounded text-[11px] text-ink">
+                            <span className="font-mono bg-beige/40 border border-beige px-1.5 py-0.5 rounded text-[11px] text-ink">
                               {piece.size}
                             </span>
                           </div>
@@ -266,7 +266,7 @@ export default function BookingTable({ bookings = [] }) {
                       <Link
                         to={`/admin/bookings/${booking.id}`}
                         onClick={(e) => e.stopPropagation()}
-                        className="inline-flex items-center gap-1 text-xs font-semibold text-maroon hover:text-white bg-maroon-light hover:bg-maroon border border-maroon-border px-3.5 py-2 rounded-lg transition-colors min-h-[44px]"
+                        className="inline-flex items-center gap-1 text-xs font-semibold text-brown hover:text-white bg-cream hover:bg-brown border border-tan px-3.5 py-2 rounded-lg transition-colors min-h-[44px]"
                       >
                         Details <ArrowRight className="w-3.5 h-3.5" />
                       </Link>

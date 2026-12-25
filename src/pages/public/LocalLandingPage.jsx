@@ -103,7 +103,7 @@ export default function LocalLandingPage() {
           aria-label="Breadcrumb"
           className="text-xs sm:text-sm text-ink-muted flex items-center gap-1.5 mb-5"
         >
-          <Link to="/" className="hover:text-maroon min-h-[44px] inline-flex items-center px-1 rounded">
+          <Link to="/" className="hover:text-brown min-h-[44px] inline-flex items-center px-1 rounded">
             Home
           </Link>
           <span aria-hidden="true">/</span>
@@ -112,7 +112,7 @@ export default function LocalLandingPage() {
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           <div className="lg:col-span-7 space-y-5">
-            <p className="text-[11px] font-bold uppercase tracking-[0.24em] text-gold-dark">
+            <p className="text-[11px] font-bold uppercase tracking-[0.24em] text-brown-mid">
               {page.eyebrow}
             </p>
             <h1 className="font-display text-3xl sm:text-5xl lg:text-[3.25rem] font-bold text-ink leading-[1.08]">
@@ -126,14 +126,14 @@ export default function LocalLandingPage() {
             <div className="flex flex-wrap items-center gap-3 pt-1">
               <Link
                 to={page.collectionHref}
-                className="btn-interactive cta-arrow-group inline-flex items-center gap-2 px-6 py-3 min-h-[44px] rounded-xl bg-maroon hover:bg-maroon-hover text-white text-sm font-semibold shadow-xs"
+                className="btn-interactive cta-arrow-group inline-flex items-center gap-2 px-6 py-3 min-h-[44px] rounded-xl bg-brown hover:bg-brown-mid text-white text-sm font-semibold shadow-xs"
               >
                 <span>{page.collectionLabel}</span>
                 <ArrowRight className="w-4 h-4 cta-arrow" />
               </Link>
               <Link
                 to="/contact"
-                className="btn-interactive inline-flex items-center gap-2 px-6 py-3 min-h-[44px] rounded-xl border border-sand bg-surface hover:border-maroon text-ink text-sm font-semibold"
+                className="btn-interactive inline-flex items-center gap-2 px-6 py-3 min-h-[44px] rounded-xl border border-beige bg-surface hover:border-brown text-ink text-sm font-semibold"
               >
                 <span>Book Showroom Visit</span>
               </Link>
@@ -141,7 +141,7 @@ export default function LocalLandingPage() {
           </div>
 
           <div className="lg:col-span-5">
-            <div className="relative aspect-[4/5] max-w-md mx-auto rounded-2xl overflow-hidden border border-sand bg-ivory-soft shadow-sm">
+            <div className="relative aspect-[4/5] max-w-md mx-auto rounded-2xl overflow-hidden border border-beige bg-beige/40 shadow-sm">
               <img
                 src={page.heroImage}
                 alt={page.heroAlt}
@@ -154,10 +154,10 @@ export default function LocalLandingPage() {
               />
               <div
                 aria-hidden="true"
-                className="absolute inset-0 bg-gradient-to-t from-[#2A1C14]/75 via-transparent to-transparent pointer-events-none"
+                className="absolute inset-0 bg-gradient-to-t from-[#2B1D14]/75 via-transparent to-transparent pointer-events-none"
               />
               <div className="absolute inset-x-0 bottom-0 p-5 text-white">
-                <p className="text-[11px] uppercase tracking-[0.2em] text-gold-light font-semibold">
+                <p className="text-[11px] uppercase tracking-[0.2em] text-beige font-semibold">
                   {city && city !== 'Your City' ? `${shopName} · ${city}` : shopName}
                 </p>
                 <p className="font-display text-xl font-bold mt-0.5">Buy or Rent · Showroom Trials</p>
@@ -170,7 +170,7 @@ export default function LocalLandingPage() {
       {/* Highlights */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6 sm:space-y-8">
         <div className="text-center space-y-2 max-w-2xl mx-auto">
-          <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-gold-dark">
+          <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-brown-mid">
             Showroom Highlights
           </p>
           <h2 className="font-display text-3xl sm:text-4xl font-bold text-ink">
@@ -185,9 +185,9 @@ export default function LocalLandingPage() {
               key={item.title}
               index={idx}
               stepMs={55}
-              className="bg-surface border border-sand rounded-2xl p-6 space-y-2.5 shadow-xs"
+              className="bg-surface border border-beige rounded-2xl p-6 space-y-2.5 shadow-xs"
             >
-              <div className="w-9 h-9 rounded-xl bg-maroon-light text-maroon border border-maroon-border flex items-center justify-center">
+              <div className="w-9 h-9 rounded-xl bg-cream text-brown border border-tan flex items-center justify-center">
                 <CheckCircle2 className="w-4 h-4" />
               </div>
               <h3 className="font-display text-xl font-bold text-ink">{item.title}</h3>
@@ -200,9 +200,9 @@ export default function LocalLandingPage() {
       {/* Live Catalogue Selection */}
       {(loadingProducts || products.length > 0) && (
         <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-sand pb-3">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-beige pb-3">
             <div>
-              <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-gold-dark">
+              <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-brown-mid">
                 Live Showroom Selection
               </p>
               <h2 className="font-display text-2xl sm:text-3xl font-bold text-ink">
@@ -211,7 +211,7 @@ export default function LocalLandingPage() {
             </div>
             <Link
               to={page.collectionHref}
-              className="cta-arrow-group btn-interactive inline-flex items-center gap-1.5 text-sm font-semibold text-maroon hover:text-maroon-hover min-h-[44px]"
+              className="cta-arrow-group btn-interactive inline-flex items-center gap-1.5 text-sm font-semibold text-brown hover:text-brown-mid min-h-[44px]"
             >
               <span>{page.collectionLabel}</span>
               <ArrowRight className="w-4 h-4 cta-arrow" />
@@ -223,7 +223,7 @@ export default function LocalLandingPage() {
               {Array.from({ length: 4 }).map((_, i) => (
                 <div
                   key={i}
-                  className="aspect-[4/5] rounded-2xl bg-ivory-soft border border-sand animate-pulse"
+                  className="aspect-[4/5] rounded-2xl bg-beige/40 border border-beige animate-pulse"
                 />
               ))}
             </div>
@@ -242,7 +242,7 @@ export default function LocalLandingPage() {
       {/* FAQs */}
       <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
         <div className="text-center space-y-2">
-          <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-gold-dark">
+          <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-brown-mid">
             Common Questions
           </p>
           <h2 className="font-display text-3xl sm:text-4xl font-bold text-ink">
@@ -255,10 +255,10 @@ export default function LocalLandingPage() {
           {page.faqs.map((faq) => (
             <div
               key={faq.q}
-              className="bg-surface border border-sand rounded-2xl p-5 sm:p-6 shadow-xs space-y-2"
+              className="bg-surface border border-beige rounded-2xl p-5 sm:p-6 shadow-xs space-y-2"
             >
               <dt className="font-display text-lg sm:text-xl font-bold text-ink flex items-start gap-2.5">
-                <HelpCircle className="w-5 h-5 text-maroon flex-shrink-0 mt-0.5" />
+                <HelpCircle className="w-5 h-5 text-brown flex-shrink-0 mt-0.5" />
                 <span>{faq.q}</span>
               </dt>
               <dd className="text-sm sm:text-base text-ink-muted leading-relaxed pl-7">{faq.a}</dd>
@@ -269,8 +269,8 @@ export default function LocalLandingPage() {
 
       {/* Related Guides */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="bg-surface border border-sand rounded-2xl p-6 sm:p-8 space-y-4 shadow-xs">
-          <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-gold-dark">
+        <div className="bg-surface border border-beige rounded-2xl p-6 sm:p-8 space-y-4 shadow-xs">
+          <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-brown-mid">
             Explore More at {shopName}
           </p>
           <div className="flex flex-wrap gap-2.5">
@@ -278,7 +278,7 @@ export default function LocalLandingPage() {
               <Link
                 key={lnk.to}
                 to={lnk.to}
-                className="btn-interactive inline-flex items-center gap-1.5 px-4 py-2.5 min-h-[44px] rounded-xl border border-sand bg-ivory/60 hover:border-maroon hover:text-maroon text-sm font-semibold text-ink"
+                className="btn-interactive inline-flex items-center gap-1.5 px-4 py-2.5 min-h-[44px] rounded-xl border border-beige bg-cream/60 hover:border-brown hover:text-brown text-sm font-semibold text-ink"
               >
                 <span>{lnk.label}</span>
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -290,27 +290,27 @@ export default function LocalLandingPage() {
 
       {/* Verified NAP Showroom CTA */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="bg-maroon-deep text-ivory rounded-2xl p-6 sm:p-10 grid grid-cols-1 md:grid-cols-12 gap-6 items-center heritage-pattern">
+        <div className="bg-brown text-cream rounded-2xl p-6 sm:p-10 grid grid-cols-1 md:grid-cols-12 gap-6 items-center heritage-pattern">
           <div className="md:col-span-7 space-y-3">
-            <p className="text-[11px] font-bold uppercase tracking-[0.24em] text-gold-light">
+            <p className="text-[11px] font-bold uppercase tracking-[0.24em] text-beige">
               Showroom &amp; Appointments
             </p>
             <h2 className="font-display text-3xl sm:text-4xl font-bold text-white">
               Visit {shopName}
             </h2>
             {address && (
-              <p className="text-sm sm:text-base text-ivory/90 flex items-start gap-2.5">
-                <MapPin className="w-5 h-5 text-gold-light flex-shrink-0 mt-0.5" />
+              <p className="text-sm sm:text-base text-cream/90 flex items-start gap-2.5">
+                <MapPin className="w-5 h-5 text-beige flex-shrink-0 mt-0.5" />
                 <span>{address}</span>
               </p>
             )}
             {callHref && (
-              <p className="text-sm text-ivory/90 flex items-center gap-2.5">
-                <Phone className="w-4 h-4 text-gold-light flex-shrink-0" />
+              <p className="text-sm text-cream/90 flex items-center gap-2.5">
+                <Phone className="w-4 h-4 text-beige flex-shrink-0" />
                 <a
                   href={callHref}
                   onClick={() => trackPhoneClick(page.path)}
-                  className="hover:text-gold-light font-semibold underline-offset-4 hover:underline"
+                  className="hover:text-beige font-semibold underline-offset-4 hover:underline"
                 >
                   {phoneDisplay}
                 </a>
@@ -320,7 +320,7 @@ export default function LocalLandingPage() {
           <div className="md:col-span-5 flex flex-col gap-3">
             <Link
               to="/contact"
-              className="btn-interactive inline-flex items-center justify-center gap-2 px-5 py-3 min-h-[44px] rounded-xl bg-gold-light hover:bg-ivory text-ink font-bold text-sm shadow"
+              className="btn-interactive inline-flex items-center justify-center gap-2 px-5 py-3 min-h-[44px] rounded-xl bg-beige hover:bg-cream text-ink font-bold text-sm shadow"
             >
               <span>Request Callback / Visit</span>
               <ArrowRight className="w-4 h-4" />
@@ -331,9 +331,9 @@ export default function LocalLandingPage() {
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => trackWhatsAppClick(page.path, page.shortLabel)}
-                className="btn-interactive inline-flex items-center justify-center gap-2 px-5 py-3 min-h-[44px] rounded-xl border border-gold-light/50 bg-maroon/60 hover:bg-maroon text-white font-semibold text-sm"
+                className="btn-interactive inline-flex items-center justify-center gap-2 px-5 py-3 min-h-[44px] rounded-xl border border-beige/50 bg-brown/60 hover:bg-brown text-white font-semibold text-sm"
               >
-                <MessageCircle className="w-4 h-4 text-gold-light" />
+                <MessageCircle className="w-4 h-4 text-beige" />
                 <span>Enquire on WhatsApp</span>
               </a>
             )}
@@ -344,9 +344,9 @@ export default function LocalLandingPage() {
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => trackDirectionsClick(page.path)}
-                  className="btn-interactive flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[44px] rounded-xl border border-white/25 hover:bg-white/10 text-ivory font-semibold text-sm"
+                  className="btn-interactive flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[44px] rounded-xl border border-white/25 hover:bg-white/10 text-cream font-semibold text-sm"
                 >
-                  <MapPin className="w-4 h-4 text-gold-light" />
+                  <MapPin className="w-4 h-4 text-beige" />
                   <span>Directions</span>
                 </a>
               )}
@@ -355,9 +355,9 @@ export default function LocalLandingPage() {
                   href={instagramUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn-interactive flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[44px] rounded-xl border border-white/25 hover:bg-white/10 text-ivory font-semibold text-sm"
+                  className="btn-interactive flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[44px] rounded-xl border border-white/25 hover:bg-white/10 text-cream font-semibold text-sm"
                 >
-                  <Instagram className="w-4 h-4 text-gold-light" />
+                  <Instagram className="w-4 h-4 text-beige" />
                   <span>{instagramHandle || 'Instagram'}</span>
                 </a>
               )}

@@ -82,7 +82,7 @@ export default function PublicPrice({
         <span
           key={`${mode}:${valueText}`}
           className={`price-digit-roll font-sans font-bold ${
-            isMissing ? 'text-base sm:text-lg text-ink-muted' : 'text-2xl sm:text-3xl text-maroon'
+            isMissing ? 'text-base sm:text-lg text-ink-muted' : 'text-2xl sm:text-3xl text-brown'
           }`}
         >
           {valueText}

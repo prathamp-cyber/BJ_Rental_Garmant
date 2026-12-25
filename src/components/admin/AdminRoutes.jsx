@@ -27,12 +27,12 @@ const WebsiteReviewsPage = lazy(lazyWithRetry(() => import('../../pages/WebsiteR
 function AdminPageFallback() {
   return (
     <div className="space-y-4 animate-pulse py-2" aria-hidden="true">
-      <div className="h-7 w-48 bg-sand/70 rounded-lg" />
+      <div className="h-7 w-48 bg-beige/70 rounded-lg" />
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="h-24 bg-surface border border-sand rounded-lg" />
-        <div className="h-24 bg-surface border border-sand rounded-lg" />
-        <div className="h-24 bg-surface border border-sand rounded-lg" />
-        <div className="h-24 bg-surface border border-sand rounded-lg" />
+        <div className="h-24 bg-surface border border-beige rounded-lg" />
+        <div className="h-24 bg-surface border border-beige rounded-lg" />
+        <div className="h-24 bg-surface border border-beige rounded-lg" />
+        <div className="h-24 bg-surface border border-beige rounded-lg" />
       </div>
     </div>
   )

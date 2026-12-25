@@ -51,11 +51,11 @@ export default function PublicProductCard({
       style={
         staggerIndex !== null ? { '--card-idx': staggerIndex } : undefined
       }
-      className={`group product-card-interactive block bg-surface rounded-2xl border border-sand overflow-hidden shadow-xs hover:border-gold/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 ${
+      className={`group product-card-interactive block bg-surface rounded-2xl border border-tan/45 overflow-hidden shadow-xs hover:border-tan focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tan focus-visible:ring-offset-2 ${
         staggerIndex !== null ? 'mode-card-stagger' : ''
       }`}
     >
-      <div className="relative aspect-[4/5] w-full bg-ivory-soft overflow-hidden">
+      <div className="relative aspect-[4/5] w-full bg-cream overflow-hidden">
         <OptimizedImage
           src={coverUrl}
           alt={coverAlt}
@@ -88,7 +88,7 @@ export default function PublicProductCard({
 
         {isNew && (
           <div className="absolute top-3 left-3 z-10">
-            <span className="px-2.5 py-0.5 rounded-full bg-gold-light text-ink border border-gold/60 text-[10px] font-bold uppercase tracking-[0.14em] shadow-xs">
+            <span className="px-2.5 py-0.5 rounded-full bg-beige text-ink border border-tan/60 text-[10px] font-bold uppercase tracking-[0.14em] shadow-xs">
               New
             </span>
           </div>
@@ -97,26 +97,26 @@ export default function PublicProductCard({
         {/* Mode Ribbon (Buy / Rent / Buy or Rent) */}
         <div className="absolute top-3 right-3 z-10">
           {displayRibbon === 'buy' ? (
-            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-gold-light text-ink border border-gold/60 text-[10px] font-bold uppercase tracking-[0.12em] shadow-xs">
+            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-beige text-ink border border-tan/60 text-[10px] font-bold uppercase tracking-[0.12em] shadow-xs">
               Buy
             </span>
           ) : displayRibbon === 'rent' ? (
-            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-surface/95 text-maroon border border-maroon text-[10px] font-bold uppercase tracking-[0.12em] shadow-xs">
+            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-surface text-brown border border-brown text-[10px] font-bold uppercase tracking-[0.12em] shadow-xs">
               Rent
             </span>
           ) : (
-            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-surface/95 text-ink border border-gold text-[10px] font-bold uppercase tracking-[0.1em] shadow-xs">
+            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-surface text-ink border border-tan text-[10px] font-bold uppercase tracking-[0.1em] shadow-xs">
               Buy or Rent
             </span>
           )}
         </div>
 
         {isSoldOut ? (
-          <span className="absolute bottom-3 left-3 z-10 px-2.5 py-1 rounded-full bg-ink/90 text-ivory text-[10px] font-bold uppercase tracking-[0.14em] shadow">
+          <span className="absolute bottom-3 left-3 z-10 px-2.5 py-1 rounded-full bg-ink text-cream text-[10px] font-bold uppercase tracking-[0.14em] shadow">
             Sold out
           </span>
         ) : stockQty === 1 ? (
-          <span className="absolute bottom-3 left-3 z-10 px-2.5 py-1 rounded-full bg-ivory/95 text-maroon border border-gold/60 text-[10px] font-bold uppercase tracking-[0.12em] shadow-xs">
+          <span className="absolute bottom-3 left-3 z-10 px-2.5 py-1 rounded-full bg-cream text-brown border border-tan/60 text-[10px] font-bold uppercase tracking-[0.12em] shadow-xs">
             Last piece
           </span>
         ) : null}
@@ -124,11 +124,11 @@ export default function PublicProductCard({
 
       <div className="p-3 sm:p-4 space-y-1.5">
         {product.category && (
-          <p className="text-xs font-medium text-gold-dark truncate">
+          <p className="text-xs font-medium text-brown-mid truncate">
             {product.category}
           </p>
         )}
-        <h3 className="font-sans text-sm sm:text-base font-semibold text-ink leading-snug line-clamp-2 group-hover:text-maroon transition-colors">
+        <h3 className="font-sans text-sm sm:text-base font-semibold text-ink leading-snug line-clamp-2 group-hover:text-brown transition-colors">
           {product.name}
         </h3>
         {(() => {
@@ -152,12 +152,12 @@ export default function PublicProductCard({
           variant="card"
         />
         <div className="flex items-center justify-between gap-1.5 pt-0.5">
-          <p className="text-[11px] font-semibold text-maroon whitespace-nowrap transition-opacity">
+          <p className="text-[11px] font-semibold text-brown-mid whitespace-nowrap transition-opacity">
             <span className="hidden sm:inline">{ctaLabel}</span>
             <span className="sm:hidden">{isSoldOut ? 'Ask similar' : 'View →'}</span>
           </p>
           {!isSoldOut && stockQty > 1 && (
-            <span className="text-[10px] font-medium text-emerald-800 whitespace-nowrap">
+            <span className="text-[10px] font-medium text-brown-mid whitespace-nowrap">
               In stock
             </span>
           )}
