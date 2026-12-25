@@ -139,26 +139,29 @@ export default function Layout() {
   }
 
   const renderSidebarInner = ({ collapsed = false, isMobile = false } = {}) => (
-    <div className="flex flex-col h-full bg-beige/40 text-ink select-none">
+    <div className="flex flex-col h-full bg-[#3A2418] text-cream select-none">
       {/* Compact Branded Sidebar Header with Desktop Collapse Control */}
       <div
-        className={`h-16 flex items-center border-b border-beige bg-surface/60 shrink-0 ${
-          collapsed ? 'justify-center px-1.5 gap-1' : 'justify-between px-3.5 gap-2'
+        className={`h-16 flex items-center border-b border-beige/20 shrink-0 ${
+          collapsed ? 'justify-center px-1 gap-[3px]' : 'justify-between px-3.5 gap-2'
         }`}
       >
         <NavLink
           to="/admin/dashboard"
           onClick={() => isMobile && setMobileMenuOpen(false)}
           title={`${SHOP_CONFIG.name} — Admin Portal`}
-          className="flex items-center min-w-0 group focus:outline-none focus-visible:ring-2 focus-visible:ring-tan rounded-lg"
+          className="flex items-center min-w-0 group focus:outline-none focus-visible:ring-2 focus-visible:ring-beige focus-visible:ring-offset-2 focus-visible:ring-offset-[#3A2418] rounded-lg"
         >
           {!collapsed ? (
-            <div className="flex items-center min-w-0">
-              <BrandLogo size="md" variant="horizontal" />
+            <div className="inline-flex items-center rounded-lg bg-cream px-2.5 py-1.5 shadow-xs min-w-0">
+              <BrandLogo size="sm" variant="horizontal" />
               <span className="sr-only">{SHOP_CONFIG.name} Admin Portal</span>
             </div>
           ) : (
-            <BrandLogo size="monogram" variant="monogram" />
+            <div className="w-8 h-8 rounded-lg bg-cream flex items-center justify-center p-1 shadow-xs shrink-0">
+              <BrandLogo size="monogram" variant="monogram" className="max-h-[20px] max-w-[24px]" />
+              <span className="sr-only">{SHOP_CONFIG.name} Admin Portal</span>
+            </div>
           )}
         </NavLink>
 
@@ -167,7 +170,7 @@ export default function Layout() {
             type="button"
             onClick={() => setMobileMenuOpen(false)}
             aria-label="Close navigation menu"
-            className="p-2 min-h-[40px] min-w-[40px] flex items-center justify-center rounded-lg text-ink-muted hover:text-ink hover:bg-surface transition-colors cursor-pointer"
+            className="p-2 min-h-[40px] min-w-[40px] flex items-center justify-center rounded-lg text-cream hover:bg-[#4A2E1F] transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-beige focus-visible:ring-offset-2 focus-visible:ring-offset-[#3A2418]"
           >
             <X className="w-5 h-5" />
           </button>
@@ -177,7 +180,9 @@ export default function Layout() {
             onClick={toggleSidebarCollapse}
             aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
             title={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
-            className="p-1.5 min-h-[36px] min-w-[36px] flex items-center justify-center rounded-lg text-ink-muted hover:text-brown hover:bg-surface transition-colors cursor-pointer shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-tan"
+            className={`flex items-center justify-center rounded-lg text-cream hover:bg-[#4A2E1F] transition-colors cursor-pointer shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-beige focus-visible:ring-offset-2 focus-visible:ring-offset-[#3A2418] ${
+              collapsed ? 'w-7 h-8 p-1' : 'p-1.5 min-h-[36px] min-w-[36px]'
+            }`}
           >
             {collapsed ? (
               <PanelLeftOpen className="w-4 h-4" />
@@ -206,12 +211,12 @@ export default function Layout() {
                   onClick={() => isMobile && setMobileMenuOpen(false)}
                   title={collapsed ? item.label : undefined}
                   className={({ isActive }) =>
-                    `group flex items-center rounded-lg text-sm font-medium transition-colors min-h-[42px] focus:outline-none focus-visible:ring-2 focus-visible:ring-tan ${
+                    `group flex items-center rounded-lg text-sm font-medium transition-colors min-h-[42px] focus:outline-none focus-visible:ring-2 focus-visible:ring-beige focus-visible:ring-offset-2 focus-visible:ring-offset-[#3A2418] ${
                       collapsed ? 'justify-center px-2 py-2' : 'gap-3 px-3 py-2'
                     } ${
                       isActive
-                        ? 'bg-surface text-brown border-l-2 border-tan font-semibold shadow-xs'
-                        : 'text-ink-muted hover:text-ink hover:bg-surface/65 border-l-2 border-transparent'
+                        ? 'bg-beige text-ink font-semibold shadow-xs'
+                        : 'text-cream hover:bg-[#4A2E1F]'
                     }`
                   }
                 >
@@ -224,15 +229,15 @@ export default function Layout() {
         </ul>
 
         {/* Website Management Group */}
-        <div className="pt-3 border-t border-beige space-y-1">
+        <div className="pt-3 border-t border-beige/20 space-y-1">
           {!collapsed ? (
-            <div className="px-3 pb-1.5 flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.14em] text-brown-mid">
+            <div className="px-3 pb-1.5 flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.14em] text-beige">
               <Globe className="w-3.5 h-3.5 shrink-0" />
               <span>Website</span>
             </div>
           ) : (
             <div className="flex justify-center pb-1" title="Website">
-              <Globe className="w-3.5 h-3.5 text-brown-mid" />
+              <Globe className="w-3.5 h-3.5 text-beige" />
             </div>
           )}
 
@@ -248,31 +253,41 @@ export default function Layout() {
                     onClick={() => isMobile && setMobileMenuOpen(false)}
                     title={collapsed ? sub.label : undefined}
                     className={({ isActive }) =>
-                      `group relative flex items-center rounded-lg text-sm font-medium transition-colors min-h-[40px] focus:outline-none focus-visible:ring-2 focus-visible:ring-tan ${
+                      `group relative flex items-center rounded-lg text-sm font-medium transition-colors min-h-[40px] focus:outline-none focus-visible:ring-2 focus-visible:ring-beige focus-visible:ring-offset-2 focus-visible:ring-offset-[#3A2418] ${
                         collapsed ? 'justify-center px-2 py-2' : 'justify-between px-3 py-2'
                       } ${
                         isActive
-                          ? 'bg-surface text-brown border-l-2 border-tan font-semibold shadow-xs'
-                          : 'text-ink-muted hover:text-ink hover:bg-surface/65 border-l-2 border-transparent'
+                          ? 'bg-beige text-ink font-semibold shadow-xs'
+                          : 'text-cream hover:bg-[#4A2E1F]'
                       }`
                     }
                   >
-                    <span className={`flex items-center min-w-0 ${collapsed ? '' : 'gap-3'}`}>
-                      <SubIcon className="w-4 h-4 shrink-0" />
-                      {!collapsed && <span className="truncate">{sub.label}</span>}
-                    </span>
+                    {({ isActive }) => (
+                      <>
+                        <span className={`flex items-center min-w-0 ${collapsed ? '' : 'gap-3'}`}>
+                          <SubIcon className="w-4 h-4 shrink-0" />
+                          {!collapsed && <span className="truncate">{sub.label}</span>}
+                        </span>
 
-                    {!collapsed && sub.badge > 0 && (
-                      <span className="ml-2 px-1.5 py-0.5 text-[10px] font-bold rounded-full bg-tan text-ink leading-none shrink-0">
-                        {sub.badge}
-                      </span>
-                    )}
+                        {!collapsed && sub.badge > 0 && (
+                          <span
+                            className={`ml-2 px-1.5 py-0.5 text-[10px] font-bold rounded-full leading-none shrink-0 ${
+                              isActive ? 'bg-[#3A2418] text-cream' : 'bg-beige text-ink'
+                            }`}
+                          >
+                            {sub.badge}
+                          </span>
+                        )}
 
-                    {collapsed && sub.badge > 0 && (
-                      <span
-                        className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-tan"
-                        aria-label={`${sub.badge} pending`}
-                      />
+                        {collapsed && sub.badge > 0 && (
+                          <span
+                            className={`absolute top-1.5 right-1.5 w-2 h-2 rounded-full ${
+                              isActive ? 'bg-[#3A2418]' : 'bg-beige'
+                            }`}
+                            aria-label={`${sub.badge} pending`}
+                          />
+                        )}
+                      </>
                     )}
                   </NavLink>
                 </li>
@@ -283,13 +298,13 @@ export default function Layout() {
       </nav>
 
       {/* Bottom Logout */}
-      <div className="border-t border-beige p-2.5 shrink-0 bg-surface/50">
+      <div className="border-t border-beige/20 p-2.5 shrink-0">
         <button
           type="button"
           onClick={handleLogout}
           disabled={loggingOut}
           title={collapsed ? 'Logout' : 'Log out of Owner Portal'}
-          className={`w-full flex items-center rounded-lg text-sm font-medium text-ink-muted hover:text-brown hover:bg-surface transition-colors min-h-[42px] disabled:opacity-50 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-tan ${
+          className={`w-full flex items-center rounded-lg text-sm font-medium text-cream hover:bg-[#4A2E1F] transition-colors min-h-[42px] disabled:opacity-50 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-beige focus-visible:ring-offset-2 focus-visible:ring-offset-[#3A2418] ${
             collapsed ? 'justify-center px-2 py-2' : 'gap-3 px-3 py-2'
           }`}
         >
@@ -305,7 +320,7 @@ export default function Layout() {
       {/* Desktop / Tablet Persistent Vertical Sidebar */}
       <aside
         aria-label="Admin Sidebar"
-        className={`hidden md:flex flex-col shrink-0 sticky top-0 h-[100dvh] z-30 border-r border-beige transition-[width] duration-200 ease-out ${
+        className={`hidden md:flex flex-col shrink-0 sticky top-0 h-[100dvh] z-30 bg-[#3A2418] border-r border-beige/20 transition-[width] duration-200 ease-out ${
           sidebarCollapsed ? 'w-[72px]' : 'w-64'
         }`}
       >
@@ -313,15 +328,17 @@ export default function Layout() {
       </aside>
 
       {/* Mobile Compact Header Bar */}
-      <header className="md:hidden sticky top-0 z-30 h-14 bg-beige/40 text-ink border-b border-beige px-4 flex items-center justify-between gap-3 shadow-xs">
+      <header className="md:hidden sticky top-0 z-30 h-14 bg-[#3A2418] text-cream border-b border-beige/20 px-4 flex items-center justify-between gap-3 shadow-xs">
         <NavLink
           to="/admin/dashboard"
           onClick={() => setMobileMenuOpen(false)}
-          className="flex items-center gap-2.5 min-w-0"
+          className="flex items-center gap-2.5 min-w-0 rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-beige focus-visible:ring-offset-2 focus-visible:ring-offset-[#3A2418]"
         >
-          <BrandLogo size="sm" variant="horizontal" />
+          <span className="inline-flex items-center rounded-lg bg-cream px-2 py-1 shadow-xs shrink-0">
+            <BrandLogo size="sm" variant="horizontal" />
+          </span>
           <span className="sr-only">{SHOP_CONFIG.name}</span>
-          <span className="text-[10.5px] font-bold uppercase tracking-[0.14em] text-brown-mid border-l border-beige pl-2.5 truncate">
+          <span className="text-[10.5px] font-bold uppercase tracking-[0.14em] text-beige border-l border-beige/20 pl-2.5 truncate">
             Admin
           </span>
         </NavLink>
@@ -331,11 +348,11 @@ export default function Layout() {
           onClick={() => setMobileMenuOpen((prev) => !prev)}
           aria-label="Toggle navigation menu"
           aria-expanded={mobileMenuOpen}
-          className="relative p-2 min-h-[44px] min-w-[44px] flex items-center justify-center rounded-lg text-ink hover:bg-surface transition-colors cursor-pointer"
+          className="relative p-2 min-h-[44px] min-w-[44px] flex items-center justify-center rounded-lg text-cream hover:bg-[#4A2E1F] transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-beige focus-visible:ring-offset-2 focus-visible:ring-offset-[#3A2418]"
         >
           {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
           {!mobileMenuOpen && totalWebsiteBadge > 0 && (
-            <span className="absolute top-2 right-2 w-2 h-2 rounded-full bg-tan" />
+            <span className="absolute top-2 right-2 w-2 h-2 rounded-full bg-beige" />
           )}
         </button>
       </header>
@@ -353,7 +370,7 @@ export default function Layout() {
             onClick={() => setMobileMenuOpen(false)}
             className="fixed inset-0 bg-ink/40 backdrop-blur-[2px]"
           />
-          <div className="relative z-10 w-72 max-w-[85vw] h-full shadow-2xl border-r border-beige">
+          <div className="relative z-10 w-72 max-w-[85vw] h-full bg-[#3A2418] shadow-2xl border-r border-beige/20">
             {renderSidebarInner({ collapsed: false, isMobile: true })}
           </div>
         </div>
