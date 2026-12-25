@@ -103,6 +103,7 @@ export function SplashHost() {
   const minReachedRef = useRef(false)
   const exitedRef = useRef(false)
   const timersRef = useRef([])
+  const exitTimerRef = useRef(null)
   const phaseRef = useRef(phase)
   phaseRef.current = phase
 
@@ -113,7 +114,17 @@ export function SplashHost() {
     timersRef.current = []
   }, [])
 
+  useEffect(() => {
+    return () => {
+      if (exitTimerRef.current) {
+        clearTimeout(exitTimerRef.current)
+        exitTimerRef.current = null
+      }
+    }
+  }, [])
+
   const finishSplash = useCallback(() => {
+    exitTimerRef.current = null
     markIntroDone()
     setPhase('done')
     if (typeof document !== 'undefined') {
@@ -132,8 +143,7 @@ export function SplashHost() {
       const d = reducedMotion ? 300 : durationMs
       setExitMs(d)
       setPhase('exiting')
-      const doneTimer = setTimeout(finishSplash, d)
-      timersRef.current.push(doneTimer)
+      exitTimerRef.current = setTimeout(finishSplash, d)
     },
     [clearTimers, finishSplash, reducedMotion, wasIntro]
   )
