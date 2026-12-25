@@ -642,17 +642,26 @@ export function EditBookingDrawer({ booking, onUpdated, onClose }) {
   useEffect(() => {
     let active = true
     const controller = new AbortController()
-    api
-      .getPaginatedPieces({ page: 1, pageSize: 100, status: 'ALL', signal: controller.signal })
-      .then((res) => {
-        if (active) setCatalog(res.pieces || [])
-      })
-      .catch(() => {})
+    const timer = window.setTimeout(() => {
+      api
+        .getPaginatedPieces({
+          page: 1,
+          pageSize: 100,
+          search: pieceQuery.trim(),
+          status: 'ALL',
+          signal: controller.signal,
+        })
+        .then((res) => {
+          if (active) setCatalog(res.pieces || [])
+        })
+        .catch(() => {})
+    }, pieceQuery.trim() ? 160 : 0)
     return () => {
       active = false
+      window.clearTimeout(timer)
       controller.abort()
     }
-  }, [])
+  }, [pieceQuery])
 
   const filteredAddPieces = useMemo(() => {
     const q = pieceQuery.trim().toLowerCase()

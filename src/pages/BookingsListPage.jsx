@@ -3,6 +3,7 @@ import { Link, useSearchParams } from 'react-router-dom'
 import { Plus, Search, RefreshCw, AlertCircle, IndianRupee, ShieldCheck } from 'lucide-react'
 import { api } from '../lib/api'
 import { formatErrorMessage, isAbortError } from '../lib/httpClient'
+import { useFocusAndSyncRefresh } from '../lib/sync'
 import BookingTable from '../components/bookings/BookingTable'
 import OnlineOrdersPanel from '../components/bookings/OnlineOrdersPanel'
 import Pagination from '../components/ui/Pagination'
@@ -64,14 +65,16 @@ export default function BookingsListPage() {
     setCurrentPage(1)
   }, [debouncedSearch, kindFilter, statusFilter, periodFilter, depositFilter])
 
-  const fetchBookings = useCallback(async () => {
+  const fetchBookings = useCallback(async ({ silent = false } = {}) => {
     if (activeControllerRef.current) {
       activeControllerRef.current.abort()
     }
     const controller = new AbortController()
     activeControllerRef.current = controller
 
-    setLoading(true)
+    if (!silent) {
+      setLoading(true)
+    }
     setError(null)
     try {
       const res = await api.getPaginatedBookings({
@@ -101,15 +104,25 @@ export default function BookingsListPage() {
     }
   }, [currentPage, pageSize, debouncedSearch, kindFilter, statusFilter, periodFilter, depositFilter])
 
-  useEffect(() => {
-    let active = true
-    api.getPendingOrdersCount()
-      .then((res) => {
-        if (active) setPendingOrdersCount(Number(res?.count || 0))
-      })
-      .catch(() => {})
-    return () => { active = false }
+  const loadPendingOrdersCount = useCallback(async () => {
+    try {
+      const count = await api.getPendingOrdersCount()
+      setPendingOrdersCount(Number(count ?? 0))
+    } catch {
+      // Non-blocking pending badge
+    }
   }, [])
+
+  useEffect(() => {
+    loadPendingOrdersCount()
+  }, [loadPendingOrdersCount])
+
+  useFocusAndSyncRefresh(() => {
+    loadPendingOrdersCount()
+    if (activePanel === 'bookings') {
+      fetchBookings({ silent: true })
+    }
+  })
 
   const handlePanelChange = (nextTab) => {
     const next = new URLSearchParams(searchParams)
@@ -149,11 +162,13 @@ export default function BookingsListPage() {
   const activeFilterParts = [
     kindFilter === 'rent'
       ? 'Rentals'
-      : kindFilter === 'sale'
-        ? 'Sales'
-        : kindFilter === 'mixed'
-          ? 'Rent + Buy'
-          : '',
+      : kindFilter === 'rentals'
+        ? 'Rentals (All)'
+        : kindFilter === 'sale'
+          ? 'Sales'
+          : kindFilter === 'mixed'
+            ? 'Rent + Buy'
+            : '',
     statusFilter !== 'ALL' ? statusFilter : '',
     periodFilter === 'this_month' ? 'This Month' : '',
     depositFilter === 'held' ? 'Deposits Held' : '',
@@ -263,7 +278,8 @@ export default function BookingsListPage() {
           <span className="text-xs font-semibold text-ink-muted mr-1">Show:</span>
           {[
             { value: 'ALL', label: 'All' },
-            { value: 'rent', label: 'Rentals' },
+            { value: 'rentals', label: 'Rentals (All)' },
+            { value: 'rent', label: 'Rent Only' },
             { value: 'sale', label: 'Sales' },
             { value: 'mixed', label: 'Mixed' },
           ].map((chip) => {

@@ -4,6 +4,7 @@ import BookingForm from '../components/bookings/BookingForm'
 import { api } from '../lib/api'
 import { addDaysLocalIST, todayLocalIST } from '../lib/dates'
 import { formatErrorMessage, isAbortError } from '../lib/httpClient'
+import { useFocusAndSyncRefresh } from '../lib/sync'
 import { useToast } from '../lib/ToastContext'
 import { RefreshCw, AlertCircle } from 'lucide-react'
 
@@ -24,6 +25,7 @@ export default function BookingsNewPage() {
   const [error, setError] = useState(null)
   const isSubmittingRef = useRef(false)
   const rentControllerRef = useRef(null)
+  const lastRentDatesRef = useRef(null)
 
   const handleKindChange = (nextKind) => {
     setKind(nextKind)
@@ -48,8 +50,9 @@ export default function BookingsNewPage() {
         setSalePieces(sales)
         setShopSettings(settings)
 
-        const days = Math.max(1, Number(settings?.default_rental_days || 3) - 1)
+        const days = Math.max(1, Number(settings?.default_rental_days || 3))
         const initialDue = addDaysLocalIST(days)
+        lastRentDatesRef.current = { from: todayStr, to: initialDue }
         const rentals = await api.getAvailablePieces({
           from: todayStr,
           to: initialDue,
@@ -75,8 +78,25 @@ export default function BookingsNewPage() {
     }
   }, [])
 
+  useFocusAndSyncRefresh(
+    () => {
+      api
+        .getAvailableSalePieces()
+        .then((sales) => setSalePieces(sales))
+        .catch(() => {})
+      if (lastRentDatesRef.current) {
+        api
+          .getAvailablePieces(lastRentDatesRef.current)
+          .then((list) => setRentPieces(list))
+          .catch(() => {})
+      }
+    },
+    { pause: isSubmitting }
+  )
+
   const handleRentDatesChange = useCallback(async (from, to) => {
     if (!from || !to || to < from) return
+    lastRentDatesRef.current = { from, to }
     if (rentControllerRef.current) rentControllerRef.current.abort()
     const controller = new AbortController()
     rentControllerRef.current = controller
@@ -111,12 +131,12 @@ export default function BookingsNewPage() {
       navigate(`/admin/bookings/${created.id}`)
     } catch (err) {
       console.error('Failed to create transaction:', err)
-      toast.error(
-        formatErrorMessage(
-          err,
-          formData.kind === 'rent' ? 'Failed to record rental.' : 'Failed to record sale.'
-        )
+      const msg = formatErrorMessage(
+        err,
+        formData.kind === 'rent' ? 'Failed to record rental.' : 'Failed to record sale.'
       )
+      setError(msg)
+      toast.error(msg)
       if (err.status === 409) {
         try {
           const [refreshedSale, refreshedRent] = await Promise.all([

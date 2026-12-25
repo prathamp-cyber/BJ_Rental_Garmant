@@ -1,7 +1,9 @@
 import React, { useEffect, useState, useCallback, useRef } from 'react'
 import { Check, X, ExternalLink, RefreshCw, Search, QrCode } from 'lucide-react'
 import { api, photoUrl } from '../../lib/api'
+import { formatDateIST } from '../../lib/dates'
 import { formatErrorMessage, isAbortError } from '../../lib/httpClient'
+import { useFocusAndSyncRefresh } from '../../lib/sync'
 import { useToast } from '../../lib/ToastContext'
 
 function formatRupees(value) {
@@ -9,14 +11,7 @@ function formatRupees(value) {
 }
 
 function formatDateTime(value) {
-  if (!value) return '—'
-  const d = new Date(value)
-  if (Number.isNaN(d.getTime())) return String(value)
-  return d.toLocaleDateString('en-IN', {
-    day: '2-digit',
-    month: 'short',
-    year: 'numeric',
-  })
+  return formatDateIST(value)
 }
 
 const STATUS_META = {
@@ -44,17 +39,20 @@ export default function OnlineOrdersPanel({ onCountChange }) {
   const [debouncedSearch, setDebouncedSearch] = useState('')
   const [busyId, setBusyId] = useState(null)
   const controllerRef = useRef(null)
+  const busyRef = useRef(false)
 
   useEffect(() => {
     const t = setTimeout(() => setDebouncedSearch(searchQuery), 250)
     return () => clearTimeout(t)
   }, [searchQuery])
 
-  const loadOrders = useCallback(async () => {
+  const loadOrders = useCallback(async ({ silent = false } = {}) => {
     if (controllerRef.current) controllerRef.current.abort()
     const controller = new AbortController()
     controllerRef.current = controller
-    setLoading(true)
+    if (!silent) {
+      setLoading(true)
+    }
     setError(null)
     try {
       const [res, pendingCount] = await Promise.all([
@@ -87,7 +85,14 @@ export default function OnlineOrdersPanel({ onCountChange }) {
     return () => controllerRef.current?.abort()
   }, [loadOrders])
 
+  useFocusAndSyncRefresh(
+    () => loadOrders({ silent: true }),
+    { pause: Boolean(busyId) }
+  )
+
   const handleStatusUpdate = async (order, nextStatus) => {
+    if (busyRef.current) return
+    busyRef.current = true
     setBusyId(order.id)
     try {
       const updated = await api.updateOrderStatus(order.id, {
@@ -104,6 +109,7 @@ export default function OnlineOrdersPanel({ onCountChange }) {
     } catch (err) {
       toast.error(formatErrorMessage(err, 'Failed to update order payment status.'))
     } finally {
+      busyRef.current = false
       setBusyId(null)
     }
   }

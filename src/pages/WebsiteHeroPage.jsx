@@ -14,7 +14,9 @@ import {
   X,
 } from 'lucide-react'
 import { api, photoUrl } from '../lib/api'
+import { formatDateIST } from '../lib/dates'
 import { clearPublicApiCache } from '../lib/publicApi'
+import { useFocusAndSyncRefresh } from '../lib/sync'
 import ImageUploadHint from '../components/admin/ImageUploadHint'
 import { SHOP_CONFIG } from '../config/shop'
 import { formatErrorMessage, isAbortError } from '../lib/httpClient'
@@ -90,14 +92,16 @@ export default function WebsiteHeroPage() {
   const savingRef = useRef(false)
   const actionBusyRef = useRef(false)
 
-  const loadData = useCallback(async () => {
+  const loadData = useCallback(async ({ silent = false } = {}) => {
     if (activeControllerRef.current) {
       activeControllerRef.current.abort()
     }
     const controller = new AbortController()
     activeControllerRef.current = controller
 
-    setLoading(true)
+    if (!silent) {
+      setLoading(true)
+    }
     setLoadError(null)
     try {
       const [slidesData, catsRes, piecesRes] = await Promise.all([
@@ -132,9 +136,17 @@ export default function WebsiteHeroPage() {
     }
   }, [loadData])
 
+  useFocusAndSyncRefresh(
+    () => loadData({ silent: true }),
+    { pause: formOpen || Boolean(confirmDeleteId) || Boolean(actionBusyId) || saving }
+  )
+
   const openCreateForm = () => {
     setEditingId(null)
-    setFormData(EMPTY_FORM)
+    setFormData({
+      ...EMPTY_FORM,
+      placement: placementFilter !== 'ALL' ? placementFilter : 'homepage',
+    })
     setFormError(null)
     setFormOpen(true)
   }
@@ -318,13 +330,22 @@ export default function WebsiteHeroPage() {
     }
   }
 
-  const handleMove = async (index, direction) => {
+  const handleMove = async (filteredIndex, direction) => {
     if (actionBusyRef.current) return
-    const target = index + direction
-    if (target < 0 || target >= slides.length) return
-    const nextOrder = [...slides]
-    const [moved] = nextOrder.splice(index, 1)
-    nextOrder.splice(target, 0, moved)
+    const visibleList =
+      placementFilter === 'ALL'
+        ? slides
+        : slides.filter((s) => (s.placement || 'homepage') === placementFilter)
+    const target = filteredIndex + direction
+    if (target < 0 || target >= visibleList.length) return
+
+    const reorderedSubset = [...visibleList]
+    const [moved] = reorderedSubset.splice(filteredIndex, 1)
+    reorderedSubset.splice(target, 0, moved)
+
+    let subsetPtr = 0
+    const subsetIds = new Set(visibleList.map((s) => s.id))
+    const nextOrder = slides.map((s) => (subsetIds.has(s.id) ? reorderedSubset[subsetPtr++] : s))
 
     actionBusyRef.current = true
     setActionBusyId(moved.id)
@@ -959,13 +980,8 @@ export default function WebsiteHeroPage() {
                   {(slide.starts_at || slide.ends_at) && (
                     <span>
                       Schedule:{' '}
-                      {slide.starts_at
-                        ? new Date(slide.starts_at).toLocaleDateString('en-IN')
-                        : 'Now'}{' '}
-                      &rarr;{' '}
-                      {slide.ends_at
-                        ? new Date(slide.ends_at).toLocaleDateString('en-IN')
-                        : 'Always'}
+                      {slide.starts_at ? formatDateIST(slide.starts_at) : 'Now'} &rarr;{' '}
+                      {slide.ends_at ? formatDateIST(slide.ends_at) : 'Always'}
                     </span>
                   )}
                 </div>
@@ -986,7 +1002,7 @@ export default function WebsiteHeroPage() {
                 <button
                   type="button"
                   onClick={() => handleMove(idx, 1)}
-                  disabled={idx === slides.length - 1 || actionBusyId === slide.id}
+                  disabled={idx === filteredSlides.length - 1 || actionBusyId === slide.id}
                   className="p-2 min-w-[44px] min-h-[44px] rounded-lg border border-beige hover:bg-beige/40 disabled:opacity-40 cursor-pointer flex items-center justify-center"
                   title="Move down"
                   aria-label="Move slide down"

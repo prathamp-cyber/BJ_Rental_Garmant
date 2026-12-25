@@ -1,5 +1,6 @@
 import { jsPDF as NamedJsPDF } from 'jspdf'
 import { SHOP_CONFIG } from '../config/shop.js'
+import { formatDateIST } from './dates.js'
 import { computeInvoiceTotals, computeSaleInvoiceTotals } from './invoiceTotals.js'
 
 export { computeInvoiceTotals, computeSaleInvoiceTotals }
@@ -46,15 +47,7 @@ function formatInr(amount) {
 }
 
 function formatInvoiceDate(raw) {
-  if (!raw) return '-'
-  const str = String(raw).trim()
-  const d = /^\d{4}-\d{2}-\d{2}$/.test(str) ? new Date(`${str}T00:00:00`) : new Date(str)
-  if (Number.isNaN(d.getTime())) return str
-  return d.toLocaleDateString('en-GB', {
-    day: '2-digit',
-    month: 'short',
-    year: 'numeric',
-  })
+  return formatDateIST(raw, '-')
 }
 
 // Calculations imported from ./invoiceTotals.js

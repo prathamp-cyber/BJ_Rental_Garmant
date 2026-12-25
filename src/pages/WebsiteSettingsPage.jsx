@@ -4,6 +4,7 @@ import { api, photoUrl } from '../lib/api'
 import { clearPublicApiCache } from '../lib/publicApi'
 import { SHOP_CONFIG } from '../config/shop'
 import { formatErrorMessage, isAbortError } from '../lib/httpClient'
+import { useFocusAndSyncRefresh } from '../lib/sync'
 import { useToast } from '../lib/ToastContext'
 
 const EMPTY_SETTINGS = {
@@ -69,24 +70,29 @@ export default function WebsiteSettingsPage() {
   const [qrProgress, setQrProgress] = useState(null)
   const [sessionQrFileId, setSessionQrFileId] = useState(null)
   const [loadError, setLoadError] = useState(null)
+  const [saveError, setSaveError] = useState(null)
+  const [isDirty, setIsDirty] = useState(false)
   const [fieldErrors, setFieldErrors] = useState({})
   const activeControllerRef = useRef(null)
   const savingRef = useRef(false)
 
-  const loadSettings = useCallback(async () => {
+  const loadSettings = useCallback(async ({ silent = false } = {}) => {
     if (activeControllerRef.current) {
       activeControllerRef.current.abort()
     }
     const controller = new AbortController()
     activeControllerRef.current = controller
 
-    setLoading(true)
+    if (!silent) {
+      setLoading(true)
+    }
     setLoadError(null)
     try {
       const data = await api.getSiteSettings({ signal: controller.signal })
       if (activeControllerRef.current !== controller) return
       if (data) {
         setFormData(normalizeSettings(data))
+        setIsDirty(false)
       }
     } catch (err) {
       if (isAbortError(err) || activeControllerRef.current !== controller) return
@@ -108,9 +114,16 @@ export default function WebsiteSettingsPage() {
     }
   }, [loadSettings])
 
+  useFocusAndSyncRefresh(
+    () => loadSettings({ silent: true }),
+    { pause: isDirty || saving || uploadingQr }
+  )
+
   const handleChange = (e) => {
     const { name, value } = e.target
     setFormData((prev) => ({ ...prev, [name]: value }))
+    setIsDirty(true)
+    setSaveError(null)
     if (fieldErrors[name]) {
       setFieldErrors((prev) => ({ ...prev, [name]: '' }))
     }
@@ -153,6 +166,7 @@ export default function WebsiteSettingsPage() {
 
     savingRef.current = true
     setSaving(true)
+    setSaveError(null)
     try {
       const payload = {
         shop_name: formData.shop_name.trim(),
@@ -175,11 +189,14 @@ export default function WebsiteSettingsPage() {
       }
       const updated = await api.updateSiteSettings(payload)
       setFormData((prev) => normalizeSettings({ ...prev, ...updated }))
+      setIsDirty(false)
       setSessionQrFileId(null)
       clearPublicApiCache()
       toast.success('Site settings saved and published to the storefront configuration.')
     } catch (err) {
-      toast.error(formatErrorMessage(err, 'Failed to save site settings.'))
+      const msg = formatErrorMessage(err, 'Failed to save site settings.')
+      setSaveError(msg)
+      toast.error(msg)
     } finally {
       savingRef.current = false
       setSaving(false)
@@ -230,6 +247,12 @@ export default function WebsiteSettingsPage() {
         onSubmit={handleSubmit}
         className="bg-surface rounded-xl border border-beige p-5 sm:p-8 shadow-sm space-y-6"
       >
+        {saveError && (
+          <div role="alert" className="bg-beige/40 border border-brown/40 text-ink p-3.5 rounded-xl flex items-center gap-2.5 text-sm font-medium">
+            <AlertCircle className="w-4 h-4 text-brown flex-shrink-0" />
+            <span>{saveError}</span>
+          </div>
+        )}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
             <label className="block text-sm font-semibold text-ink mb-1">
@@ -440,6 +463,7 @@ export default function WebsiteSettingsPage() {
               aria-checked={formData.show_prices_publicly}
               aria-label="Show prices on the website"
               onClick={() => {
+                setIsDirty(true)
                 setFormData((prev) => ({
                   ...prev,
                   show_prices_publicly: !prev.show_prices_publicly,
@@ -532,6 +556,7 @@ export default function WebsiteSettingsPage() {
                           api.cleanupUploadedPhoto(sessionQrFileId)
                         }
                         setSessionQrFileId(res?.fileId || null)
+                        setIsDirty(true)
                         setFormData((prev) => ({
                           ...prev,
                           payment_qr_url: res?.url || '',
@@ -556,6 +581,7 @@ export default function WebsiteSettingsPage() {
                         api.cleanupUploadedPhoto(sessionQrFileId)
                         setSessionQrFileId(null)
                       }
+                      setIsDirty(true)
                       setFormData((prev) => ({
                         ...prev,
                         payment_qr_url: '',

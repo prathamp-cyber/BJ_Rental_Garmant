@@ -32,8 +32,8 @@ export default function BookingForm({
   isSubmitting = false,
 }) {
   const todayStr = todayLocalIST()
-  const defaultRentalDays = Number(shopSettings?.default_rental_days || 3)
-  const defaultDueStr = addDaysLocalIST(Math.max(1, defaultRentalDays - 1))
+  const defaultRentalDays = Math.max(1, Number(shopSettings?.default_rental_days || 3))
+  const defaultDueStr = addDaysLocalIST(defaultRentalDays)
 
   const activePieces = kind === 'rent' ? rentPieces : salePieces
   const preselectedIsAvailable = Boolean(

@@ -12,7 +12,9 @@ import {
   Clock
 } from 'lucide-react'
 import { api, photoUrl } from '../lib/api'
+import { formatDateIST } from '../lib/dates'
 import { formatErrorMessage, isAbortError } from '../lib/httpClient'
+import { useFocusAndSyncRefresh } from '../lib/sync'
 import { useToast } from '../lib/ToastContext'
 import StatusBadge from '../components/inventory/StatusBadge'
 import BookingStatusBadge from '../components/bookings/BookingStatusBadge'
@@ -34,20 +36,23 @@ export default function InventoryDetailPage() {
   // Edit Mode state
   const [isEditing, setIsEditing] = useState(false)
   const [isSaving, setIsSaving] = useState(false)
+  const [submitError, setSubmitError] = useState(null)
   const [showDeleteModal, setShowDeleteModal] = useState(false)
   const [isDeleting, setIsDeleting] = useState(false)
   const activeControllerRef = useRef(null)
   const isSavingRef = useRef(false)
   const deleteBusyRef = useRef(false)
 
-  const loadPieceAndBookings = useCallback(async () => {
+  const loadPieceAndBookings = useCallback(async ({ silent = false } = {}) => {
     if (activeControllerRef.current) {
       activeControllerRef.current.abort()
     }
     const controller = new AbortController()
     activeControllerRef.current = controller
 
-    setLoading(true)
+    if (!silent) {
+      setLoading(true)
+    }
     setError(null)
     setBookingsError(null)
 
@@ -63,7 +68,9 @@ export default function InventoryDetailPage() {
         throw pieceRes.reason
       }
       setPiece(pieceRes.value)
-      setSelectedPhotoIdx(0)
+      if (!silent) {
+        setSelectedPhotoIdx(0)
+      }
 
       if (bookingsRes.status === 'fulfilled') {
         setBookings(bookingsRes.value || [])
@@ -93,10 +100,21 @@ export default function InventoryDetailPage() {
     }
   }, [id, loadPieceAndBookings])
 
+  useFocusAndSyncRefresh(
+    () => {
+      if (id) loadPieceAndBookings({ silent: true })
+    },
+    {
+      enabled: Boolean(id),
+      pause: isEditing || isSaving || isDeleting || showDeleteModal,
+    }
+  )
+
   const handleEditSubmit = async (formData) => {
     if (isSavingRef.current) return
     isSavingRef.current = true
     setIsSaving(true)
+    setSubmitError(null)
 
     try {
       const updatePayload = {
@@ -137,7 +155,9 @@ export default function InventoryDetailPage() {
       }
     } catch (err) {
       console.error('Error updating piece:', err)
-      toast.error(formatErrorMessage(err, 'Failed to update garment piece.'))
+      const msg = formatErrorMessage(err, 'Failed to update garment piece.')
+      setSubmitError(msg)
+      toast.error(msg)
     } finally {
       isSavingRef.current = false
       setIsSaving(false)
@@ -238,6 +258,12 @@ export default function InventoryDetailPage() {
       </div>
 
       {/* MAIN SECTION: EDIT FORM or DISPLAY CARD */}
+      {isEditing && submitError && (
+        <div role="alert" className="bg-beige/40 border border-brown/40 text-ink p-4 rounded-xl flex items-center gap-3 text-sm font-medium">
+          <AlertCircle className="w-5 h-5 text-brown flex-shrink-0" />
+          <span>{submitError}</span>
+        </div>
+      )}
       {isEditing ? (
         <PieceForm
           key={piece.id}
@@ -246,7 +272,10 @@ export default function InventoryDetailPage() {
           isSubmitting={isSaving}
           title="Edit Garment Details"
           submitText="Update Piece Details"
-          onCancel={() => setIsEditing(false)}
+          onCancel={() => {
+            setSubmitError(null)
+            setIsEditing(false)
+          }}
         />
       ) : (
         <div className="bg-surface rounded-xl border border-beige shadow-sm overflow-hidden grid grid-cols-1 md:grid-cols-2">
@@ -434,7 +463,7 @@ export default function InventoryDetailPage() {
               )}
 
               <div className="text-xs text-ink-muted">
-                Added on {new Date(piece.created_at).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}
+                Added on {formatDateIST(piece.created_at)}
               </div>
             </div>
 

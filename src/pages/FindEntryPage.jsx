@@ -22,6 +22,7 @@ import {
 } from 'lucide-react'
 import { api, photoUrl } from '../lib/api'
 import { formatErrorMessage, isAbortError } from '../lib/httpClient'
+import { useFocusAndSyncRefresh } from '../lib/sync'
 import { useToast } from '../lib/ToastContext'
 import { formatBillDate, formatBillInr } from '../lib/billShare'
 import BookingStatusBadge, { TransactionKindBadge } from '../components/bookings/BookingStatusBadge'
@@ -110,8 +111,10 @@ export default function FindEntryPage() {
   }, [searchInput])
 
   const loadBookings = useCallback(
-    async (signal) => {
-      setLoading(true)
+    async (signal, { silent = false } = {}) => {
+      if (!silent) {
+        setLoading(true)
+      }
       setError(null)
       try {
         const res = await api.getPaginatedBookings({
@@ -143,6 +146,11 @@ export default function FindEntryPage() {
     loadBookings(controller.signal)
     return () => controller.abort()
   }, [loadBookings])
+
+  useFocusAndSyncRefresh(
+    () => loadBookings(undefined, { silent: true }),
+    { pause: Boolean(openDrawer || billModalBooking) }
+  )
 
   const handleRefreshAfterMutation = useCallback(
     async (updatedBookingId) => {

@@ -16,6 +16,7 @@ import {
 import { api, photoUrl } from '../lib/api'
 import { clearPublicApiCache } from '../lib/publicApi'
 import { formatErrorMessage, isAbortError } from '../lib/httpClient'
+import { useFocusAndSyncRefresh } from '../lib/sync'
 import { useToast } from '../lib/ToastContext'
 import CategoryTileIcon from '../components/public/CategoryTileIcon'
 import { resolveCategoryCoverUrl, resolveCategoryObjectPosition } from '../lib/categoryImages'
@@ -62,14 +63,16 @@ export default function WebsiteCategoriesPage() {
   const savingRef = useRef(false)
   const actionBusyRef = useRef(false)
 
-  const loadCategories = useCallback(async () => {
+  const loadCategories = useCallback(async ({ silent = false } = {}) => {
     if (activeControllerRef.current) {
       activeControllerRef.current.abort()
     }
     const controller = new AbortController()
     activeControllerRef.current = controller
 
-    setLoading(true)
+    if (!silent) {
+      setLoading(true)
+    }
     setLoadError(null)
     try {
       const list = await api.getCategoriesList({ signal: controller.signal })
@@ -93,6 +96,11 @@ export default function WebsiteCategoriesPage() {
       uploadControllerRef.current?.abort()
     }
   }, [loadCategories])
+
+  useFocusAndSyncRefresh(
+    () => loadCategories({ silent: true }),
+    { pause: formOpen || Boolean(actionBusyId) || saving || uploadingImage }
+  )
 
   const openCreateForm = () => {
     const nextOrder =

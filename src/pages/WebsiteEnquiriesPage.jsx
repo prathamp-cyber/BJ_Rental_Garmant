@@ -13,7 +13,9 @@ import {
   X,
 } from 'lucide-react'
 import { api, photoUrl } from '../lib/api'
+import { formatDateTimeIST } from '../lib/dates'
 import { formatErrorMessage, isAbortError } from '../lib/httpClient'
+import { useFocusAndSyncRefresh } from '../lib/sync'
 import { useToast } from '../lib/ToastContext'
 import Pagination from '../components/ui/Pagination'
 import ListFilterHeader from '../components/ui/ListFilterHeader'
@@ -53,19 +55,7 @@ function isValidIndianMobile(phone) {
 }
 
 function formatIstTimestamp(ts) {
-  if (!ts) return '—'
-  try {
-    return new Date(ts).toLocaleString('en-IN', {
-      timeZone: 'Asia/Kolkata',
-      day: 'numeric',
-      month: 'short',
-      year: 'numeric',
-      hour: 'numeric',
-      minute: '2-digit',
-    })
-  } catch {
-    return ts
-  }
+  return formatDateTimeIST(ts)
 }
 
 export default function WebsiteEnquiriesPage() {
@@ -149,14 +139,16 @@ export default function WebsiteEnquiriesPage() {
     }
   }, [])
 
-  const loadEnquiries = useCallback(async () => {
+  const loadEnquiries = useCallback(async ({ silent = false } = {}) => {
     if (enquiriesControllerRef.current) {
       enquiriesControllerRef.current.abort()
     }
     const controller = new AbortController()
     enquiriesControllerRef.current = controller
 
-    setLoading(true)
+    if (!silent) {
+      setLoading(true)
+    }
     setError(null)
     try {
       const res = await api.getEnquiries({
@@ -172,11 +164,15 @@ export default function WebsiteEnquiriesPage() {
       setTotalCount(res.totalCount)
       setTotalPages(res.totalPages)
 
-      const drafts = {}
-      res.enquiries.forEach((item) => {
-        drafts[item.id] = item.admin_note ?? ''
+      setNoteDrafts((prev) => {
+        const next = { ...prev }
+        res.enquiries.forEach((item) => {
+          if (!silent || next[item.id] === undefined) {
+            next[item.id] = item.admin_note ?? ''
+          }
+        })
+        return next
       })
-      setNoteDrafts(drafts)
     } catch (err) {
       if (isAbortError(err) || enquiriesControllerRef.current !== controller) return
       setError(formatErrorMessage(err, 'Failed to load customer enquiries.'))
@@ -196,6 +192,14 @@ export default function WebsiteEnquiriesPage() {
       if (countsControllerRef.current) countsControllerRef.current.abort()
     }
   }, [loadEnquiries, loadCounts])
+
+  useFocusAndSyncRefresh(
+    () => {
+      loadEnquiries({ silent: true })
+      loadCounts()
+    },
+    { pause: Boolean(savingId || selectedEnquiry) }
+  )
 
   const handleStatusChange = async (enquiry, nextStatus) => {
     if (enquiry.status === nextStatus || savingIdRef.current === enquiry.id) return
@@ -248,7 +252,7 @@ export default function WebsiteEnquiriesPage() {
             href={`https://wa.me/91${valid10}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 px-3 py-2 min-h-[44px] rounded-md bg-cream text-brown border border-tan hover:bg-cream text-xs font-semibold"
+            className="inline-flex items-center gap-1 px-3 py-2 min-h-[44px] rounded-md bg-cream text-brown border border-tan hover:bg-beige/50 text-xs font-semibold"
           >
             WhatsApp
             <ExternalLink className="w-3.5 h-3.5" />

@@ -5,6 +5,7 @@ import {
   requestJson,
   requestUpload,
 } from './httpClient'
+import { emitDataSync, subscribeDataSync } from './sync'
 
 const CACHE_TTL_MS = 60 * 1000
 const responseCache = new Map()
@@ -80,23 +81,53 @@ function readCachedEntry(key) {
   }
 }
 
-export function subscribeVisibilityRevalidate(onStaleVisible, staleMs = CACHE_TTL_MS) {
-  if (typeof document === 'undefined') return () => {}
-  let lastActiveAt = Date.now()
+let lastMutationVersion = 0
 
-  const handleVisibility = () => {
-    if (document.visibilityState === 'hidden') {
-      lastActiveAt = Date.now()
-    } else if (document.visibilityState === 'visible') {
-      if (Date.now() - lastActiveAt >= staleMs) {
-        onStaleVisible()
-      }
-      lastActiveAt = Date.now()
+if (typeof window !== 'undefined') {
+  subscribeDataSync((detail) => {
+    if (detail?.source === 'admin' || detail?.domain) {
+      responseCache.clear()
+      inFlightRequests.clear()
+      lastMutationVersion = Date.now()
+    }
+  })
+}
+
+export function subscribeVisibilityRevalidate(onStaleVisible, staleMs = CACHE_TTL_MS) {
+  if (typeof document === 'undefined' || typeof window === 'undefined') return () => {}
+  let lastCheckedAt = Date.now()
+
+  const maybeRevalidate = (force = false) => {
+    const now = Date.now()
+    if (force || lastMutationVersion > lastCheckedAt || now - lastCheckedAt >= staleMs) {
+      lastCheckedAt = now
+      onStaleVisible()
     }
   }
 
+  const handleVisibility = () => {
+    if (document.visibilityState === 'visible') {
+      maybeRevalidate(true)
+    }
+  }
+
+  const handleFocus = () => {
+    maybeRevalidate(true)
+  }
+
+  const unsubscribeSync = subscribeDataSync((detail) => {
+    if (detail?.source === 'admin' || detail?.domain === 'public_order') {
+      maybeRevalidate(true)
+    }
+  })
+
   document.addEventListener('visibilitychange', handleVisibility)
-  return () => document.removeEventListener('visibilitychange', handleVisibility)
+  window.addEventListener('focus', handleFocus)
+  return () => {
+    unsubscribeSync()
+    document.removeEventListener('visibilitychange', handleVisibility)
+    window.removeEventListener('focus', handleFocus)
+  }
 }
 
 export function clearPublicApiCache() {
@@ -230,7 +261,7 @@ export const publicApi = {
     { name, phone, message, piece_slug, source = 'callback_request', intent = null, website = '' },
     { signal } = {}
   ) {
-    return requestJson('/api/public/enquiries', {
+    const res = await requestJson('/api/public/enquiries', {
       method: 'POST',
       signal,
       suppressUnauthorizedEvent: true,
@@ -244,6 +275,8 @@ export const publicApi = {
         website,
       }),
     })
+    emitDataSync({ source: 'public', domain: '/enquiries' })
+    return res
   },
 
   async getReviews({ page = 1, pageSize = 12, signal } = {}) {
@@ -265,7 +298,7 @@ export const publicApi = {
     { customer_name, rating, review_text, contact_info = null, website = '' },
     { signal } = {}
   ) {
-    return requestJson('/api/public/reviews', {
+    const res = await requestJson('/api/public/reviews', {
       method: 'POST',
       signal,
       suppressUnauthorizedEvent: true,
@@ -277,6 +310,8 @@ export const publicApi = {
         website,
       }),
     })
+    emitDataSync({ source: 'public', domain: '/reviews' })
+    return res
   },
 
   async uploadPaymentScreenshot(file, { signal, onProgress } = {}) {
@@ -335,6 +370,7 @@ export const publicApi = {
       body: JSON.stringify(orderPayload),
     })
     clearPublicApiCache()
+    emitDataSync({ source: 'public', domain: 'public_order' })
     return payload.data
   },
 }

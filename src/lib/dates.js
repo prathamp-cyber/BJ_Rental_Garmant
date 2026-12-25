@@ -7,6 +7,22 @@ const istDateFormatter = new Intl.DateTimeFormat('en-CA', {
   day: '2-digit',
 })
 
+const istShortDateFormatter = new Intl.DateTimeFormat('en-IN', {
+  timeZone: IST_TIMEZONE,
+  day: '2-digit',
+  month: 'short',
+  year: 'numeric',
+})
+
+const istDateTimeFormatter = new Intl.DateTimeFormat('en-IN', {
+  timeZone: IST_TIMEZONE,
+  day: '2-digit',
+  month: 'short',
+  year: 'numeric',
+  hour: 'numeric',
+  minute: '2-digit',
+})
+
 /**
  * Returns today's date as YYYY-MM-DD in Asia/Kolkata (IST), avoiding UTC drift.
  */
@@ -36,6 +52,30 @@ export function parseLocalDate(dateStr) {
   if (!match) return null
   const [, y, m, d] = match.map(Number)
   return new Date(y, m - 1, d)
+}
+
+/**
+ * Formats an ISO date (YYYY-MM-DD) or timestamp strictly in Asia/Kolkata (IST).
+ */
+export function formatDateIST(raw, fallback = '—') {
+  if (!raw) return fallback
+  const str = String(raw).trim()
+  const dateOnlyMatch = str.match(/^(\d{4})-(\d{2})-(\d{2})$/)
+  const dt = dateOnlyMatch
+    ? new Date(Date.UTC(Number(dateOnlyMatch[1]), Number(dateOnlyMatch[2]) - 1, Number(dateOnlyMatch[3]), 12, 0, 0))
+    : new Date(str)
+  if (Number.isNaN(dt.getTime())) return str
+  return istShortDateFormatter.format(dt)
+}
+
+/**
+ * Formats a timestamp strictly in Asia/Kolkata (IST) with date and time.
+ */
+export function formatDateTimeIST(raw, fallback = '—') {
+  if (!raw) return fallback
+  const dt = new Date(raw)
+  if (Number.isNaN(dt.getTime())) return String(raw)
+  return istDateTimeFormatter.format(dt)
 }
 
 /**

@@ -18,7 +18,9 @@ import {
   Star,
 } from 'lucide-react'
 import { api } from '../lib/api'
+import { formatDateIST } from '../lib/dates'
 import { formatErrorMessage, isAbortError } from '../lib/httpClient'
+import { useFocusAndSyncRefresh } from '../lib/sync'
 import { SHOP_CONFIG } from '../config/shop'
 
 function formatRupees(value) {
@@ -27,11 +29,7 @@ function formatRupees(value) {
 }
 
 function formatShortDate(value) {
-  if (!value) return '—'
-  const dateStr = typeof value === 'string' && value.length === 10 ? `${value}T00:00:00` : value
-  const d = new Date(dateStr)
-  if (Number.isNaN(d.getTime())) return String(value)
-  return d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })
+  return formatDateIST(value)
 }
 
 export default function DashboardPage() {
@@ -54,14 +52,16 @@ export default function DashboardPage() {
   const activeControllerRef = useRef(null)
   const navigate = useNavigate()
 
-  const fetchDashboardData = useCallback(async () => {
+  const fetchDashboardData = useCallback(async ({ silent = false } = {}) => {
     if (activeControllerRef.current) {
       activeControllerRef.current.abort()
     }
     const controller = new AbortController()
     activeControllerRef.current = controller
 
-    setLoading(true)
+    if (!silent) {
+      setLoading(true)
+    }
     setError(null)
     try {
       const [statsData, overdueData] = await Promise.all([
@@ -91,6 +91,8 @@ export default function DashboardPage() {
       }
     }
   }, [fetchDashboardData])
+
+  useFocusAndSyncRefresh(() => fetchDashboardData({ silent: true }))
 
   const overdueCount = Number(stats.overdueRentals ?? stats.overdueBookings ?? overdueBookings.length ?? 0)
   const upcomingPickups = Number(stats.upcomingPickups ?? stats.upcomingPickups7d ?? 0)
@@ -195,7 +197,7 @@ export default function DashboardPage() {
 
         {/* 3. Active rentals */}
         <Link
-          to="/admin/bookings?kind=rent&status=ACTIVE"
+          to="/admin/bookings?kind=rentals&status=ACTIVE"
           aria-label="View active rentals"
           className="bg-surface p-5 rounded-xl border border-beige shadow-sm flex items-center justify-between gap-3 cursor-pointer hover:border-tan hover:shadow-md hover:-translate-y-0.5 transition-all group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brown focus-visible:ring-offset-2"
         >
@@ -215,7 +217,7 @@ export default function DashboardPage() {
 
         {/* 4. Overdue rentals */}
         <Link
-          to="/admin/bookings?kind=rent&status=OVERDUE"
+          to="/admin/bookings?kind=rentals&status=OVERDUE"
           aria-label="View overdue rentals"
           className={`bg-surface p-5 rounded-xl border shadow-sm flex items-center justify-between gap-3 cursor-pointer hover:shadow-md hover:-translate-y-0.5 transition-all group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brown focus-visible:ring-offset-2 ${!loading && !error && overdueCount > 0 ? 'border-brown bg-beige/40 hover:border-brown-mid' : 'border-beige hover:border-brown/40'}`}
         >
@@ -255,7 +257,7 @@ export default function DashboardPage() {
 
         {/* 6. Deposits held */}
         <Link
-          to="/admin/bookings?kind=rent&deposit=held"
+          to="/admin/bookings?kind=rentals&deposit=held"
           aria-label="View rentals with deposits held"
           className="bg-surface p-5 rounded-xl border border-beige shadow-sm flex items-center justify-between gap-3 cursor-pointer hover:border-tan hover:shadow-md hover:-translate-y-0.5 transition-all group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brown focus-visible:ring-offset-2"
         >
@@ -337,7 +339,7 @@ export default function DashboardPage() {
               {loading ? 'Checking...' : `${overdueBookings.length} Overdue`}
             </span>
             <Link
-              to="/admin/bookings?kind=rent"
+              to="/admin/bookings?kind=rentals"
               className="text-xs font-semibold text-brown hover:underline inline-flex items-center gap-1 px-2 py-1"
             >
               All rentals <ArrowRight className="w-3.5 h-3.5" />

@@ -1,4 +1,5 @@
 import { SHOP_CONFIG, formatPhoneDisplay } from '../config/shop'
+import { formatDateIST } from './dates'
 
 export function extractIndianPhoneDigits(raw) {
   const digits = String(raw || '').replace(/\D/g, '')
@@ -16,15 +17,7 @@ export function formatBillInr(value) {
 }
 
 export function formatBillDate(raw) {
-  if (!raw) return '-'
-  const str = String(raw).trim()
-  const dt = /^\d{4}-\d{2}-\d{2}$/.test(str) ? new Date(`${str}T00:00:00`) : new Date(str)
-  if (Number.isNaN(dt.getTime())) return str
-  return dt.toLocaleDateString('en-IN', {
-    day: '2-digit',
-    month: 'short',
-    year: 'numeric',
-  })
+  return formatDateIST(raw, '-')
 }
 
 export function createClientIdempotencyKey(prefix = 'op') {

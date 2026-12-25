@@ -60,7 +60,7 @@ const reviewRateLimiter = createSharedRateLimiter({
 })
 
 function sendCachedPublicJson(res, body) {
-  res.setHeader('Cache-Control', 'public, s-maxage=60, stale-while-revalidate=300')
+  res.setHeader('Cache-Control', 'no-cache')
   return res.status(200).json(body)
 }
 

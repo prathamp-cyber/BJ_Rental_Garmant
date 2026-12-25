@@ -1,5 +1,6 @@
 import React, { useState, useRef } from 'react'
 import { useNavigate } from 'react-router-dom'
+import { AlertCircle } from 'lucide-react'
 import PieceForm from '../components/inventory/PieceForm'
 import { api } from '../lib/api'
 import { formatErrorMessage } from '../lib/httpClient'
@@ -9,12 +10,14 @@ export default function InventoryNewPage() {
   const navigate = useNavigate()
   const toast = useToast()
   const [isSubmitting, setIsSubmitting] = useState(false)
+  const [submitError, setSubmitError] = useState(null)
   const isSubmittingRef = useRef(false)
 
   const handleSubmit = async (formData) => {
     if (isSubmittingRef.current) return
     isSubmittingRef.current = true
     setIsSubmitting(true)
+    setSubmitError(null)
 
     try {
       const photos = Array.isArray(formData.photos) ? formData.photos : []
@@ -53,7 +56,9 @@ export default function InventoryNewPage() {
       navigate('/admin/inventory')
     } catch (err) {
       console.error('Failed to create piece:', err)
-      toast.error(formatErrorMessage(err, 'Failed to create inventory piece.'))
+      const msg = formatErrorMessage(err, 'Failed to create inventory piece.')
+      setSubmitError(msg)
+      toast.error(msg)
     } finally {
       isSubmittingRef.current = false
       setIsSubmitting(false)
@@ -68,6 +73,13 @@ export default function InventoryNewPage() {
           Enter garment details and photos to add to your boutique catalogue.
         </p>
       </div>
+
+      {submitError && (
+        <div role="alert" className="bg-beige/40 border border-brown/40 text-ink p-4 rounded-xl flex items-center gap-3 text-sm font-medium">
+          <AlertCircle className="w-5 h-5 text-brown flex-shrink-0" />
+          <span>{submitError}</span>
+        </div>
+      )}
 
       <PieceForm onSubmit={handleSubmit} isSubmitting={isSubmitting} />
     </div>

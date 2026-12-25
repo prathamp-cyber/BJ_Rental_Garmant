@@ -20,6 +20,7 @@ import {
 } from 'lucide-react'
 import { useAuth } from '../../lib/AuthContext'
 import { api } from '../../lib/api'
+import { useFocusAndSyncRefresh } from '../../lib/sync'
 import { useToast } from '../../lib/ToastContext'
 import { SHOP_CONFIG } from '../../config/shop'
 
@@ -78,37 +79,36 @@ export default function Layout() {
     setSidebarCollapsed((prev) => !prev)
   }
 
-  useEffect(() => {
-    let active = true
-    let controller = new AbortController()
-    const loadCount = async () => {
-      controller.abort()
-      controller = new AbortController()
-      try {
-        const [enqCount, revCount] = await Promise.all([
-          api.getNewEnquiriesCount({ signal: controller.signal }),
-          api.getPendingReviewsCount({ signal: controller.signal }),
-        ])
-        if (active) {
-          setNewEnquiryCount(enqCount)
-          setPendingReviewCount(revCount)
-        }
-      } catch {
-        // Non-blocking badge count
-      }
+  const loadBadgeCounts = React.useCallback(async (signal) => {
+    try {
+      const [enqCount, revCount] = await Promise.all([
+        api.getNewEnquiriesCount({ signal }),
+        api.getPendingReviewsCount({ signal }),
+      ])
+      setNewEnquiryCount(enqCount)
+      setPendingReviewCount(revCount)
+    } catch {
+      // Non-blocking badge count
     }
-    loadCount()
+  }, [])
 
-    const handleRefreshCount = () => loadCount()
+  useEffect(() => {
+    const controller = new AbortController()
+    loadBadgeCounts(controller.signal)
+
+    const handleRefreshCount = () => loadBadgeCounts()
     window.addEventListener('enquiries:updated', handleRefreshCount)
     window.addEventListener('reviews:updated', handleRefreshCount)
     return () => {
-      active = false
       controller.abort()
       window.removeEventListener('enquiries:updated', handleRefreshCount)
       window.removeEventListener('reviews:updated', handleRefreshCount)
     }
-  }, [])
+  }, [loadBadgeCounts])
+
+  useFocusAndSyncRefresh(() => {
+    loadBadgeCounts()
+  })
 
   useEffect(() => {
     setMobileMenuOpen(false)

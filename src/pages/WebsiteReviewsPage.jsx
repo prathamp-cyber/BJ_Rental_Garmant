@@ -12,7 +12,9 @@ import {
   X,
 } from 'lucide-react'
 import { api } from '../lib/api'
+import { formatDateTimeIST } from '../lib/dates'
 import { formatErrorMessage, isAbortError } from '../lib/httpClient'
+import { useFocusAndSyncRefresh } from '../lib/sync'
 import { useToast } from '../lib/ToastContext'
 import Pagination from '../components/ui/Pagination'
 import ListFilterHeader from '../components/ui/ListFilterHeader'
@@ -47,19 +49,7 @@ function StatusBadge({ status }) {
 }
 
 function formatIstDate(ts) {
-  if (!ts) return '—'
-  try {
-    return new Date(ts).toLocaleString('en-IN', {
-      timeZone: 'Asia/Kolkata',
-      day: 'numeric',
-      month: 'short',
-      year: 'numeric',
-      hour: 'numeric',
-      minute: '2-digit',
-    })
-  } catch {
-    return ts
-  }
+  return formatDateTimeIST(ts)
 }
 
 export default function WebsiteReviewsPage() {
@@ -105,12 +95,14 @@ export default function WebsiteReviewsPage() {
     setCurrentPage(1)
   }, [activeStatus, debouncedSearch])
 
-  const loadReviews = useCallback(async () => {
+  const loadReviews = useCallback(async ({ silent = false } = {}) => {
     controllerRef.current?.abort()
     const controller = new AbortController()
     controllerRef.current = controller
 
-    setLoading(true)
+    if (!silent) {
+      setLoading(true)
+    }
     setError(null)
     try {
       const res = await api.getReviews({
@@ -140,6 +132,11 @@ export default function WebsiteReviewsPage() {
     loadReviews()
     return () => controllerRef.current?.abort()
   }, [loadReviews])
+
+  useFocusAndSyncRefresh(
+    () => loadReviews({ silent: true }),
+    { pause: Boolean(busyId || confirmDeleteId || selectedReview) }
+  )
 
   const handleModerate = async (reviewId, nextStatus) => {
     if (busyRef.current) return
@@ -342,7 +339,7 @@ export default function WebsiteReviewsPage() {
                       type="button"
                       disabled={busy}
                       onClick={() => handleModerate(rev.id, 'approved')}
-                      className="inline-flex items-center gap-1.5 px-4 py-2 min-h-[44px] rounded-xl bg-brown hover:bg-cream text-white text-xs font-semibold disabled:opacity-50 cursor-pointer"
+                      className="inline-flex items-center gap-1.5 px-4 py-2 min-h-[44px] rounded-xl bg-brown hover:bg-brown-mid text-white text-xs font-semibold disabled:opacity-50 cursor-pointer"
                     >
                       <CheckCircle2 className="w-4 h-4" />
                       Approve &amp; Publish
@@ -353,7 +350,7 @@ export default function WebsiteReviewsPage() {
                       type="button"
                       disabled={busy}
                       onClick={() => handleModerate(rev.id, 'rejected')}
-                      className="inline-flex items-center gap-1.5 px-4 py-2 min-h-[44px] rounded-xl border border-tan bg-beige/60 hover:bg-beige/60 text-ink text-xs font-semibold disabled:opacity-50 cursor-pointer"
+                      className="inline-flex items-center gap-1.5 px-4 py-2 min-h-[44px] rounded-xl border border-tan bg-beige/60 hover:bg-beige text-ink text-xs font-semibold disabled:opacity-50 cursor-pointer"
                     >
                       <XCircle className="w-4 h-4" />
                       Reject
@@ -410,7 +407,8 @@ export default function WebsiteReviewsPage() {
             <Pagination
               currentPage={currentPage}
               totalPages={totalPages}
-              totalCount={totalCount}
+              totalItems={totalCount}
+              pageSize={pageSize}
               onPageChange={setCurrentPage}
             />
           )}

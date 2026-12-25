@@ -19,7 +19,9 @@ import {
   Loader2,
 } from 'lucide-react'
 import { api, photoUrl } from '../lib/api'
+import { formatDateIST, formatDateTimeIST } from '../lib/dates'
 import { formatErrorMessage, isAbortError } from '../lib/httpClient'
+import { useFocusAndSyncRefresh } from '../lib/sync'
 import { useToast } from '../lib/ToastContext'
 import BookingStatusBadge, { TransactionKindBadge } from '../components/bookings/BookingStatusBadge'
 import GarmentPlaceholder from '../components/inventory/GarmentPlaceholder'
@@ -43,6 +45,8 @@ export default function BookingsDetailPage() {
 
   // Lifecycle & payment action state
   const [actionBusy, setActionBusy] = useState(false)
+  const [actionError, setActionError] = useState(null)
+  const actionBusyRef = useRef(false)
 
   // Cancel confirmation state
   const [showCancelPanel, setShowCancelPanel] = useState(false)
@@ -74,7 +78,7 @@ export default function BookingsDetailPage() {
   const syncReturnDefaults = useCallback((b, settings) => {
     if (!b || (b.kind !== 'rent' && b.kind !== 'mixed')) return
     const items = (Array.isArray(b.items) ? b.items : []).filter(
-      (it) => (it.item_kind || 'rent') !== 'sale'
+      (it) => (it.item_kind || 'rent') !== 'sale' && it.status === 'picked_up'
     )
     setReturnItems(
       items.map((it) => ({
@@ -85,24 +89,29 @@ export default function BookingsDetailPage() {
         damage_charge: String(Number(it.damage_charge || 0)),
       }))
     )
+    const existingLateFee = Number(b.late_fee_charged || 0)
     const overdueDays = Number(b.financials?.overdue_days || 0)
     const grace = Number(settings?.late_fee_grace_days || 0)
     const perDay = Number(b.late_fee_per_day ?? settings?.late_fee_per_day ?? 0)
-    const estLateFee = Math.max(0, overdueDays - grace) * perDay
+    const estLateFee =
+      existingLateFee > 0 ? existingLateFee : Math.max(0, overdueDays - grace) * perDay
+    const heldDeposit = Number(b.financials?.deposit_held || 0)
+    const suggestedRefund = Math.max(0, heldDeposit - Math.max(0, estLateFee - existingLateFee))
     setLateFeeOverride(String(Number(estLateFee.toFixed(2))))
-    setDepositRefundAmount(String(Number(b.financials?.deposit_held || 0)))
+    setDepositRefundAmount(String(Number(suggestedRefund.toFixed(2))))
   }, [])
 
-  const loadAll = useCallback(async (signal) => {
-    setLoading(true)
-    setLoadingInvoice(true)
+  const loadAll = useCallback(async (signal, { silent = false } = {}) => {
+    if (!silent) {
+      setLoading(true)
+      setLoadingInvoice(true)
+    }
     setError(null)
     try {
       const [data, inv, settings] = await Promise.all([
         api.getBookingById(id, { signal }),
         api.getInvoiceByBookingId(id, { signal }).catch((err) => {
           if (isAbortError(err)) throw err
-          toast.warning(formatErrorMessage(err, 'Failed to check existing invoice status.'))
           return null
         }),
         api.getShopSettings({ signal }).catch(() => null),
@@ -112,7 +121,9 @@ export default function BookingsDetailPage() {
       setInvoice(inv)
       setShopSettings(settings)
       setPaymentPurpose(data?.kind === 'rent' || data?.kind === 'mixed' ? 'rent' : 'other')
-      syncReturnDefaults(data, settings)
+      if (!silent) {
+        syncReturnDefaults(data, settings)
+      }
     } catch (err) {
       if (isAbortError(err)) return
       console.error('Error fetching transaction details:', err)
@@ -123,13 +134,23 @@ export default function BookingsDetailPage() {
         setLoadingInvoice(false)
       }
     }
-  }, [id, syncReturnDefaults, toast])
+  }, [id, syncReturnDefaults])
 
   useEffect(() => {
     const controller = new AbortController()
     if (id) loadAll(controller.signal)
     return () => controller.abort()
   }, [id, loadAll])
+
+  useFocusAndSyncRefresh(
+    () => {
+      if (id) loadAll(undefined, { silent: true })
+    },
+    {
+      enabled: Boolean(id),
+      pause: showReturnPanel || showCancelPanel || generatingInvoice || actionBusy || Boolean(paymentAmount),
+    }
+  )
 
   const handleInvoiceAction = async () => {
     if (!booking || invoiceActionRef.current) return
@@ -189,25 +210,42 @@ export default function BookingsDetailPage() {
   }
 
   const handlePickup = async () => {
-    if (!booking || actionBusy) return
+    if (!booking || actionBusyRef.current) return
+    actionBusyRef.current = true
     setActionBusy(true)
+    setActionError(null)
     try {
-      const updated = await api.pickupBooking(booking.id)
-      const full = await api.getBookingById(booking.id)
-      setBooking(full || updated)
-      syncReturnDefaults(full || updated, shopSettings)
+      await api.pickupBooking(booking.id)
+      await loadAll(undefined, { silent: true })
       toast.success('Rental marked as picked up and active.')
     } catch (err) {
-      toast.error(formatErrorMessage(err, 'Failed to mark rental as picked up.'))
+      const msg = formatErrorMessage(err, 'Failed to mark rental as picked up.')
+      setActionError(msg)
+      toast.error(msg)
     } finally {
+      actionBusyRef.current = false
       setActionBusy(false)
     }
   }
 
   const handleReturnSubmit = async (e) => {
     e.preventDefault()
-    if (!booking || actionBusy) return
+    if (!booking || actionBusyRef.current) return
+    if (returnItems.length === 0) {
+      setActionError('All rental items have already been returned.')
+      return
+    }
+    const depositHeld = Number(booking.financials?.deposit_held || 0)
+    const refundVal = Number(depositRefundAmount || 0)
+    if (refundVal < 0 || refundVal > depositHeld + 0.001) {
+      const msg = `Deposit refund cannot exceed held deposit (₹${depositHeld.toLocaleString('en-IN')}).`
+      setActionError(msg)
+      toast.error(msg)
+      return
+    }
+    actionBusyRef.current = true
     setActionBusy(true)
+    setActionError(null)
     try {
       await api.returnBooking(booking.id, {
         items: returnItems.map((it) => ({
@@ -217,29 +255,32 @@ export default function BookingsDetailPage() {
           damage_charge: Number(it.damage_charge || 0),
         })),
         late_fee_override: lateFeeOverride !== '' ? Number(lateFeeOverride) : null,
-        deposit_refund_amount: Number(depositRefundAmount || 0),
+        deposit_refund_amount: Number(refundVal.toFixed(2)),
         deposit_refund_method: depositRefundMethod,
         send_to_cleaning: sendToCleaning,
       })
-      const full = await api.getBookingById(booking.id)
-      setBooking(full)
+      await loadAll(undefined, { silent: true })
       setShowReturnPanel(false)
       toast.success('Rental return recorded and piece stock updated.')
     } catch (err) {
-      toast.error(formatErrorMessage(err, 'Failed to record return.'))
+      const msg = formatErrorMessage(err, 'Failed to record return.')
+      setActionError(msg)
+      toast.error(msg)
     } finally {
+      actionBusyRef.current = false
       setActionBusy(false)
     }
   }
 
   const handleCancelSubmit = async (e) => {
     e.preventDefault()
-    if (!booking || actionBusy) return
+    if (!booking || actionBusyRef.current) return
+    actionBusyRef.current = true
     setActionBusy(true)
+    setActionError(null)
     try {
       await api.cancelBooking(booking.id, cancelReason.trim() || null)
-      const full = await api.getBookingById(booking.id)
-      setBooking(full)
+      await loadAll(undefined, { silent: true })
       setShowCancelPanel(false)
       setCancelReason('')
       toast.success(
@@ -248,21 +289,28 @@ export default function BookingsDetailPage() {
           : 'Rental reservation cancelled.'
       )
     } catch (err) {
-      toast.error(formatErrorMessage(err, 'Failed to cancel transaction.'))
+      const msg = formatErrorMessage(err, 'Failed to cancel transaction.')
+      setActionError(msg)
+      toast.error(msg)
     } finally {
+      actionBusyRef.current = false
       setActionBusy(false)
     }
   }
 
   const handleAddPayment = async (e) => {
     e.preventDefault()
-    if (!booking || actionBusy) return
+    if (!booking || actionBusyRef.current) return
     const amt = parseFloat(paymentAmount)
     if (Number.isNaN(amt) || amt <= 0) {
-      toast.warning('Enter a payment amount greater than ₹0.')
+      const msg = 'Enter a payment amount greater than ₹0.'
+      setActionError(msg)
+      toast.warning(msg)
       return
     }
+    actionBusyRef.current = true
     setActionBusy(true)
+    setActionError(null)
     try {
       await api.addBookingPayment(booking.id, {
         direction:
@@ -272,15 +320,16 @@ export default function BookingsDetailPage() {
         method: paymentMethod,
         note: paymentNote.trim() || null,
       })
-      const full = await api.getBookingById(booking.id)
-      setBooking(full)
-      syncReturnDefaults(full, shopSettings)
+      await loadAll(undefined, { silent: true })
       setPaymentAmount('')
       setPaymentNote('')
       toast.success('Payment recorded.')
     } catch (err) {
-      toast.error(formatErrorMessage(err, 'Failed to record payment.'))
+      const msg = formatErrorMessage(err, 'Failed to record payment.')
+      setActionError(msg)
+      toast.error(msg)
     } finally {
+      actionBusyRef.current = false
       setActionBusy(false)
     }
   }
@@ -370,6 +419,13 @@ export default function BookingsDetailPage() {
       </div>
 
       {/* Overdue Alert Banner (Rentals) */}
+      {actionError && (
+        <div role="alert" className="bg-beige/40 border border-brown/40 text-ink p-4 rounded-xl flex items-center gap-3 text-sm font-medium">
+          <AlertCircle className="w-5 h-5 text-brown flex-shrink-0" />
+          <span className="flex-1">{actionError}</span>
+        </div>
+      )}
+
       {isRental && booking.status === 'active' && overdueDays > 0 && (
         <div className="bg-beige/40 border border-brown/40 text-ink p-4 rounded-xl flex items-center gap-3 text-sm">
           <AlertTriangle className="w-5 h-5 text-brown flex-shrink-0" />
@@ -655,7 +711,7 @@ export default function BookingsDetailPage() {
           </div>
           <div className="text-left sm:text-right">
             <span className="text-xs text-ink-muted font-medium block">
-              Created: {new Date(booking.created_at).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}
+              Created: {formatDateIST(booking.created_at)}
             </span>
             {invoice?.invoice_number && (
               <span className="text-xs font-semibold text-brown block mt-0.5">
@@ -771,12 +827,12 @@ export default function BookingsDetailPage() {
                 </div>
                 {booking.picked_up_at && (
                   <div className="text-xs text-ink-muted">
-                    Picked up: {new Date(booking.picked_up_at).toLocaleString('en-IN')}
+                    Picked up: {formatDateTimeIST(booking.picked_up_at)}
                   </div>
                 )}
                 {booking.returned_at && (
                   <div className="text-xs text-ink-muted">
-                    Returned: {new Date(booking.returned_at).toLocaleString('en-IN')}
+                    Returned: {formatDateTimeIST(booking.returned_at)}
                   </div>
                 )}
               </div>
@@ -880,13 +936,7 @@ export default function BookingsDetailPage() {
                     {pmt.direction === 'out' ? 'Refund / Out' : 'Received'} · {pmt.purpose}
                   </span>
                   <span className="text-xs text-ink-muted block">
-                    {pmt.method?.toUpperCase()} •{' '}
-                    {new Date(pmt.paid_at).toLocaleString('en-IN', {
-                      day: 'numeric',
-                      month: 'short',
-                      hour: 'numeric',
-                      minute: '2-digit',
-                    })}
+                    {pmt.method?.toUpperCase()} • {formatDateTimeIST(pmt.paid_at)}
                     {pmt.note ? ` · ${pmt.note}` : ''}
                   </span>
                 </div>

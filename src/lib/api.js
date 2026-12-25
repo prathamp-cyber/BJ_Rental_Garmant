@@ -7,6 +7,8 @@ import {
   requestUpload,
 } from './httpClient'
 import { evaluateUploadAgainstSpec } from '../config/imageGuidelines'
+import { clearPublicApiCache } from './publicApi'
+import { emitDataSync } from './sync'
 
 const ALLOWED_IMAGE_TYPES = ['image/jpeg', 'image/jpg', 'image/png', 'image/webp']
 const ALLOWED_IMAGE_EXT_RE = /\.(jpe?g|png|webp)$/i
@@ -131,10 +133,13 @@ async function request(path, options = {}) {
   const method = String(options.method || 'GET').toUpperCase()
   const result = await requestJson(`/api${path}`, {
     credentials: 'include',
+    cache: 'no-store',
     ...options,
   })
   if (method !== 'GET') {
     invalidateAdminCache()
+    clearPublicApiCache()
+    emitDataSync({ source: 'admin', domain: path })
   }
   return result
 }

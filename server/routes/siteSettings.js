@@ -115,7 +115,7 @@ router.put(
          RETURNING id, shop_name, tagline, phone, whatsapp_number, email, address, city,
                    opening_hours, maps_url, instagram_url, about_text,
                    hero_fallback_headline, hero_fallback_subtext, show_rent_section,
-                   show_prices_publicly, created_at, updated_at`,
+                   show_prices_publicly, payment_qr_key, payment_instructions, created_at, updated_at`,
         params
       )
 

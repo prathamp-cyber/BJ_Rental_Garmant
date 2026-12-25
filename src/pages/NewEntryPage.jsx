@@ -22,7 +22,9 @@ import {
   RefreshCw,
 } from 'lucide-react'
 import { api, photoUrl } from '../lib/api'
+import { addDaysLocalIST, formatDateIST, todayLocalIST } from '../lib/dates'
 import { formatErrorMessage, isAbortError } from '../lib/httpClient'
+import { useFocusAndSyncRefresh } from '../lib/sync'
 import { useToast } from '../lib/ToastContext'
 import { SHOP_CONFIG, formatPhoneDisplay } from '../config/shop'
 import { buildBookingWhatsAppUrl } from '../lib/billShare'
@@ -45,18 +47,11 @@ function createIdempotencyKey() {
 }
 
 function getIstTodayIso() {
-  const parts = new Intl.DateTimeFormat('en-CA', {
-    timeZone: 'Asia/Kolkata',
-    year: 'numeric',
-    month: '2-digit',
-    day: '2-digit',
-  }).formatToParts(new Date())
-  const map = Object.fromEntries(parts.map((p) => [p.type, p.value]))
-  return `${map.year}-${map.month}-${map.day}`
+  return todayLocalIST()
 }
 
 function addDaysIso(isoDate, days) {
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(isoDate || '')) return getIstTodayIso()
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(isoDate || '')) return todayLocalIST()
   const [y, m, d] = isoDate.split('-').map(Number)
   const dt = new Date(Date.UTC(y, m - 1, d + Number(days || 0)))
   const yyyy = dt.getUTCFullYear()
@@ -81,15 +76,7 @@ function formatInr(value) {
 }
 
 function formatHumanDate(raw) {
-  if (!raw) return '-'
-  const str = String(raw).trim()
-  const dt = /^\d{4}-\d{2}-\d{2}$/.test(str) ? new Date(`${str}T00:00:00`) : new Date(str)
-  if (Number.isNaN(dt.getTime())) return str
-  return dt.toLocaleDateString('en-IN', {
-    day: '2-digit',
-    month: 'short',
-    year: 'numeric',
-  })
+  return formatDateIST(raw, '-')
 }
 
 function getPieceDefaultBuyPrice(piece) {
@@ -140,6 +127,7 @@ export default function NewEntryPage() {
   const [catalogPieces, setCatalogPieces] = useState([])
   const [searchResults, setSearchResults] = useState([])
   const [searchingPieces, setSearchingPieces] = useState(false)
+  const [catalogError, setCatalogError] = useState(null)
   const [searchDropdownOpen, setSearchDropdownOpen] = useState(false)
   const [highlightedIdx, setHighlightedIdx] = useState(0)
 
@@ -200,7 +188,7 @@ export default function NewEntryPage() {
         const days = Math.max(1, Number(settings.default_rental_days || 3))
         setDefaultRentalDays(days)
         if (!dueManuallyEditedRef.current) {
-          setDueDate((prevRent) => prevRent && addDaysIso(rentDate, days))
+          setDueDate(addDaysLocalIST(days))
         }
       })
       .catch(() => {})
@@ -224,6 +212,7 @@ export default function NewEntryPage() {
 
   // Load piece catalog with overlap check for current [rentDate, dueDate]
   const refreshPiecesCatalog = useCallback(async (fromDate, toDate, signal) => {
+    setCatalogError(null)
     try {
       const res = await api.getPaginatedPieces({
         page: 1,
@@ -246,10 +235,22 @@ export default function NewEntryPage() {
       )
     } catch (err) {
       if (!isAbortError(err)) {
-        // Non-fatal; search input still queries backend
+        setCatalogError(formatErrorMessage(err, 'Unable to load garment catalog.'))
       }
     }
   }, [])
+
+  useFocusAndSyncRefresh(
+    () => {
+      const validDates = rentDate && dueDate && dueDate >= rentDate
+      refreshPiecesCatalog(
+        validDates ? rentDate : undefined,
+        validDates ? dueDate : undefined
+      )
+      api.getSiteSettings().then((site) => site && setSiteSettings(site)).catch(() => {})
+    },
+    { pause: Boolean(savedBooking) || isSubmitting }
+  )
 
   useEffect(() => {
     if (savedBooking) return undefined
@@ -1258,6 +1259,27 @@ export default function NewEntryPage() {
               </div>
 
               {/* Single Garment Search Input */}
+              {catalogError && (
+                <div
+                  role="alert"
+                  className="bg-beige/40 border border-brown/40 rounded-xl px-3.5 py-2.5 flex items-center justify-between gap-2 text-xs text-ink"
+                >
+                  <span>{catalogError}</span>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const validDates = rentDate && dueDate && dueDate >= rentDate
+                      refreshPiecesCatalog(
+                        validDates ? rentDate : undefined,
+                        validDates ? dueDate : undefined
+                      )
+                    }}
+                    className="px-2.5 py-1 rounded-lg bg-surface border border-beige font-semibold cursor-pointer"
+                  >
+                    Retry
+                  </button>
+                </div>
+              )}
               <div className="relative">
                 <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-ink-muted pointer-events-none" />
                 <input

@@ -72,16 +72,15 @@ export default function NewArrivalsPage() {
       }
 
       try {
-        const res = await publicApi.getProducts(
-          {
-            page: targetPage,
-            pageSize: PAGE_SIZE,
-            category: rawCategory,
-            mode: activeMode === 'ALL' ? 'ALL' : activeMode,
-            sort: 'newest',
-          },
-          { forceRevalidate }
-        )
+        const isUnfiltered = rawCategory === 'ALL' && activeMode === 'ALL'
+        const res = await publicApi.getProducts({
+          page: targetPage,
+          pageSize: PAGE_SIZE,
+          category: rawCategory,
+          mode: activeMode === 'ALL' ? 'ALL' : activeMode,
+          sort: 'newest',
+          forceRevalidate,
+        })
 
         if (activeReqRef.current !== reqId) return
 

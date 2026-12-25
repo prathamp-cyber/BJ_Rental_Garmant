@@ -3,6 +3,7 @@ import { z } from 'zod'
 import { query, withTransaction } from '../db.js'
 import { AppError, asyncHandler } from '../middleware/errorHandler.js'
 import { writeAuditLog } from '../utils/audit.js'
+import { syncOrCreateInvoice } from '../utils/invoiceSync.js'
 import {
   assertRentalCapacity,
   throwConflictFromExclusionError,
@@ -94,7 +95,7 @@ const listBookingsQuerySchema = z.object({
   page: z.coerce.number().int().min(1).max(1000).default(1),
   pageSize: z.coerce.number().int().min(1).max(100).default(24),
   search: z.string().trim().max(80).optional().default(''),
-  kind: z.enum(['ALL', 'rent', 'sale', 'mixed']).optional().default('ALL'),
+  kind: z.enum(['ALL', 'rent', 'sale', 'mixed', 'rentals']).optional().default('ALL'),
   status: z
     .enum(['ALL', 'RESERVED', 'ACTIVE', 'OVERDUE', 'RETURNED', 'COMPLETED', 'CANCELLED'])
     .optional()
@@ -307,7 +308,9 @@ router.get(
     const conditions = []
     const params = []
 
-    if (kind && kind !== 'ALL') {
+    if (kind === 'rentals') {
+      conditions.push(`b.kind IN ('rent', 'mixed')`)
+    } else if (kind && kind !== 'ALL') {
       params.push(kind)
       conditions.push(`b.kind = $${params.length}`)
     }
@@ -386,7 +389,7 @@ router.get(
       query(
         `SELECT
            COUNT(*)::int AS count,
-           COALESCE(SUM(bf.charges_total), 0)::numeric(10, 2) AS total_charges,
+           COALESCE(SUM(bf.charges_total) FILTER (WHERE b.status <> 'cancelled'), 0)::numeric(10, 2) AS total_charges,
            COALESCE(SUM(bf.deposit_held), 0)::numeric(10, 2) AS total_deposit_held
          FROM bookings b
          JOIN customers c ON c.id = b.customer_id
@@ -1371,6 +1374,11 @@ router.post(
         },
       })
 
+      await syncOrCreateInvoice(client, bookingId, {
+        createIfMissing: false,
+        actor: req.user?.email || 'owner',
+      })
+
       const full = await fetchFullBooking(client, bookingId)
       return formatBooking(full)
     })
@@ -1448,6 +1456,11 @@ router.post(
           },
         })
 
+        await syncOrCreateInvoice(client, bookingId, {
+          createIfMissing: false,
+          actor: req.user?.email || 'owner',
+        })
+
         const full = await fetchFullBooking(client, bookingId)
         return formatBooking(full)
       }
@@ -1503,6 +1516,11 @@ router.post(
           restored_sale_piece_ids: soldMixedPieceIds,
           cancel_reason: payload.cancel_reason ?? null,
         },
+      })
+
+      await syncOrCreateInvoice(client, bookingId, {
+        createIfMissing: false,
+        actor: req.user?.email || 'owner',
       })
 
       const full = await fetchFullBooking(client, bookingId)
@@ -1679,6 +1697,9 @@ router.patch(
                     : defaultSale
                 ).toFixed(2)
               )
+              if (!plan.prev && !(plan.resolvedPrice > 0)) {
+                throw new AppError(422, `Set the sale price for "${p.name}" first`)
+              }
             } else {
               const canRent =
                 p.available_for_rent !== undefined
@@ -1695,6 +1716,9 @@ router.patch(
                     : Number(p.rent_price ?? 0)
                 ).toFixed(2)
               )
+              if (!plan.prev && !(plan.resolvedPrice > 0)) {
+                throw new AppError(422, `Set the rent price for "${p.name}" first`)
+              }
             }
             rentSubtotal += plan.resolvedPrice
             damageTotal += Number(plan.prev?.damage_charge || 0)
@@ -1798,7 +1822,7 @@ router.patch(
 
         // Verify totals and financials against existing payments
         const nextDiscount = Number(
-          (payload.discount !== undefined ? payload.discount : current.discount).toFixed(2)
+          Number(payload.discount !== undefined ? payload.discount : current.discount || 0).toFixed(2)
         )
         if (nextDiscount > rentSubtotal + 0.001) {
           throw new AppError(422, 'Discount cannot exceed item subtotal.')
@@ -1808,9 +1832,10 @@ router.patch(
           newKind === 'sale'
             ? 0
             : Number(
-                (payload.deposit_amount !== undefined
-                  ? payload.deposit_amount
-                  : current.deposit_amount
+                Number(
+                  payload.deposit_amount !== undefined
+                    ? payload.deposit_amount
+                    : current.deposit_amount || 0
                 ).toFixed(2)
               )
 
@@ -1925,6 +1950,11 @@ router.patch(
             booking_no: current.booking_no,
             ...payload,
           },
+        })
+
+        await syncOrCreateInvoice(client, bookingId, {
+          createIfMissing: false,
+          actor: req.user?.email || 'owner',
         })
 
         const full = await fetchFullBooking(client, bookingId)

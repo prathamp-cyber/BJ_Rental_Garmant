@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react'
 import { Star, AlertCircle, RefreshCw, MessageSquareQuote, Send } from 'lucide-react'
-import { publicApi } from '../../lib/publicApi'
+import { publicApi, subscribeVisibilityRevalidate } from '../../lib/publicApi'
 import { formatErrorMessage, isAbortError } from '../../lib/httpClient'
 import { useToast } from '../../lib/ToastContext'
 import { usePublicSite } from '../../components/public/PublicLayout'
@@ -105,7 +105,11 @@ export default function ReviewsPage() {
 
   useEffect(() => {
     loadReviews(1, false)
+    const unsubscribe = subscribeVisibilityRevalidate(() => {
+      loadReviews(1, false)
+    })
     return () => {
+      unsubscribe()
       listCtrlRef.current?.abort()
       submitCtrlRef.current?.abort()
     }

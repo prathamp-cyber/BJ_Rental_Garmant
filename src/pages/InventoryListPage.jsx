@@ -16,6 +16,7 @@ import {
 } from 'lucide-react'
 import { api } from '../lib/api'
 import { formatErrorMessage, isAbortError } from '../lib/httpClient'
+import { useFocusAndSyncRefresh } from '../lib/sync'
 import { useToast } from '../lib/ToastContext'
 import { CATALOGUE_CATEGORIES } from '../config/shop'
 import PieceCard from '../components/inventory/PieceCard'
@@ -112,14 +113,16 @@ export default function InventoryListPage() {
     return () => controller.abort()
   }, [toast])
 
-  const fetchPieces = useCallback(async () => {
+  const fetchPieces = useCallback(async ({ silent = false } = {}) => {
     if (piecesControllerRef.current) {
       piecesControllerRef.current.abort()
     }
     const controller = new AbortController()
     piecesControllerRef.current = controller
 
-    setLoading(true)
+    if (!silent) {
+      setLoading(true)
+    }
     setError(null)
     try {
       const res = await api.getPaginatedPieces({
@@ -157,6 +160,11 @@ export default function InventoryListPage() {
       }
     }
   }, [fetchPieces])
+
+  useFocusAndSyncRefresh(
+    () => fetchPieces({ silent: true }),
+    { pause: Boolean(pieceToDelete) || bulkLoading || deletingPiece }
+  )
 
   const handlePageChange = (newPage) => {
     if (newPage >= 1 && newPage <= totalPages) {

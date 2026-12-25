@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useEffect, useRef, useState } from 'react'
+import React, { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react'
 import { flushSync } from 'react-dom'
 import { Link, Outlet, useLocation, useNavigate, useNavigationType } from 'react-router-dom'
 import { Menu, X, Phone, MessageCircle, Instagram, MapPin, ExternalLink } from 'lucide-react'
@@ -11,7 +11,12 @@ import {
   formatPhoneDisplay,
 } from '../../config/shop'
 import { MOCK_CATEGORIES } from '../../config/mockShowcase'
-import { publicApi, buildWhatsAppHref, buildCallHref } from '../../lib/publicApi'
+import {
+  publicApi,
+  buildWhatsAppHref,
+  buildCallHref,
+  subscribeVisibilityRevalidate,
+} from '../../lib/publicApi'
 import { trackDirectionsClick, trackPhoneClick, trackWhatsAppClick } from '../../lib/analytics'
 import { useAnimatedPresence, usePrefersReducedMotion } from '../../lib/motion'
 
@@ -180,34 +185,31 @@ export default function PublicLayout() {
     }
   }, [drawerOpen])
 
-  useEffect(() => {
-    let active = true
-    const controller = new AbortController()
-    publicApi
-      .getPageBanners({ signal: controller.signal })
-      .then((banners) => {
-        if (active && Array.isArray(banners)) setPageBanners(banners)
-      })
-      .catch(() => {})
-
-    Promise.all([
-      publicApi.getSettings({ signal: controller.signal }).catch(() => null),
-      publicApi.getCategories({ signal: controller.signal }).catch(() => []),
-    ]).then(([s, cats]) => {
-      if (!active) return
+  const loadSiteShell = useCallback(async ({ forceRevalidate = false } = {}) => {
+    try {
+      const [banners, s, cats] = await Promise.all([
+        publicApi.getPageBanners({ forceRevalidate }).catch(() => null),
+        publicApi.getSettings({ forceRevalidate }).catch(() => null),
+        publicApi.getCategories({ forceRevalidate }).catch(() => []),
+      ])
+      if (Array.isArray(banners)) setPageBanners(banners)
       if (s) setSettings(s)
       if (Array.isArray(cats) && cats.length > 0) {
         setCategories(cats)
       } else {
         setCategories(MOCK_CATEGORIES)
       }
+    } finally {
       setLoaded(true)
-    })
-    return () => {
-      active = false
-      controller.abort()
     }
   }, [])
+
+  useEffect(() => {
+    loadSiteShell()
+    return subscribeVisibilityRevalidate(() => {
+      loadSiteShell({ forceRevalidate: true })
+    })
+  }, [loadSiteShell])
 
   // Progressive View Transitions API enhancement for internal public navigation
   const handleRootClickCapture = (e) => {
